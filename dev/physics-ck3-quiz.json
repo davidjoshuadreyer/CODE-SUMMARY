@@ -1,0 +1,1399 @@
+[
+  {
+    "id": "hw-26-39",
+    "problem": "26.39",
+    "title": "Voltmeter discharges a capacitor",
+    "given": "Initially V₀ = 12.0 V. A 3.40 MΩ voltmeter reads 3.0 V after 4.00 s.",
+    "find": "Find capacitance and time constant.",
+    "figure": "hw-26-39",
+    "original": "homework-late-figures/26-39-question.png",
+    "steps": [
+      {
+        "title": "Solve the discharge equation",
+        "math": "V=V_0e^{-t/\\tau}\\quad\\Rightarrow\\quad\\ln(V_0/V)=t/\\tau\\\\\\tau=\\frac{4.00}{\\ln(12.0/3.0)}=2.8854\\ \\mathrm s"
+      },
+      {
+        "title": "Find capacitance",
+        "math": "C=\\frac\\tau R=\\frac{2.8854}{3.40\\times10^6}=8.49\\times10^{-7}\\ \\mathrm F\\\\C=0.849\\ \\mu\\mathrm F"
+      }
+    ],
+    "answer": "C = 0.849 µF; τ = 2.89 s.",
+    "note": "",
+    "check": "At one time constant the voltage is 36.8%, not 25%, of its starting value.",
+    "ref": "HW 9 · 26.39",
+    "prompt": "Initially V₀ = 12.0 V. A 3.40 MΩ voltmeter reads 3.0 V after 4.00 s. Find capacitance and time constant.",
+    "topic": "rc",
+    "priority": "Core",
+    "book": "26.37",
+    "kind": "Homework",
+    "answerText": "C = 0.849 µF; τ = 2.89 s.",
+    "n": 1
+  },
+  {
+    "id": "hw-26-43",
+    "problem": "26.43",
+    "title": "Discharge of two capacitors",
+    "given": "15.0 µF and 20.0 µF capacitors are parallel, initially at 45.0 V. Closing the switch discharges them through 50.0 Ω and 30.0 Ω in series.",
+    "find": "Find time to reach 10.0 V and current then.",
+    "figure": "hw-26-43",
+    "original": "homework-late-figures/26-43-question.png",
+    "steps": [
+      {
+        "title": "Combine the circuit",
+        "math": "C=15.0+20.0=35.0\\ \\mu\\mathrm F\\\\R=50.0+30.0=80.0\\ \\Omega\\\\\\tau=RC=(80.0)(35.0\\times10^{-6})=2.80\\times10^{-3}\\ \\mathrm s"
+      },
+      {
+        "title": "Find time and current at 10 V",
+        "math": "10.0=45.0e^{-t/\\tau}\\\\t=\\tau\\ln\\frac{45.0}{10.0}=(2.80\\ \\mathrm{ms})\\ln4.50=4.21\\ \\mathrm{ms}\\\\I=V/R=10.0/80.0=0.125\\ \\mathrm A"
+      }
+    ],
+    "answer": "4.21 ms; 0.125 A.",
+    "note": "",
+    "check": "Both capacitors always have the same voltage; discharge current flows from their positive terminals through the resistors.",
+    "ref": "HW 9 · 26.43",
+    "prompt": "15.0 µF and 20.0 µF capacitors are parallel, initially at 45.0 V. Closing the switch discharges them through 50.0 Ω and 30.0 Ω in series. Find time to reach 10.0 V and current then.",
+    "topic": "rc",
+    "priority": "Core",
+    "book": "26.41",
+    "kind": "Homework",
+    "answerText": "4.21 ms; 0.125 A.",
+    "n": 2
+  },
+  {
+    "id": "hw-26-51",
+    "problem": "26.51",
+    "title": "Charging curve determines R",
+    "given": "Uncharged C = 5.90 µF charges through R from a 28.0 V ideal source. At t = 3.00 ms, Q = 110 µC.",
+    "find": "Find final charge, resistance and time to 99% charge.",
+    "figure": "hw-26-51",
+    "original": "homework-late-figures/26-51-question.png",
+    "steps": [
+      {
+        "title": "Find final charge",
+        "math": "Q_\\infty=C\\mathcal E=(5.90\\ \\mu\\mathrm F)(28.0\\ \\mathrm V)=165.2\\ \\mu\\mathrm C"
+      },
+      {
+        "title": "Solve for the resistance",
+        "math": "Q=Q_\\infty(1-e^{-t/RC})\\\\RC=\\frac{-t}{\\ln(1-Q/Q_\\infty)}=\\frac{-0.00300}{\\ln(1-110/165.2)}\\\\\\tau=2.7367\\times10^{-3}\\ \\mathrm s\\\\R=\\frac\\tau C=\\frac{2.7367\\times10^{-3}}{5.90\\times10^{-6}}=464\\ \\Omega"
+      },
+      {
+        "title": "Find the 99% time",
+        "math": "0.99=1-e^{-t/\\tau}\\quad\\Rightarrow\\quad e^{-t/\\tau}=0.01\\\\t=-\\tau\\ln0.01=(2.7367\\ \\mathrm{ms})\\ln100=12.6\\ \\mathrm{ms}"
+      }
+    ],
+    "answer": "165.2 µC; 464 Ω; 12.6 ms.",
+    "note": "",
+    "check": "99% charge takes 4.605 time constants; it never reaches exactly 100% in the ideal model.",
+    "ref": "HW 9 · 26.51",
+    "prompt": "Uncharged C = 5.90 µF charges through R from a 28.0 V ideal source. At t = 3.00 ms, Q = 110 µC. Find final charge, resistance and time to 99% charge.",
+    "topic": "rc",
+    "priority": "Core",
+    "book": "26.49",
+    "kind": "Homework",
+    "answerText": "165.2 µC; 464 Ω; 12.6 ms.",
+    "n": 3
+  },
+  {
+    "id": "hw-26-24",
+    "problem": "26.24",
+    "title": "Two ideal sources",
+    "given": "Three branches connect top/bottom nodes: a 10.0 V source (+ on top), a 30.0 Ω resistor, and a 20.0 Ω resistor above a 5.00 V source (+ on top).",
+    "find": "Find current through each resistor and the 10 V battery.",
+    "figure": "hw-26-24",
+    "original": "homework-late-figures/26-24-question.png",
+    "steps": [
+      {
+        "title": "Use the node voltage",
+        "math": "V_{top}-V_{bottom}=10.0\\ \\mathrm V\\\\I_{30}=\\frac{10.0}{30.0}=0.333\\ \\mathrm A\\quad\\text{downward}\\\\10.0-I_{20}(20.0)-5.00=0\\\\I_{20}=\\frac{10.0-5.00}{20.0}=0.250\\ \\mathrm A\\quad\\text{downward}"
+      },
+      {
+        "title": "Apply the junction rule",
+        "math": "I_{10V}=I_{30}+I_{20}=0.3333+0.250=0.583\\ \\mathrm A\\quad\\text{upward}"
+      }
+    ],
+    "answer": "30 Ω: 0.333 A down; 20 Ω: 0.250 A down; 10 V source: 0.583 A up.",
+    "note": "",
+    "check": "The smaller battery is being charged. Junction current is conserved: 0.583 = 0.333 + 0.250.",
+    "ref": "HW 9 · 26.24",
+    "prompt": "Three branches connect top/bottom nodes: a 10.0 V source (+ on top), a 30.0 Ω resistor, and a 20.0 Ω resistor above a 5.00 V source (+ on top). Find current through each resistor and the 10 V battery.",
+    "topic": "kirchhoff",
+    "priority": "Core",
+    "book": "26.22",
+    "kind": "Homework",
+    "answerText": "30 Ω: 0.333 A down; 20 Ω: 0.250 A down; 10 V source: 0.583 A up.",
+    "n": 4
+  },
+  {
+    "id": "hw-26-28",
+    "problem": "26.28",
+    "title": "Three-branch circuit and node voltage",
+    "given": "Top branch left→right: 2 Ω, 10 V source (+ left), point a, 3 Ω. Middle: 1 Ω, 5 V source (+ left), point b, 4 Ω. Bottom: 10 Ω.",
+    "find": "Find branch currents and Vₐ − Vᵦ. Do only 26.28.",
+    "figure": "hw-26-28",
+    "original": "homework-late-figures/26-28-question.png",
+    "steps": [
+      {
+        "title": "Write the three branch currents",
+        "math": "D=V_L-V_R\\\\I_t=\\frac{D-10}{2+3},\\quad I_m=\\frac{D-5}{1+4},\\quad I_b=\\frac D{10}"
+      },
+      {
+        "title": "Solve the junction equation",
+        "math": "I_t+I_m+I_b=0\\\\2(D-10)+2(D-5)+D=0\\\\5D=30\\quad\\Rightarrow\\quad D=6.00\\ \\mathrm V\\\\I_t=(6-10)/5=-0.800\\ \\mathrm A\\\\I_m=(6-5)/5=0.200\\ \\mathrm A,\\quad I_b=6/10=0.600\\ \\mathrm A"
+      },
+      {
+        "title": "The same result using package p. 4: Cramer’s rule",
+        "body": "KCL plus two independent loop equations give the following system. Keep the same left-to-right current references.",
+        "math": "\\begin{bmatrix}1&1&1\\\\5&-5&0\\\\0&5&-10\\end{bmatrix}\\begin{bmatrix}I_t\\\\I_m\\\\I_b\\end{bmatrix}=\\begin{bmatrix}0\\\\-5\\\\-5\\end{bmatrix}\\\\\\Delta=125,\\quad\\Delta_t=-100,\\quad\\Delta_m=25,\\quad\\Delta_b=75\\\\I_t=\\Delta_t/\\Delta=-0.800\\ \\mathrm A,\\ I_m=0.200\\ \\mathrm A,\\ I_b=0.600\\ \\mathrm A"
+      },
+      {
+        "title": "Compare the two marked points",
+        "math": "V_a-V_R=(3)(-0.800)=-2.40\\ \\mathrm V\\\\V_b-V_R=(4)(0.200)=0.800\\ \\mathrm V\\\\V_a-V_b=-2.40-0.800=-3.20\\ \\mathrm V"
+      }
+    ],
+    "answer": "Top 0.800 A right→left; middle 0.200 A and bottom 0.600 A left→right; Vab = −3.20 V.",
+    "note": "Currents are positive from left to right. A negative top-branch current means 0.800 A flows from right to left.",
+    "check": "Therefore Vab = −3.20 V. Both positive battery terminals are on the left.",
+    "ref": "HW 9 · 26.28",
+    "prompt": "Top branch left→right: 2 Ω, 10 V source (+ left), point a, 3 Ω. Middle: 1 Ω, 5 V source (+ left), point b, 4 Ω. Bottom: 10 Ω. Find branch currents and Vₐ − Vᵦ.",
+    "topic": "kirchhoff",
+    "priority": "Core",
+    "book": "26.26",
+    "kind": "Homework",
+    "answerText": "Top 0.800 A right→left; middle 0.200 A and bottom 0.600 A left→right; Vab = −3.20 V.",
+    "n": 5
+  },
+  {
+    "id": "hw-27-21",
+    "problem": "27.21",
+    "title": "Deuteron orbit",
+    "given": "Deuteron mass 3.34 × 10⁻²⁷ kg and charge +e; orbit radius 6.96 mm in B = 2.50 T.",
+    "find": "Find speed, half-orbit time, and accelerating potential magnitude from rest.",
+    "figure": "hw-27-21",
+    "original": "homework-late-figures/27-21-question.png",
+    "steps": [
+      {
+        "title": "Find speed",
+        "math": "v=\\frac{qBr}{m}=\\frac{(1.602\\times10^{-19})(2.50)(6.96\\times10^{-3})}{3.34\\times10^{-27}}\\\\v=8.35\\times10^5\\ \\mathrm{m/s}"
+      },
+      {
+        "title": "Find half-orbit time",
+        "math": "t_{1/2}=\\frac{\\pi r}{v}=\\frac{\\pi m}{qB}\\\\=\\frac{\\pi(3.34\\times10^{-27})}{(1.602\\times10^{-19})(2.50)}=2.62\\times10^{-8}\\ \\mathrm s"
+      },
+      {
+        "title": "Find the accelerating voltage",
+        "math": "q|\\Delta V|=\\frac12mv^2\\\\|\\Delta V|=\\frac{(3.34\\times10^{-27})(8.346\\times10^5)^2}{2(1.602\\times10^{-19})}\\\\|\\Delta V|=7.26\\times10^3\\ \\mathrm V"
+      }
+    ],
+    "answer": "8.35 × 10⁵ m/s; 26.2 ns; 7.26 kV drop.",
+    "note": "",
+    "check": "The positive deuteron must move through a potential drop of 7.26 kV to gain this energy.",
+    "ref": "HW 10 · 27.21",
+    "prompt": "Deuteron mass 3.34 × 10⁻²⁷ kg and charge +e; orbit radius 6.96 mm in B = 2.50 T. Find speed, half-orbit time, and accelerating potential magnitude from rest.",
+    "topic": "em cyclotron",
+    "priority": "Core",
+    "book": "27.20",
+    "kind": "Homework",
+    "answerText": "8.35 × 10⁵ m/s; 26.2 ns; 7.26 kV drop.",
+    "n": 6
+  },
+  {
+    "id": "hw-27-56",
+    "problem": "27.56",
+    "title": "Cyclotron energy limit",
+    "given": "Cyclotron B = 0.85 T, maximum orbit radius 0.40 m. Proton q = 1.60 × 10⁻¹⁹ C, m = 1.67 × 10⁻²⁷ kg. Alpha q = 3.20 × 10⁻¹⁹ C, m = 6.64 × 10⁻²⁷ kg.",
+    "find": "Find proton maximum energy in J/eV, period, B needed to double energy, and alpha maximum energy at 0.85 T.",
+    "figure": "hw-27-56",
+    "original": "homework-late-figures/27-56-question.png",
+    "steps": [
+      {
+        "title": "Find proton energy and period",
+        "math": "K_{max}=\\frac{q^2B^2R^2}{2m}\\\\=\\frac{(1.60\\times10^{-19})^2(0.85)^2(0.40)^2}{2(1.67\\times10^{-27})}\\\\K_p=8.86\\times10^{-13}\\ \\mathrm J=\\frac{8.86\\times10^{-13}}{1.60\\times10^{-19}}\\ \\mathrm{eV}=5.54\\ \\mathrm{MeV}\\\\T_p=\\frac{2\\pi m}{qB}=\\frac{2\\pi(1.67\\times10^{-27})}{(1.60\\times10^{-19})(0.85)}=7.72\\times10^{-8}\\ \\mathrm s"
+      },
+      {
+        "title": "Double the proton energy",
+        "math": "K\\propto B^2\\quad\\Rightarrow\\quad B'=\\sqrt2B=\\sqrt2(0.85)=1.20\\ \\mathrm T"
+      },
+      {
+        "title": "Find the alpha-particle energy",
+        "math": "K_\\alpha=\\frac{(3.20\\times10^{-19})^2(0.85)^2(0.40)^2}{2(6.64\\times10^{-27})}\\\\K_\\alpha=8.91\\times10^{-13}\\ \\mathrm J=5.57\\ \\mathrm{MeV}"
+      }
+    ],
+    "answer": "Proton 5.54 MeV; period 77.2 ns; doubling requires 1.20 T; alpha 5.57 MeV.",
+    "note": "",
+    "check": "The alpha energy is almost the same: its charge squared is four times greater and mass approximately four times greater. Nonrelativistic model.",
+    "ref": "HW 11 · 27.56",
+    "prompt": "Cyclotron B = 0.85 T, maximum orbit radius 0.40 m. Proton q = 1.60 × 10⁻¹⁹ C, m = 1.67 × 10⁻²⁷ kg. Alpha q = 3.20 × 10⁻¹⁹ C, m = 6.64 × 10⁻²⁷ kg. Find proton maximum energy in J/eV, period, B needed to double energy, and alpha maximum energy at 0.85 T.",
+    "topic": "cyclotron",
+    "priority": "Core",
+    "book": "27.52",
+    "kind": "Homework",
+    "answerText": "Proton 5.54 MeV; period 77.2 ns; doubling requires 1.20 T; alpha 5.57 MeV.",
+    "n": 7
+  },
+  {
+    "id": "hw-27-37",
+    "problem": "27.37",
+    "title": "Lift-off of a conducting bar",
+    "given": "Bar L = 0.500 m, mass 0.750 kg, B = 0.450 T into the page; current runs rightward. Series resistance starts at 25.0 Ω, then falls to 2.0 Ω.",
+    "find": "Find maximum battery voltage before lift-off, then initial acceleration after resistance falls.",
+    "figure": "hw-27-37",
+    "original": "homework-late-figures/27-37-question.png",
+    "steps": [
+      {
+        "title": "Part (a): balance the weight at lift-off",
+        "math": "N+ILB-mg=0,\\quad N=0\\text{ at lift-off}\\\\I_{max}=\\frac{mg}{LB}=\\frac{(0.750)(9.80)}{(0.500)(0.450)}=32.6667\\ \\mathrm A\\\\V_{max}=I_{max}R=(32.6667)(25.0)=816.7\\ \\mathrm V"
+      },
+      {
+        "title": "Part (b): reduce the resistance",
+        "math": "I'=\\frac{V_{max}}{R'}=\\frac{816.7}{2.0}=408.3\\ \\mathrm A\\\\F_B=I'LB=(408.3)(0.500)(0.450)=91.875\\ \\mathrm N\\\\a=\\frac{F_B-mg}{m}=\\frac{91.875-7.350}{0.750}=112.7\\ \\mathrm{m/s^2}"
+      }
+    ],
+    "answer": "Maximum ≈ 817 V; initial acceleration ≈ 113 m/s² upward.",
+    "note": "",
+    "check": "This is the initial acceleration while current still flows through the contacts; the circuit breaks when the bar lifts off.",
+    "ref": "HW 11 · 27.37",
+    "prompt": "Bar L = 0.500 m, mass 0.750 kg, B = 0.450 T into the page; current runs rightward. Series resistance starts at 25.0 Ω, then falls to 2.0 Ω. Find maximum battery voltage before lift-off, then initial acceleration after resistance falls.",
+    "topic": "bonus",
+    "priority": "Core",
+    "book": "27.31",
+    "kind": "Homework",
+    "answerText": "Maximum ≈ 817 V; initial acceleration ≈ 113 m/s² upward.",
+    "n": 8
+  },
+  {
+    "id": "hw-27-41",
+    "problem": "27.41",
+    "title": "Torque about a loop hinge",
+    "given": "Rectangle abcd: vertical ab = cd = 0.200 m; horizontal bc = da = 0.350 m. Clockwise current 5.00 A; B = 1.20 T rightward; hinge along left side ab.",
+    "find": "Find force directions, identify which force torques the hinge, and calculate torque.",
+    "figure": "hw-27-41",
+    "original": "homework-late-figures/27-41-question.png",
+    "steps": [
+      {
+        "title": "Find the four forces",
+        "math": "\\mathbf F=I\\mathbf L\\times\\mathbf B\\\\F_{ab}=F_{cd}=ILB=(5.00)(0.200)(1.20)=1.20\\ \\mathrm N\\\\F_{bc}=F_{da}=ILB\\sin0^\\circ=0"
+      },
+      {
+        "title": "Find torque about the hinge",
+        "math": "\\tau_{ab}=0\\quad\\text{(force at the hinge)}\\\\\\tau_{cd}=F_{cd}(0.350)=(1.20)(0.350)=0.420\\ \\mathrm{N\\,m}"
+      }
+    ],
+    "answer": "Only cd torques the hinge: 1.20 N outward; torque 0.420 N m.",
+    "note": "Force on ab is into the page; force on cd is out of the page. The other two sides are parallel to B.",
+    "check": "The right side cd swings out of the page. Net force is zero, but the force couple produces nonzero torque.",
+    "ref": "HW 11 · 27.41",
+    "prompt": "Rectangle abcd: vertical ab = cd = 0.200 m; horizontal bc = da = 0.350 m. Clockwise current 5.00 A; B = 1.20 T rightward; hinge along left side ab. Find force directions, identify which force torques the hinge, and calculate torque.",
+    "topic": "bonus",
+    "priority": "Core",
+    "book": "27.37",
+    "kind": "Homework",
+    "answerText": "Only cd torques the hinge: 1.20 N outward; torque 0.420 N m.",
+    "n": 9
+  },
+  {
+    "id": "hw-27-42",
+    "problem": "27.42",
+    "title": "Rotating a current loop",
+    "given": "Loop 0.220 m × 0.350 m, I = 1.95 A counterclockwise, B = 1.50 T into page. Initially loop plane is perpendicular to B; then rotate 30° with left side outward and right side inward.",
+    "find": "Find net force and torque before and after rotation.",
+    "figure": "hw-27-42",
+    "original": "homework-late-figures/27-42-question.png",
+    "steps": [
+      {
+        "title": "Before rotation",
+        "math": "A=(0.220)(0.350)=0.0770\\ \\mathrm{m^2}\\\\\\mu=IA=(1.95)(0.0770)=0.15015\\ \\mathrm{A\\,m^2}\\\\F_{net}=0,\\quad\\tau=\\mu B\\sin180^\\circ=0"
+      },
+      {
+        "title": "After rotation",
+        "math": "\\theta=180^\\circ-30^\\circ=150^\\circ\\\\\\tau=\\mu B\\sin\\theta=(0.15015)(1.50)\\sin150^\\circ\\\\\\tau=0.113\\ \\mathrm{N\\,m},\\quad F_{net}=0"
+      }
+    ],
+    "answer": "Both net forces zero; torque 0 initially, then 0.113 N m continuing the rotation.",
+    "note": "",
+    "check": "The initial magnetic moment is opposite B (unstable equilibrium). After the stated rotation the torque continues that rotation, with left side moving further out.",
+    "ref": "HW 11 · 27.42",
+    "prompt": "Loop 0.220 m × 0.350 m, I = 1.95 A counterclockwise, B = 1.50 T into page. Initially loop plane is perpendicular to B; then rotate 30° with left side outward and right side inward. Find net force and torque before and after rotation.",
+    "topic": "bonus",
+    "priority": "Core",
+    "book": "27.38",
+    "kind": "Homework",
+    "answerText": "Both net forces zero; torque 0 initially, then 0.113 N m continuing the rotation.",
+    "n": 10
+  },
+  {
+    "id": "hw-27-69",
+    "problem": "27.69",
+    "title": "Suspended loop in equilibrium",
+    "given": "Loop width 6.00 cm, height 8.00 cm, mass per length 0.15 g/cm, current 8.2 A as in handout. Hinge is its upper 6 cm side; plane tilts 30° from yz-plane. B is parallel to y.",
+    "find": "Find magnitude and direction of B needed for equilibrium.",
+    "figure": "hw-27-69",
+    "original": "homework-late-figures/27-69-question.png",
+    "steps": [
+      {
+        "title": "Find loop mass and gravity torque",
+        "math": "m=\\lambda[2(w+h)]=(0.15\\ \\mathrm{g/cm})[2(6.00+8.00)\\ \\mathrm{cm}]\\\\m=4.20\\ \\mathrm g=0.00420\\ \\mathrm{kg}\\\\\\tau_g=mg\\frac h2\\sin30^\\circ"
+      },
+      {
+        "title": "Balance magnetic torque",
+        "math": "A=wh=(0.0600)(0.0800)=0.00480\\ \\mathrm{m^2}\\\\\\tau_B=IAB\\cos30^\\circ=\\tau_g\\\\B=\\frac{mg(h/2)\\tan30^\\circ}{IA}\\\\=\\frac{(0.00420)(9.80)(0.0400)\\tan30^\\circ}{(8.2)(0.00480)}\\\\B=0.0242\\ \\mathrm T"
+      }
+    ],
+    "answer": "0.0242 T along +y.",
+    "note": "",
+    "check": "B points upward along +y for the shown current. The wire loop’s centre of mass lies halfway down; counting only the bottom wire would underestimate gravity torque.",
+    "ref": "HW 11 · 27.69",
+    "prompt": "Loop width 6.00 cm, height 8.00 cm, mass per length 0.15 g/cm, current 8.2 A as in handout. Hinge is its upper 6 cm side; plane tilts 30° from yz-plane. B is parallel to y. Find magnitude and direction of B needed for equilibrium.",
+    "topic": "bonus",
+    "priority": "Extension",
+    "book": "27.65",
+    "kind": "Homework",
+    "answerText": "0.0242 T along +y.",
+    "n": 11
+  },
+  {
+    "id": "hw-26-6",
+    "problem": "26.6",
+    "title": "Find the source from an ammeter",
+    "given": "45 Ω and 35 Ω are in series with a parallel group: 25 Ω (ammeter branch), 15 Ω, and (15 Ω + 10 Ω). Ideal ammeter reads 1.25 A; voltmeter spans 45 Ω.",
+    "find": "Find voltmeter reading and battery emf.",
+    "figure": "hw-26-6",
+    "original": "homework-late-figures/26-6-question.png",
+    "steps": [
+      {
+        "title": "Find the voltage across the parallel group",
+        "math": "V_p=I_{25}R_{25}=(1.25)(25.0)=31.25\\ \\mathrm V"
+      },
+      {
+        "title": "Add the branch currents",
+        "math": "I_{15}=\\frac{31.25}{15.0}=2.0833\\ \\mathrm A\\\\I_{15+10}=\\frac{31.25}{15.0+10.0}=1.25\\ \\mathrm A\\\\I_{total}=1.25+2.0833+1.25=4.5833\\ \\mathrm A"
+      },
+      {
+        "title": "Find the meter reading and emf",
+        "math": "V_{45}=(4.5833)(45.0)=206.25\\ \\mathrm V\\\\\\mathcal E=I_{total}(45.0+35.0)+V_p\\\\=(4.5833)(80.0)+31.25=397.92\\ \\mathrm V"
+      }
+    ],
+    "answer": "Voltmeter ≈ 206 V; battery emf ≈ 398 V.",
+    "note": "",
+    "check": "The lower 15 Ω and 10 Ω are in series; treating all four resistors as parallel gives a wrong source voltage.",
+    "ref": "HW 9 · 26.6",
+    "prompt": "45 Ω and 35 Ω are in series with a parallel group: 25 Ω (ammeter branch), 15 Ω, and (15 Ω + 10 Ω). Ideal ammeter reads 1.25 A; voltmeter spans 45 Ω. Find voltmeter reading and battery emf.",
+    "topic": "rc kirchhoff",
+    "priority": "Support",
+    "book": "26.6",
+    "kind": "Homework",
+    "answerText": "Voltmeter ≈ 206 V; battery emf ≈ 398 V.",
+    "n": 12
+  },
+  {
+    "id": "hw-27-19",
+    "problem": "27.19",
+    "title": "Cosmic-ray semicircle",
+    "given": "Particles have |q| = 3e, m = 12mₚ and enter downward into B = 0.250 T out of the page. They curve to the right through a semicircle of diameter 0.950 m.",
+    "find": "Find speed and charge sign, assess gravity, and compare entry/exit speeds.",
+    "figure": "hw-27-19",
+    "original": "homework-late-figures/27-19-question.png",
+    "steps": [
+      {
+        "title": "Find the speed",
+        "math": "r=0.950/2=0.475\\ \\mathrm m\\\\|q|vB=\\frac{mv^2}{r}\\quad\\Rightarrow\\quad v=\\frac{|q|Br}{m}\\\\v=\\frac{3(1.602\\times10^{-19})(0.250)(0.475)}{12(1.673\\times10^{-27})}\\\\v=2.84\\times10^6\\ \\mathrm{m/s}"
+      },
+      {
+        "title": "Check gravity and speed change",
+        "math": "\\frac{F_B}{mg}=\\frac{mv^2/r}{mg}=\\frac{v^2}{rg}\\\\=\\frac{(2.843\\times10^6)^2}{(0.475)(9.80)}=1.74\\times10^{12}\\\\\\mathbf F_B\\cdot\\mathbf v=0\\quad\\Rightarrow\\quad v_{exit}=v_{entry}"
+      }
+    ],
+    "answer": "2.84 × 10⁶ m/s; negative charge; negligible gravity; unchanged speed.",
+    "note": "With velocity downward and B out of the page, positive charge would bend left. The shown path bends right, so the charge is negative.",
+    "check": "Gravity is negligible. Magnetic force does no work, so entry and exit speeds are equal.",
+    "ref": "HW 10 · 27.19",
+    "prompt": "Particles have |q| = 3e, m = 12mₚ and enter downward into B = 0.250 T out of the page. They curve to the right through a semicircle of diameter 0.950 m. Find speed and charge sign, assess gravity, and compare entry/exit speeds.",
+    "topic": "em cyclotron",
+    "priority": "Support",
+    "book": "27.19",
+    "kind": "Homework",
+    "answerText": "2.84 × 10⁶ m/s; negative charge; negligible gravity; unchanged speed.",
+    "n": 13
+  },
+  {
+    "id": "hw-27-65",
+    "problem": "27.65",
+    "title": "Rail-gun acceleration",
+    "given": "A bar of mass m and length L bridges horizontal rails in uniform vertical field B, carrying constant current I across the bar as shown in the handout. Ignore friction and gravity for the motion.",
+    "find": "Derive force and distance from rest to speed v; evaluate for 11.2 km/s, B = 0.80 T, I = 2.0 × 10³ A, m = 25 kg, L = 0.50 m.",
+    "figure": "hw-27-65",
+    "original": "homework-late-figures/27-65-question.png",
+    "steps": [
+      {
+        "title": "Find force and distance symbolically",
+        "math": "F_B=ILB,\\quad a=\\frac{ILB}{m}\\\\v^2=2ad\\quad\\Rightarrow\\quad d=\\frac{mv^2}{2ILB}"
+      },
+      {
+        "title": "Substitute the launch values",
+        "math": "F_B=(2.0\\times10^3)(0.50)(0.80)=800\\ \\mathrm N\\\\a=800/25=32\\ \\mathrm{m/s^2}\\\\d=\\frac{25(11.2\\times10^3)^2}{2(2.0\\times10^3)(0.50)(0.80)}\\\\d=1.96\\times10^6\\ \\mathrm m\\approx1960\\ \\mathrm{km}"
+      }
+    ],
+    "answer": "F = ILB along rails; d = mv²/(2ILB); example distance 1.96 × 10⁶ m.",
+    "note": "",
+    "check": "Force points along the rails away from the source for the shown current. The 1960 km distance illustrates the limits of this simplified launch model.",
+    "ref": "HW 11 · 27.65",
+    "prompt": "A bar of mass m and length L bridges horizontal rails in uniform vertical field B, carrying constant current I across the bar as shown in the handout. Ignore friction and gravity for the motion. Derive force and distance from rest to speed v; evaluate for 11.2 km/s, B = 0.80 T, I = 2.0 × 10³ A, m = 25 kg, L = 0.50 m.",
+    "topic": "bonus",
+    "priority": "Extension",
+    "book": "27.59",
+    "kind": "Homework",
+    "answerText": "F = ILB along rails; d = mv²/(2ILB); example distance 1.96 × 10⁶ m.",
+    "n": 14
+  },
+  {
+    "id": "t8-q6",
+    "tutorial": 8,
+    "number": "6",
+    "title": "Potential change along a circuit segment",
+    "pages": [
+      2
+    ],
+    "question": "Travel from A to B through a 20 V source (− then +), a 20 Ω resistor carrying 1.5 A from A toward B, and a 12 V source (+ then −). Find VB − VA.",
+    "steps": [
+      {
+        "title": "Assign each signed voltage change",
+        "body": "Crossing − to + gives a rise; going with current through a resistor gives a drop; crossing + to − gives a drop.",
+        "math": "\\Delta V_1=+20\\ \\mathrm V,\\quad\\Delta V_R=-IR=-30\\ \\mathrm V,\\quad\\Delta V_2=-12\\ \\mathrm V"
+      },
+      {
+        "title": "Add the changes from A to B",
+        "body": "The sum is the requested final-minus-initial potential.",
+        "math": "V_B-V_A=20-30-12=-22\\ \\mathrm V"
+      }
+    ],
+    "answer": "V_B-V_A=-22\\ \\mathrm V\\quad\\text{(B)}",
+    "check": "The B endpoint lies 22 V below A; reversing the traversal reverses every term. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-08.pdf",
+      "title": "8 DC Circuits B Force on Charges.pdf",
+      "pages": [
+        2
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448804/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-08-p2.webp",
+        "page": 2,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 8 · Q6",
+    "prompt": "Travel from A to B through a 20 V source (− then +), a 20 Ω resistor carrying 1.5 A from A toward B, and a 12 V source (+ then −). Find VB − VA.",
+    "topic": "kirchhoff",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t8-q6",
+    "answerMath": "V_B-V_A=-22\\ \\mathrm V",
+    "n": 15
+  },
+  {
+    "id": "t8-q5",
+    "tutorial": 8,
+    "number": "5",
+    "title": "Direction of current in a resistor branch",
+    "pages": [
+      2
+    ],
+    "question": "In the diagram the middle branch has a 20 Ω resistor below a 50 V source (+ at top), with 1.8 A upward. The left branch has a 30 V source (+ at top) and a bottom 10 Ω resistor. Find the current magnitude and direction through the 10 Ω resistor.",
+    "steps": [
+      {
+        "title": "Set the bottom/right node to zero",
+        "body": "Move upward through the middle branch: a 36 V drop across the resistor is followed by a 50 V rise across the source.",
+        "math": "V_T-V_B=50-(1.8)(20)=14\\ \\mathrm V"
+      },
+      {
+        "title": "Find the lower-left node potential",
+        "body": "The left source puts the top node 30 V above its lower terminal.",
+        "math": "V_L=V_T-30=14-30=-16\\ \\mathrm V\\qquad(V_B=0)"
+      },
+      {
+        "title": "Use Ohm’s law with a direction",
+        "body": "The right end of the 10 Ω resistor is at 0 V and its left end is at −16 V; conventional current flows right to left.",
+        "math": "I_{10}=\\frac{V_B-V_L}{10}=\\frac{0-(-16)}{10}=1.6\\ \\mathrm A"
+      }
+    ],
+    "answer": "I_{10}=1.6\\ \\mathrm A\\ \\text{right to left}\\quad\\text{(A)}",
+    "check": "The middle current sets the node voltage without needing the unspecified right-hand R. The loop voltage changes sum to zero.",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-08.pdf",
+      "title": "8 DC Circuits B Force on Charges.pdf",
+      "pages": [
+        2
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448804/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-08-p2.webp",
+        "page": 2,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 8 · Q5",
+    "prompt": "In the diagram the middle branch has a 20 Ω resistor below a 50 V source (+ at top), with 1.8 A upward. The left branch has a 30 V source (+ at top) and a bottom 10 Ω resistor. Find the current magnitude and direction through the 10 Ω resistor.",
+    "topic": "kirchhoff",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t8-q5",
+    "answerMath": "I_{10}=1.6\\ \\mathrm A\\ \\text{right to left}",
+    "n": 16
+  },
+  {
+    "id": "t8-q4",
+    "tutorial": 8,
+    "number": "4",
+    "title": "Power in the diagonal resistor",
+    "pages": [
+      1
+    ],
+    "question": "A 12 V source feeds a top resistor R. From its right-hand node to the source return, a diagonal resistor 2R is in parallel with two other R resistors in series. With R = 3.0 Ω, find power in the diagonal 2R resistor.",
+    "steps": [
+      {
+        "title": "Reduce the two return paths",
+        "body": "The side-and-bottom path has resistance 2R, equal to the diagonal path. Their parallel equivalent is R.",
+        "math": "R_{\\mathrm{return}}=(2R)\\parallel(2R)=R,\\qquad R_{\\mathrm{tot}}=2R=6.0\\ \\Omega"
+      },
+      {
+        "title": "Find the return-path voltage",
+        "body": "The source voltage divides equally between top R and the return equivalent R.",
+        "math": "I_{\\mathrm{source}}=\\frac{12}{6}=2.0\\ \\mathrm A,\\qquad V_{2R}=I_{\\mathrm{source}}R=6.0\\ \\mathrm V"
+      },
+      {
+        "title": "Calculate diagonal power",
+        "body": "The actual diagonal resistance is 2R = 6.0 Ω.",
+        "math": "P_{2R}=\\frac{V_{2R}^2}{2R}=\\frac{6.0^2}{6.0}=6.0\\ \\mathrm W"
+      }
+    ],
+    "answer": "P_{2R}=6.0\\ \\mathrm W\\quad\\text{(C)}",
+    "check": "Each return branch carries 1 A; the two branch currents sum to 2 A. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-08.pdf",
+      "title": "8 DC Circuits B Force on Charges.pdf",
+      "pages": [
+        1
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448804/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-08-p1.webp",
+        "page": 1,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 8 · Q4",
+    "prompt": "A 12 V source feeds a top resistor R. From its right-hand node to the source return, a diagonal resistor 2R is in parallel with two other R resistors in series. With R = 3.0 Ω, find power in the diagonal 2R resistor.",
+    "topic": "kirchhoff rc",
+    "priority": "Support",
+    "kind": "Tutorial",
+    "figure": "t8-q4",
+    "answerMath": "P_{2R}=6.0\\ \\mathrm W",
+    "n": 17
+  },
+  {
+    "id": "t9-q10",
+    "tutorial": 9,
+    "number": "10",
+    "title": "Proton orbit after acceleration",
+    "pages": [
+      3
+    ],
+    "question": "A proton accelerates from rest through 2.5 kV, then enters B=0.60 T perpendicularly. Find its circular-path radius.",
+    "steps": [
+      {
+        "title": "Convert electric energy to kinetic energy",
+        "body": "The gain in kinetic energy is eΔV.",
+        "math": "\\frac12m_pv^2=e\\Delta V\\quad\\Rightarrow\\quad v=\\sqrt{\\frac{2e\\Delta V}{m_p}}=6.92\\times10^5\\,\\mathrm{m/s}"
+      },
+      {
+        "title": "Find the magnetic radius",
+        "body": "Substitute the speed into the radial-force result.",
+        "math": "r=\\frac{m_pv}{eB}=\\frac1B\\sqrt{\\frac{2m_p\\Delta V}{e}}=0.0120\\,\\mathrm m"
+      }
+    ],
+    "answer": "r\\approx12\\,\\mathrm{mm}\\quad\\text{(b)}",
+    "check": "The speed is much less than c, consistent with nonrelativistic energy. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        3
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p3.webp",
+        "page": 3,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q10",
+    "prompt": "A proton accelerates from rest through 2.5 kV, then enters B=0.60 T perpendicularly. Find its circular-path radius.",
+    "topic": "em cyclotron",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q10",
+    "answerMath": "r\\approx12\\,\\mathrm{mm}",
+    "n": 18
+  },
+  {
+    "id": "t9-q8",
+    "tutorial": 9,
+    "number": "8",
+    "title": "Distance travelled in circular motion",
+    "pages": [
+      3
+    ],
+    "question": "A proton follows a circular path of radius 2.0 mm in B=0.25 T. Find its total distance in 1.0 s, using m=1.67×10⁻²⁷ kg and q=1.6×10⁻¹⁹ C.",
+    "steps": [
+      {
+        "title": "Balance radial force",
+        "body": "Magnetic force supplies centripetal acceleration.",
+        "math": "qvB=\\frac{mv^2}{r}\\quad\\Rightarrow\\quad v=\\frac{qBr}{m}=4.79\\times10^4\\,\\mathrm{m/s}"
+      },
+      {
+        "title": "Use constant speed",
+        "body": "Magnetism changes direction without changing speed; distance is speed times time.",
+        "math": "s=vt=(4.79\\times10^4)(1.0)=4.79\\times10^4\\,\\mathrm m"
+      }
+    ],
+    "answer": "s\\approx48\\,\\mathrm{km}\\quad\\text{(d)}",
+    "check": "Distance counts every revolution; it is not the final displacement. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        3
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p3.webp",
+        "page": 3,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q8",
+    "prompt": "A proton follows a circular path of radius 2.0 mm in B=0.25 T. Find its total distance in 1.0 s, using m=1.67×10⁻²⁷ kg and q=1.6×10⁻¹⁹ C.",
+    "topic": "cyclotron",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q8",
+    "answerMath": "s\\approx48\\,\\mathrm{km}",
+    "n": 19
+  },
+  {
+    "id": "t9-q9",
+    "tutorial": 9,
+    "number": "9",
+    "title": "Electron cyclotron period",
+    "pages": [
+      3
+    ],
+    "question": "An electron moves in a circle of radius 15 cm in a 3.0 G uniform field. Find the period.",
+    "steps": [
+      {
+        "title": "Convert gauss to tesla",
+        "body": "Use 1 G=10⁻⁴ T.",
+        "math": "B=3.0\\times10^{-4}\\,\\mathrm T"
+      },
+      {
+        "title": "Eliminate the radius",
+        "body": "Combining T=2πr/v with r=mv/(|q|B) makes the period independent of radius.",
+        "math": "T=\\frac{2\\pi m_e}{eB}=\\frac{2\\pi(9.11\\times10^{-31})}{(1.60\\times10^{-19})(3.0\\times10^{-4})}=1.19\\times10^{-7}\\,\\mathrm s"
+      }
+    ],
+    "answer": "T\\approx0.12\\,\\mu\\mathrm s\\quad\\text{(a)}",
+    "check": "The radius affects speed but cancels from the nonrelativistic period. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        3
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p3.webp",
+        "page": 3,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q9",
+    "prompt": "An electron moves in a circle of radius 15 cm in a 3.0 G uniform field. Find the period.",
+    "topic": "em cyclotron",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q9",
+    "answerMath": "T\\approx0.12\\,\\mu\\mathrm s",
+    "n": 20
+  },
+  {
+    "id": "t8-q9",
+    "tutorial": 8,
+    "number": "9",
+    "title": "Infer field direction from an electron force",
+    "pages": [
+      3
+    ],
+    "question": "An electron moves in +x and experiences magnetic force in +z. Given Bx = 0, determine the magnetic-field direction.",
+    "steps": [
+      {
+        "title": "Account for negative charge",
+        "body": "F = q(v × B). For an electron, v × B must point opposite the force, toward −z.",
+        "math": "\\mathbf v\\times\\mathbf B\\ \\parallel\\ -\\hat{\\mathbf z}"
+      },
+      {
+        "title": "Apply the right-hand rule",
+        "body": "Since x × y = z, x × (−y) = −z. A z component of B would create an unwanted y force, so Bz = 0.",
+        "math": "\\hat{\\mathbf x}\\times(-\\hat{\\mathbf y})=-\\hat{\\mathbf z}"
+      }
+    ],
+    "answer": "\\mathbf B\\ \\text{points in the negative y direction. (A)}",
+    "check": "Multiplying the −z cross product by negative electron charge produces the specified +z force. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-08.pdf",
+      "title": "8 DC Circuits B Force on Charges.pdf",
+      "pages": [
+        3
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448804/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-08-p3.webp",
+        "page": 3,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 8 · Q9",
+    "prompt": "An electron moves in +x and experiences magnetic force in +z. Given Bx = 0, determine the magnetic-field direction.",
+    "topic": "em",
+    "priority": "Support",
+    "kind": "Tutorial",
+    "figure": "t8-q9",
+    "answerMath": "\\mathbf B\\ \\text{points in the negative y direction.}",
+    "n": 21
+  },
+  {
+    "id": "t9-q2",
+    "tutorial": 9,
+    "number": "2",
+    "title": "Net force on an L-shaped wire",
+    "pages": [
+      1
+    ],
+    "question": "A 25 A current flows from x=−2 m to 0, then y=0 to 3 m, in B=40 mT in +z. Find the force magnitude.",
+    "steps": [
+      {
+        "title": "Use endpoint displacement",
+        "body": "For a uniform field, the integral of dℓ equals end minus start.",
+        "math": "\\Delta\\mathbf r=2\\mathbf i+3\\mathbf j\\;\\mathrm m"
+      },
+      {
+        "title": "Add perpendicular force components",
+        "body": "Use i×k=−j and j×k=i.",
+        "math": "\\mathbf F=I\\Delta\\mathbf r\\times\\mathbf B=25(2\\mathbf i+3\\mathbf j)\\times0.040\\mathbf k=3\\mathbf i-2\\mathbf j\\;\\mathrm N"
+      },
+      {
+        "title": "Take the magnitude",
+        "body": "Combine components by Pythagoras.",
+        "math": "|\\mathbf F|=\\sqrt{3^2+(-2)^2}=3.61\\,\\mathrm N"
+      }
+    ],
+    "answer": "F\\approx3.6\\,\\mathrm N\\quad\\text{(d)}",
+    "check": "The two segments separately produce −2j N and +3i N. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        1
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p1.webp",
+        "page": 1,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q2",
+    "prompt": "A 25 A current flows from x=−2 m to 0, then y=0 to 3 m, in B=40 mT in +z. Find the force magnitude.",
+    "topic": "bonus",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q2",
+    "answerMath": "F\\approx3.6\\,\\mathrm N",
+    "n": 22
+  },
+  {
+    "id": "t9-q3",
+    "tutorial": 9,
+    "number": "3",
+    "title": "Force on an inverted U-shaped wire",
+    "pages": [
+      1
+    ],
+    "question": "A wire rises a distance L, runs 2L in +x, then descends L. Current follows this path; uniform B points +y. Find the net magnetic force.",
+    "steps": [
+      {
+        "title": "Separate the three segments",
+        "body": "The two vertical legs are parallel or antiparallel to B, so each has zero magnetic force.",
+        "math": "\\mathbf F_{\\mathrm{legs}}=0"
+      },
+      {
+        "title": "Find the horizontal force",
+        "body": "The top segment carries current in +x, so i×j=k.",
+        "math": "\\mathbf F=I(2L\\mathbf i)\\times(B\\mathbf j)=2IBL\\mathbf k"
+      }
+    ],
+    "answer": "\\mathbf F=2IBL\\,\\mathbf k\\quad\\text{(b)}",
+    "check": "The endpoint displacement is 2L i, which gives the same net force. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        1
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p1.webp",
+        "page": 1,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q3",
+    "prompt": "A wire rises a distance L, runs 2L in +x, then descends L. Current follows this path; uniform B points +y. Find the net magnetic force.",
+    "topic": "bonus",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q3",
+    "answerMath": "\\mathbf F=2IBL\\,\\mathbf k",
+    "n": 23
+  },
+  {
+    "id": "t9-q4",
+    "tutorial": 9,
+    "number": "4",
+    "title": "Torque on an 80-turn loop",
+    "pages": [
+      2
+    ],
+    "question": "An 80-turn rectangular loop has a=0.40 m, b=0.30 m and I=8.0 A. B=40 mT in +x. Its plane makes θ=30° with +x as shown. Find the torque magnitude about y.",
+    "steps": [
+      {
+        "title": "Identify the angle to the normal",
+        "body": "The torque formula uses the normal-to-field angle, 90°−θ, rather than the angle to the plane.",
+        "math": "A=ab=0.12\\,\\mathrm{m^2},\\quad\\alpha=60^\\circ"
+      },
+      {
+        "title": "Evaluate the dipole torque",
+        "body": "Multiply by the number of turns.",
+        "math": "\\tau=NIAB\\sin\\alpha=80(8.0)(0.12)(0.040)\\cos30^\\circ=2.66\\,\\mathrm{N\\,m}"
+      }
+    ],
+    "answer": "\\tau\\approx2.7\\,\\mathrm{N\\,m}\\quad\\text{(d)}",
+    "check": "The value is below the maximum NIAB=3.072 N·m. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        2
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p2.webp",
+        "page": 2,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q4",
+    "prompt": "An 80-turn rectangular loop has a=0.40 m, b=0.30 m and I=8.0 A. B=40 mT in +x. Its plane makes θ=30° with +x as shown. Find the torque magnitude about y.",
+    "topic": "bonus",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q4",
+    "answerMath": "\\tau\\approx2.7\\,\\mathrm{N\\,m}",
+    "n": 24
+  },
+  {
+    "id": "t9-q5",
+    "tutorial": 9,
+    "number": "5",
+    "title": "Current required for loop torque",
+    "pages": [
+      2
+    ],
+    "question": "A single-turn square loop is 50 cm on a side. A 70 mT field makes 40° with the loop plane. What current gives a torque of 1.0 N·m about the specified central axis?",
+    "steps": [
+      {
+        "title": "Find area and normal angle",
+        "body": "Convert 50 cm to 0.50 m; the normal is 50° from the field.",
+        "math": "A=(0.50)^2=0.25\\,\\mathrm{m^2}"
+      },
+      {
+        "title": "Solve for current",
+        "body": "Use sin50°=cos40°.",
+        "math": "I=\\frac{\\tau}{AB\\cos40^\\circ}=\\frac{1.0}{(0.25)(0.070)\\cos40^\\circ}=74.6\\,\\mathrm A"
+      }
+    ],
+    "answer": "I\\approx75\\,\\mathrm A\\quad\\text{(d)}",
+    "check": "Substitution gives 1.0 N·m. ",
+    "status": "worked",
+    "source": {
+      "url": "tutorial-sources/tutorial-09.pdf",
+      "title": "9 Mag Force on Charges.pdf",
+      "pages": [
+        2
+      ],
+      "topicUrl": "https://online.camosun.ca/d2l/le/content/348967/viewContent/5448845/View"
+    },
+    "figures": [
+      {
+        "url": "tutorial-figures/tutorial-09-p2.webp",
+        "page": 2,
+        "width": 1102,
+        "height": 1426
+      }
+    ],
+    "ref": "Tutorial 9 · Q5",
+    "prompt": "A single-turn square loop is 50 cm on a side. A 70 mT field makes 40° with the loop plane. What current gives a torque of 1.0 N·m about the specified central axis?",
+    "topic": "bonus",
+    "priority": "Core",
+    "kind": "Tutorial",
+    "figure": "t9-q5",
+    "answerMath": "I\\approx75\\,\\mathrm A",
+    "n": 25
+  },
+  {
+    "id": "book-26-38",
+    "ref": "Textbook 15e · 26.38",
+    "title": "Charging: current, time and power",
+    "prompt": "An initially uncharged 5.00 μF capacitor is connected in series with a 120 Ω resistor and a 36.0 V ideal battery. The switch closes at t = 0. When the capacitor voltage is 8.00 V, find (a) the current, (b) the elapsed time, and (c) the rate at which energy is stored in the capacitor.",
+    "steps": [
+      {
+        "title": "(a) Apply the loop rule at the specified instant",
+        "body": "The resistor receives the part of the source voltage that is not across the capacitor.",
+        "math": "\\mathcal E-IR-V_C=0\\quad\\Rightarrow\\quad I=\\frac{\\mathcal E-V_C}{R}=\\frac{36.0-8.00}{120}=0.2333\\ \\mathrm A"
+      },
+      {
+        "title": "(b) Solve the charging exponential",
+        "math": "\\tau=RC=(120)(5.00\\times10^{-6})=6.00\\times10^{-4}\\ \\mathrm s\\\\V_C=\\mathcal E(1-e^{-t/\\tau})\\quad\\Rightarrow\\quad e^{-t/\\tau}=1-\\frac{8.00}{36.0}=\\frac79\\\\t=-\\tau\\ln\\left(\\frac79\\right)=1.5079\\times10^{-4}\\ \\mathrm s=0.1508\\ \\mathrm{ms}"
+      },
+      {
+        "title": "(c) Distinguish capacitor power from resistor power",
+        "body": "Using U = Q²/(2C) and dQ/dt = I gives dU/dt = (Q/C)I = VCI.",
+        "math": "P_C=V_CI=(8.00)(0.233333)=1.8667\\ \\mathrm W"
+      }
+    ],
+    "answerMath": "I=0.233\\ \\mathrm A;\\qquad t=0.151\\ \\mathrm{ms};\\qquad P_C=1.87\\ \\mathrm W",
+    "check": "The source supplies 8.40 W: 6.53 W becomes resistor heat and 1.87 W is stored in C.",
+    "topic": "rc",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-38",
+    "n": 26
+  },
+  {
+    "id": "book-26-39",
+    "ref": "Textbook 15e · 26.39",
+    "title": "Immediately after switching versus long after",
+    "prompt": "An initially uncharged 4.60 μF capacitor is connected in series with a 7.50 kΩ resistor and a 245 V ideal source. Find (a) VC, (b) VR, (c) Q, and (d) I just after connection. (e) Repeat all four after a very long time.",
+    "steps": [
+      {
+        "title": "Just after connection: capacitor voltage is continuous",
+        "body": "The initial capacitor voltage is zero. The ideal source voltage is initially entirely across the resistor.",
+        "math": "V_C(0^+)=0,\\qquad V_R(0^+)=245\\ \\mathrm V\\\\Q(0^+)=CV_C=0,\\qquad I(0^+)=\\frac{245}{7.50\\times10^3}=0.0326667\\ \\mathrm A"
+      },
+      {
+        "title": "Long after connection: no DC capacitor current",
+        "body": "With no current, the resistor has no voltage drop and the capacitor has the entire source voltage.",
+        "math": "I(\\infty)=0,\\qquad V_R(\\infty)=IR=0,\\qquad V_C(\\infty)=245\\ \\mathrm V\\\\Q(\\infty)=C\\mathcal E=(4.60\\times10^{-6})(245)=1.127\\times10^{-3}\\ \\mathrm C"
+      }
+    ],
+    "answerMath": "\\begin{array}{c|cccc}&V_C&V_R&Q&I\\\\\\hline 0^+&0&245\\ \\mathrm V&0&32.7\\ \\mathrm{mA}\\\\\\infty&245\\ \\mathrm V&0&1.13\\ \\mathrm{mC}&0\\end{array}",
+    "check": "The initial short-circuit model is valid because C is initially uncharged; it is not a rule for every capacitor.",
+    "topic": "rc",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-39",
+    "n": 27
+  },
+  {
+    "id": "book-26-47",
+    "ref": "Textbook 15e · 26.47",
+    "title": "Switching limits in a capacitor network",
+    "prompt": "The capacitors in the pictured network are initially uncharged. The 100.0 V battery and ammeter are ideal. Find the ammeter reading (a) immediately after the switch closes and (b) after it has been closed a very long time.",
+    "steps": [
+      {
+        "title": "(a) Replace each initially uncharged capacitor by a short",
+        "body": "The 15 μF capacitor bypasses its parallel 25 Ω resistor. The 20 μF capacitor leaves its 50 Ω resistor connected. The 10 μF capacitor bypasses only the upper right-hand 25 Ω resistor.",
+        "math": "R_{\\rm return}=50\\parallel25=\\frac{(50)(25)}{50+25}=16.6667\\ \\Omega\\\\R_{0^+}=75+16.6667+15=106.6667\\ \\Omega\\\\I_A(0^+)=\\frac{100}{106.6667}=0.9375\\ \\mathrm A"
+      },
+      {
+        "title": "(b) Replace each capacitor by an open circuit at DC steady state",
+        "body": "The 20 μF / 50 Ω branch carries no current. The other capacitors no longer bypass their parallel resistors. The remaining resistors form one series path.",
+        "math": "R_\\infty=25+75+25+25+15=165\\ \\Omega\\\\I_A(\\infty)=\\frac{100}{165}=0.60606\\ \\mathrm A"
+      }
+    ],
+    "answerMath": "I_A(0^+)=0.938\\ \\mathrm A;\\qquad I_A(\\infty)=0.606\\ \\mathrm A",
+    "check": "Do not remove the lower right-hand 25 Ω resistor in the initial-state circuit.",
+    "topic": "rc kirchhoff",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-47",
+    "n": 28
+  },
+  {
+    "id": "book-26-48",
+    "ref": "Textbook 15e · 26.48",
+    "title": "Half the charge versus half the energy",
+    "prompt": "A 12.0 μF capacitor is initially at 50.0 V and discharges through 225 Ω. How long does it take to lose (a) half its charge and (b) half its stored energy?",
+    "steps": [
+      {
+        "title": "Calculate the time constant",
+        "math": "\\tau=RC=(225)(12.0\\times10^{-6})=2.70\\times10^{-3}\\ \\mathrm s"
+      },
+      {
+        "title": "(a) Half the charge",
+        "math": "\\frac{Q}{Q_0}=e^{-t/\\tau}=\\frac12\\quad\\Rightarrow\\quad t_Q=\\tau\\ln2\\\\t_Q=(2.70\\ \\mathrm{ms})(0.693147)=1.87150\\ \\mathrm{ms}"
+      },
+      {
+        "title": "(b) Half the energy",
+        "body": "Energy is proportional to the square of charge, not to charge itself.",
+        "math": "U=\\frac{Q^2}{2C}\\quad\\Rightarrow\\quad\\frac{U}{U_0}=\\left(\\frac Q{Q_0}\\right)^2=e^{-2t/\\tau}\\\\\\frac12=e^{-2t/\\tau}\\quad\\Rightarrow\\quad t_U=\\frac{\\tau\\ln2}{2}=0.93575\\ \\mathrm{ms}"
+      }
+    ],
+    "answerMath": "t_Q=1.87\\ \\mathrm{ms};\\qquad t_U=0.936\\ \\mathrm{ms}",
+    "check": "At half the energy, Q/Q₀ = 1/√2. At half the charge, only one quarter of the energy remains.",
+    "topic": "rc",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-48",
+    "n": 29
+  },
+  {
+    "id": "book-26-27",
+    "ref": "Textbook 15e · 26.27",
+    "title": "Reverse one battery in the familiar network",
+    "prompt": "Reverse the 10.00 V battery in the three-branch circuit from HW 9 problem 26.28; keep the 5.00 V battery unchanged. The diagram below already shows the reversed battery. Find the three branch currents and Va − Vb.",
+    "steps": [
+      {
+        "title": "Keep all reference currents left to right",
+        "body": "Let D = VL − VR. Traversing the reversed top source left to right is a 10 V rise.",
+        "math": "D=5I_t-10,\\qquad D=5I_m+5,\\qquad D=10I_b\\\\I_t=\\frac{D+10}{5},\\quad I_m=\\frac{D-5}{5},\\quad I_b=\\frac D{10}"
+      },
+      {
+        "title": "Apply the junction rule and solve",
+        "math": "I_t+I_m+I_b=0\\\\2(D+10)+2(D-5)+D=0\\quad\\Rightarrow\\quad5D+10=0\\\\D=-2.00\\ \\mathrm V\\\\I_t=1.60\\ \\mathrm A,\\qquad I_m=-1.40\\ \\mathrm A,\\qquad I_b=-0.200\\ \\mathrm A"
+      },
+      {
+        "title": "Compare the marked points using the right-hand resistors",
+        "math": "V_a-V_R=3I_t=4.80\\ \\mathrm V,\\qquad V_b-V_R=4I_m=-5.60\\ \\mathrm V\\\\V_a-V_b=4.80-(-5.60)=10.40\\ \\mathrm V"
+      }
+    ],
+    "answerMath": "I_t=1.60\\ \\mathrm A\\ (\\rightarrow),\\quad I_m=1.40\\ \\mathrm A\\ (\\leftarrow),\\quad I_b=0.200\\ \\mathrm A\\ (\\leftarrow)\\\\V_a-V_b=+10.4\\ \\mathrm V",
+    "check": "The junction check is 1.60 − 1.40 − 0.200 = 0. The source polarity, not the current-reference arrows, was reversed.",
+    "topic": "kirchhoff",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-27",
+    "n": 30
+  },
+  {
+    "id": "book-26-30",
+    "ref": "Textbook 15e · 26.30",
+    "title": "Infer an emf and test its polarity",
+    "prompt": "Both batteries have negligible internal resistance. The ideal ammeter reads 1.50 A in the direction shown. Find the unknown emf ℰ and decide whether its pictured polarity is correct.",
+    "steps": [
+      {
+        "title": "Use the known left-branch current to set the node voltage",
+        "body": "Set the common bottom node to 0 V. The 75 V source raises the potential to 75 V and the 12 Ω resistor drops 18 V.",
+        "math": "V_T=75.0-(1.50)(12.0)=57.0\\ \\mathrm V"
+      },
+      {
+        "title": "Use Ohm’s law and KCL at the top junction",
+        "math": "I_{48}=\\frac{57.0}{48.0}=1.1875\\ \\mathrm A\\quad\\text{downward}\\\\I_{\\rm right}=1.50-1.1875=0.3125\\ \\mathrm A\\quad\\text{downward}"
+      },
+      {
+        "title": "Traverse the right branch downward",
+        "body": "The pictured battery is crossed from positive to negative. A positive answer confirms its polarity.",
+        "math": "57.0-\\mathcal E-(0.3125)(15.0)=0\\\\\\mathcal E=57.0-4.6875=52.3125\\ \\mathrm V"
+      }
+    ],
+    "answerMath": "\\mathcal E=52.3\\ \\mathrm V;\\quad\\text{pictured polarity is correct.}",
+    "check": "Current enters the positive terminal of the unknown battery, so that battery absorbs electrical energy.",
+    "topic": "kirchhoff",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-30",
+    "n": 31
+  },
+  {
+    "id": "book-26-59",
+    "ref": "Textbook 15e · 26.59",
+    "title": "Three currents in a less familiar layout",
+    "prompt": "Find the three indicated currents I₁, I₂ and I₃ in the circuit below. Retain the source polarities and current arrows shown.",
+    "steps": [
+      {
+        "title": "Assign node potentials and express branch currents",
+        "body": "Set the left outer node to 0 V, the central node to x, and the right outer node to y. The node just right of the 12 V source is −12 V. The node just left of the 9 V source is y − 9 V.",
+        "math": "I_2=x+12,\\qquad I_1=x-y+9,\\qquad I_3=-\\frac{y}{10}"
+      },
+      {
+        "title": "Apply KCL at the centre and right nodes",
+        "body": "Numerical resistances below are in ohms, potentials in volts, and currents in amperes.",
+        "math": "\\frac x5+(x+12)+\\frac{x-y}{8}+(x-y+9)=0\\\\\\frac y{10}+\\frac{y-x}{8}+(y-x-9)=0\\\\93x-45y=-840,\\qquad-45x+49y=360"
+      },
+      {
+        "title": "Solve the two simultaneous equations",
+        "math": "D=(93)(49)-(-45)(-45)=2532\\\\x=\\frac{(-840)(49)-(-45)(360)}{2532}=-9.85782\\ \\mathrm V\\\\y=\\frac{(93)(360)-(-45)(-840)}{2532}=-1.70616\\ \\mathrm V"
+      },
+      {
+        "title": "Evaluate the requested currents",
+        "math": "I_1=-9.85782-(-1.70616)+9=0.848341\\ \\mathrm A\\\\I_2=-9.85782+12=2.14218\\ \\mathrm A\\\\I_3=\\frac{1.70616}{10}=0.170616\\ \\mathrm A"
+      }
+    ],
+    "answerMath": "I_1=0.848\\ \\mathrm A\\ (\\rightarrow),\\quad I_2=2.14\\ \\mathrm A\\ (\\leftarrow),\\quad I_3=0.171\\ \\mathrm A\\ (\\rightarrow)",
+    "check": "All three values are positive in the indicated directions. At the left node, 2.14218 A arrives and 1.97156 + 0.170616 A leaves.",
+    "topic": "kirchhoff",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-26-59",
+    "n": 32
+  },
+  {
+    "id": "book-27-51",
+    "ref": "Textbook 15e · 27.51",
+    "title": "Charge-to-mass ratio from a graph",
+    "prompt": "A positively charged particle starts from rest, accelerates through a potential difference ΔV, and enters a perpendicular 0.200 T uniform magnetic field. A graph of r² (m²) versus ΔV (V) has slope 1.04 × 10⁻⁶ m²/V. Determine q/m.",
+    "steps": [
+      {
+        "title": "Combine electric energy and magnetic circular motion",
+        "math": "q\\Delta V=\\frac12mv^2,\\qquad qvB=\\frac{mv^2}{r}\\\\v=\\frac{qBr}{m}\\quad\\Rightarrow\\quad q\\Delta V=\\frac{q^2B^2r^2}{2m}\\\\r^2=\\frac{2m}{qB^2}\\Delta V"
+      },
+      {
+        "title": "Identify the slope, then solve for the ratio",
+        "math": "s=\\frac{\\Delta(r^2)}{\\Delta(\\Delta V)}=\\frac{2m}{qB^2}\\quad\\Rightarrow\\quad\\frac qm=\\frac{2}{B^2s}\\\\\\frac qm=\\frac{2}{(0.200)^2(1.04\\times10^{-6})}=4.80769\\times10^7\\ \\mathrm{C/kg}"
+      }
+    ],
+    "answerMath": "\\frac qm=4.81\\times10^7\\ \\mathrm{C/kg}",
+    "check": "Use the slope of r² against voltage, not the slope of r against voltage.",
+    "topic": "em",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-27-51",
+    "n": 33
+  },
+  {
+    "id": "book-27-21",
+    "ref": "Textbook 15e · 27.21",
+    "title": "Electron gun and a circular arc",
+    "prompt": "An electron is accelerated from rest through 2.00 kV and then enters a perpendicular magnetic field. It follows a circular arc of radius 0.180 m. Find the magnitude of B.",
+    "steps": [
+      {
+        "title": "Find the electron speed from the accelerating voltage",
+        "math": "V=2.00\\ \\mathrm{kV}=2.00\\times10^3\\ \\mathrm V\\\\eV=\\frac12m_ev^2\\quad\\Rightarrow\\quad v=\\sqrt{\\frac{2eV}{m_e}}\\\\v=\\sqrt{\\frac{2(1.602\\times10^{-19})(2.00\\times10^3)}{9.11\\times10^{-31}}}=2.65217\\times10^7\\ \\mathrm{m/s}"
+      },
+      {
+        "title": "Use magnetic force as centripetal force",
+        "math": "evB=\\frac{m_ev^2}{r}\\quad\\Rightarrow\\quad B=\\frac{m_ev}{er}\\\\B=\\frac{(9.11\\times10^{-31})(2.65217\\times10^7)}{(1.602\\times10^{-19})(0.180)}=8.37887\\times10^{-4}\\ \\mathrm T"
+      }
+    ],
+    "answerMath": "B=8.38\\times10^{-4}\\ \\mathrm T=0.838\\ \\mathrm{mT}",
+    "check": "The calculation uses charge magnitude e; the electron’s negative sign controls curvature direction. The introductory model is nonrelativistic.",
+    "topic": "em",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-27-21",
+    "n": 34
+  },
+  {
+    "id": "book-27-18",
+    "ref": "Textbook 15e · 27.18",
+    "title": "Negative-hydrogen cyclotron",
+    "prompt": "A negative hydrogen ion H⁻ has one proton and two electrons, so use m ≈ mp and |q| = e. In a medical cyclotron its kinetic energy is 5.0 MeV and B = 1.9 T. Find (a) its speed and (b) its orbit radius.",
+    "steps": [
+      {
+        "title": "(a) Convert the kinetic energy and solve for speed",
+        "math": "K=(5.0\\times10^6\\ \\mathrm{eV})(1.602\\times10^{-19}\\ \\mathrm{J/eV})=8.010\\times10^{-13}\\ \\mathrm J\\\\v=\\sqrt{\\frac{2K}{m_p}}=\\sqrt{\\frac{2(8.010\\times10^{-13})}{1.673\\times10^{-27}}}=3.09\\times10^7\\ \\mathrm{m/s}"
+      },
+      {
+        "title": "(b) Balance magnetic and centripetal forces",
+        "math": "|q|vB=\\frac{mv^2}{r}\\quad\\Rightarrow\\quad r=\\frac{mv}{|q|B}\\\\r=\\frac{(1.673\\times10^{-27})(3.09445\\times10^7)}{(1.602\\times10^{-19})(1.9)}=0.1701\\ \\mathrm m"
+      }
+    ],
+    "answerMath": "v\\approx3.1\\times10^7\\ \\mathrm{m/s};\\qquad r\\approx0.17\\ \\mathrm m",
+    "check": "Use one elementary charge, not two. Negative charge reverses the direction of bending compared with a proton; it does not make the radius negative.",
+    "topic": "cyclotron",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-27-18",
+    "n": 35
+  },
+  {
+    "id": "book-27-29",
+    "ref": "Textbook 15e · 27.29",
+    "title": "Bent wire crossing a finite field region",
+    "prompt": "A wire carries 4.50 A to the right, then upward through a 30.0 cm step, then right again. The field region is 60.0 cm wide and has B = 0.240 T out of the page. Find the net magnetic force on the portion of wire inside the field.",
+    "steps": [
+      {
+        "title": "Include only lengths within the magnetic field",
+        "body": "Take +x right, +y up and +z out of the page. The two horizontal pieces together span 0.600 m; the vertical step is 0.300 m. Wire outside the region feels no magnetic force.",
+        "math": "\\sum\\vec L=(0.600\\hat x+0.300\\hat y)\\ \\mathrm m,\\qquad\\vec B=0.240\\hat z\\ \\mathrm T"
+      },
+      {
+        "title": "Add the segment forces",
+        "math": "\\vec F=I\\sum\\vec L\\times\\vec B\\\\\\vec F=(4.50)(0.240)(0.300\\hat x-0.600\\hat y)\\\\\\vec F=(0.324\\hat x-0.648\\hat y)\\ \\mathrm N"
+      },
+      {
+        "title": "Calculate magnitude and direction",
+        "math": "F=\\sqrt{0.324^2+0.648^2}=0.72449\\ \\mathrm N\\\\\\phi=\\tan^{-1}\\!\\left(\\frac{0.648}{0.324}\\right)=63.435^\\circ"
+      }
+    ],
+    "answerMath": "F=0.724\\ \\mathrm N,\\qquad63.4^\\circ\\text{ below the rightward horizontal.}",
+    "check": "Use the 30.0 cm vertical wire length and only the horizontal lengths inside the field.",
+    "topic": "bonus",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-27-29",
+    "n": 36
+  },
+  {
+    "id": "book-27-36",
+    "ref": "Textbook 15e · 27.36",
+    "title": "Loop torque, magnetic moment and shape",
+    "prompt": "A single-turn rectangular loop is 5.0 cm × 8.0 cm and carries 6.2 A. Its plane is parallel to a 0.19 T field. Find (a) its torque, (b) its magnetic moment, and (c) the greatest torque possible with the same total wire length and current.",
+    "steps": [
+      {
+        "title": "(a) Use the angle between the normal and the field",
+        "body": "A plane parallel to B has its normal perpendicular to B, so the torque is maximal for this area.",
+        "math": "A=(0.050)(0.080)=0.00400\\ \\mathrm{m^2}\\\\\\tau=IAB\\sin90^\\circ=(6.2)(0.00400)(0.19)=0.004712\\ \\mathrm{N\\,m}"
+      },
+      {
+        "title": "(b) Find the magnetic moment",
+        "math": "\\mu=IA=(6.2)(0.00400)=0.0248\\ \\mathrm{A\\,m^2}"
+      },
+      {
+        "title": "(c) A circular one-turn loop maximizes area for fixed perimeter",
+        "math": "L=2(0.050+0.080)=0.260\\ \\mathrm m\\\\r=\\frac L{2\\pi},\\qquad A_{\\rm circle}=\\pi r^2=\\frac{L^2}{4\\pi}=0.00537944\\ \\mathrm{m^2}\\\\\\tau_{\\max}=IB\\frac{L^2}{4\\pi}=(6.2)(0.19)(0.00537944)=0.0063370\\ \\mathrm{N\\,m}"
+      }
+    ],
+    "answerMath": "\\tau=4.7\\times10^{-3}\\ \\mathrm{N\\,m};\\quad\\mu=2.5\\times10^{-2}\\ \\mathrm{A\\,m^2}\\\\\\tau_{\\max}=6.3\\times10^{-3}\\ \\mathrm{N\\,m}\\quad\\text{(circle, plane parallel to B)}",
+    "check": "For N equal circular turns made from the same total wire length, NIA = IL²/(4πN), so extra turns cannot beat one circle here.",
+    "topic": "bonus",
+    "priority": "Follow-up",
+    "kind": "Textbook",
+    "figure": "book-27-36",
+    "n": 37
+  },
+  {
+    "id": "model-em",
+    "ref": "Model A · e/m experiment",
+    "title": "Derive the electron charge-to-mass model",
+    "kind": "Model rehearsal",
+    "priority": "Instructor hint",
+    "topic": "em",
+    "figure": "model-em",
+    "prompt": "An electron starts approximately at rest and is accelerated through voltage V. It moves in a circle of radius r in the nearly uniform central field of two Helmholtz coils. Each coil has N turns and radius R, and their separation is R. Given B = (8/(5√5)) μ₀NI/R = αI, derive e/m in terms of V, I and r. State which measurements are needed, explain a suitable straight-line graph, and predict the effect of doubling I at fixed V. Use N = 130 and R = 0.150 m to find α. Also recover the given coil-field relation from the circular-loop field on p. 5 of Formula Package 2 v2.",
+    "steps": [
+      {
+        "title": "Electric acceleration supplies kinetic energy",
+        "body": "Use e as the positive magnitude of electron charge and V as the positive accelerating voltage.",
+        "math": "eV=\\frac12m_ev^2"
+      },
+      {
+        "title": "The magnetic force supplies centripetal acceleration",
+        "body": "The beam enters perpendicular to B. The force changes direction, not speed.",
+        "math": "evB=\\frac{m_ev^2}{r}\\quad\\Rightarrow\\quad v=\\frac{eBr}{m_e}"
+      },
+      {
+        "title": "Eliminate the unmeasured speed",
+        "math": "eV=\\frac12m_e\\left(\\frac{eBr}{m_e}\\right)^2=\\frac{e^2B^2r^2}{2m_e}\\\\\\frac{e}{m_e}=\\frac{2V}{B^2r^2}=\\frac{2V}{\\alpha^2I^2r^2}"
+      },
+      {
+        "title": "Derive the coil-pair field using package p. 5",
+        "body": "The circular-loop table gives the on-axis field and says to multiply by N for N turns. At the midpoint, each coil is a distance R/2 away and their fields add.",
+        "math": "B_{\\rm one}(z)=\\frac{\\mu_0NIR^2}{2(R^2+z^2)^{3/2}}\\\\B_{\\rm pair}=2B_{\\rm one}(R/2)=\\frac{\\mu_0NIR^2}{(R^2+R^2/4)^{3/2}}\\\\B_{\\rm pair}=\\frac8{5\\sqrt5}\\frac{\\mu_0NI}{R}=\\alpha I"
+      },
+      {
+        "title": "Evaluate the coil constant",
+        "body": "N is the turns per coil. R is the coil radius; r is the beam radius. The final Helmholtz-pair formula is not printed directly in Formula Package 2 v2; the preceding step derives it from the circular-coil field on p. 5.",
+        "math": "\\alpha=\\frac8{5\\sqrt5}\\frac{\\mu_0N}{R}=\\frac8{5\\sqrt5}\\frac{(4\\pi\\times10^{-7})(130)}{0.150}\\\\\\alpha=7.79286\\times10^{-4}\\ \\mathrm{T/A}"
+      },
+      {
+        "title": "Read the ratio from a graph and predict a change",
+        "body": "Measure V, I and the beam diameter 2r. At fixed I, plot r² vertically against V horizontally.",
+        "math": "r^2=\\frac{2}{(e/m_e)\\alpha^2I^2}V,\\qquad s=\\frac{\\Delta(r^2)}{\\Delta V}\\\\\\frac e{m_e}=\\frac{2}{\\alpha^2I^2s};\\qquad r\\propto I^{-1}\\text{ at fixed }V"
+      }
+    ],
+    "answerMath": "\\frac e{m_e}=\\frac{2V}{\\alpha^2I^2r^2};\\quad\\alpha=7.79286\\times10^{-4}\\ \\mathrm{T/A}\\\\I\\rightarrow2I\\ \\Longrightarrow\\ r\\rightarrow r/2",
+    "check": "Assumptions: negligible initial speed, nonrelativistic motion, beam perpendicular to B, approximately uniform coil field, and negligible stray fields.",
+    "n": 38
+  },
+  {
+    "id": "model-cyclotron",
+    "ref": "Model B · TRIUMF / cyclotron",
+    "title": "Derive and explain the ideal cyclotron model",
+    "kind": "Model rehearsal",
+    "priority": "Instructor hint",
+    "topic": "cyclotron",
+    "figure": "model-cyclotron",
+    "prompt": "For a particle of mass m and charge magnitude |q| moving perpendicular to uniform B, derive the orbit radius, revolution period, frequency, and maximum kinetic energy at outer radius R. Explain what changes the speed and what bends the path. If each gap crossing gives energy |q|Vgap, determine the number of crossings needed to go from Ki to Kf and the number per revolution.",
+    "steps": [
+      {
+        "title": "Magnetic force determines the orbit radius",
+        "math": "|q|vB=\\frac{mv^2}{r}\\quad\\Rightarrow\\quad r=\\frac{mv}{|q|B}"
+      },
+      {
+        "title": "Eliminate radius from the period",
+        "math": "T=\\frac{2\\pi r}{v}=\\frac{2\\pi}{v}\\frac{mv}{|q|B}=\\frac{2\\pi m}{|q|B}\\\\f=\\frac1T=\\frac{|q|B}{2\\pi m}"
+      },
+      {
+        "title": "Use the largest available orbit to obtain the energy limit",
+        "math": "v_{\\max}=\\frac{|q|BR}{m}\\\\K_{\\max}=\\frac12mv_{\\max}^2=\\frac{q^2B^2R^2}{2m}"
+      },
+      {
+        "title": "Explain the two fields and count gap crossings",
+        "body": "Inside a dee the magnetic force is perpendicular to velocity and does no work. The alternating electric field in the gap does positive work at each correctly timed crossing. The polarity reverses each half-turn; there are two crossings per revolution.",
+        "math": "\\Delta K_{\\rm crossing}=|q|V_{\\rm gap},\\qquad N_{\\rm cross}=\\frac{K_f-K_i}{|q|V_{\\rm gap}}\\\\N_{\\rm rev}\\approx\\frac{N_{\\rm cross}}2"
+      }
+    ],
+    "answerMath": "r=\\frac{mv}{|q|B},\\quad T=\\frac{2\\pi m}{|q|B},\\quad f=\\frac{|q|B}{2\\pi m}\\\\K_{\\max}=\\frac{q^2B^2R^2}{2m},\\quad\\Delta K_{\\rm rev}=2|q|V_{\\rm gap}",
+    "check": "This is the ideal nonrelativistic model used in the assigned problems, not a full description of the real TRIUMF machine. For a minimum integer number of crossings, round upward.",
+    "n": 39
+  }
+]

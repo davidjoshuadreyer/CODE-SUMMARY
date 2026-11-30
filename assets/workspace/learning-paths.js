@@ -71,6 +71,11 @@ window.TESSELATE_PATHS = {
     ],
     "practice": [
       {
+        "title": "CK 3 · Practice quiz",
+        "url": "phys210/ck3-quiz.html",
+        "summary": "39 PDF-style questions grouped by instructor hint, with textbook diagrams and revealable solutions. Uses Formula Package 2 v2."
+      },
+      {
         "title": "CK 3 · Hints & question map",
         "url": "phys210/ck3.html",
         "summary": "December 1: homework and tutorials first, then 12 textbook follow-ups. Compare the hints and check edition numbers."

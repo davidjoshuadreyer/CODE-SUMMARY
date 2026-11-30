@@ -283,3 +283,10 @@ Run the game rule checks with `node --test dev/card-janggi-test.mjs dev/equation
 `phys210/ck3.html` maps the November 23 D2L hints to 14 homework and 11 tutorial questions, followed by 12 additional textbook questions. It uses the November 24 rescheduled date (December 1, 9:00–9:50), preserves the announcement’s ambiguity about the number of questions, and distinguishes model alternatives from required circuit topics. Source-specific numbers are matched to Young & Freedman 15e; repeated homework/textbook questions are counted once. Existing course explanations are reused; textbook follow-ups have question crops and method cues, not full solutions.
 
 Edit `dev/physics-ck3-content.cjs` and run `node dev/build-physics-ck3.cjs`, then `node dev/build-workspace-catalog.cjs` and `node dev/build-learning-paths.cjs`. The question-image manifest preserves page numbers and normalized crop rectangles. Checkbox progress saves locally under `tesselate-physics-ck3-v1`. Topic/search/progress filters apply to both banks. Hash links open the correct question and clear incompatible filters. Printing retains the current visible/open state. The map is featured on the workspace home and Physics course page.
+
+
+## CK 3 PDF-style practice quiz (November 30, 2026)
+
+`phys210/ck3-quiz.html` contains the 39 questions from the CK3 practice PDFs, grouped by the instructor’s five hints with PDF question numbers retained, with the same vector diagrams and full worked solutions behind native reveal controls. It assumes Formula Package 2 v2 is available. RC notes use Qi and Qf to distinguish initial and final charge. The two matching PDFs are in `phys210/ck3-quiz-downloads/`.
+
+Edit `dev/physics-ck3-quiz.json`, `dev/physics-ck3-quiz-guide.html`, and the quiz CSS/JS, then run `node dev/build-physics-ck3-quiz.cjs`. The SVGs are in `phys210/ck3-quiz-diagrams/`. Hint/progress filters and direct Q-number links preserve PDF numbering. Notes and checkmarks save under `tesselate-physics-ck3-quiz-v1` in this browser only; solutions always start hidden. Reveals work without JavaScript. The workspace, learning path, and CK3 map link to this quiz.
