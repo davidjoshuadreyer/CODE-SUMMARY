@@ -2803,6 +2803,19 @@ window.TESSELATE_CATALOG = {
         "ref-d2l-phys210-5448835"
       ],
       "builtin": true
+    },
+    {
+      "id": "page-cGh5czIxMC9lbS1kZXJpdmF0aW9uLmh0bWw",
+      "courseId": "phys210",
+      "title": "CK 3 · e/m fill-in practice",
+      "kind": "Quiz",
+      "url": "phys210/em-derivation.html",
+      "body": "",
+      "description": "Rebuild the electron charge-to-mass derivation in eight moves, with hints, answer checks and a fresh practice round.",
+      "referenceIds": [
+        "ref-d2l-phys210-5448828"
+      ],
+      "builtin": true
     }
   ],
   "references": [

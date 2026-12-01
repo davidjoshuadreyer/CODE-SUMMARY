@@ -43,6 +43,12 @@ const physicsCK3=resources.find(r=>r.url==='phys210/ck3.html');
 if(physicsCK3)Object.assign(physicsCK3,{title:'CK 3 · Hints & question map',description:'December 1 CK 3: 25 homework/tutorial questions, 12 textbook follow-ups, model derivations and verified handout/15e numbering. Hints checked November 25.',kind:'Study notes',referenceIds:['ref-d2l-phys210-5448828','ref-d2l-phys210-5448823','ref-d2l-phys210-5448827']});
 const physicsCK3Quiz=resources.find(r=>r.url==='phys210/ck3-quiz.html');
 if(physicsCK3Quiz)Object.assign(physicsCK3Quiz,{title:'CK 3 · Practice quiz with revealable solutions',description:'39 PDF questions organized by the instructor’s five hints, with textbook diagrams, revealable solutions and Formula Package 2 v2 references.',kind:'Quiz',referenceIds:['ref-d2l-phys210-5448835']});
+const physicsEMDrill = resources.find(resource => resource.url === 'phys210/em-derivation.html');
+if (physicsEMDrill) Object.assign(physicsEMDrill, {
+  title: 'CK 3 · e/m fill-in practice', kind: 'Quiz',
+  description: 'Rebuild the electron charge-to-mass derivation in eight moves, with hints, answer checks and a fresh practice round.',
+  referenceIds: ['ref-d2l-phys210-5448828']
+});
 const physicsMidterm2=resources.find(r=>r.url==='phys210/midterm-2.html');
 if(physicsMidterm2)Object.assign(physicsMidterm2,{title:'Midterm 2 · Topic map & worked solutions',description:'October 30 midterm: 86 tutorial, homework and textbook solutions, signed-in manual links and a tilted-capacitor angle solver. D2L checked October 28.',kind:'Study notes'});
 const engrReps=resources.find(r=>r.url==='engr290/assignment-practice.html');
