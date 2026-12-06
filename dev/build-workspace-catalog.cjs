@@ -11,7 +11,7 @@ const courses = [
  {id:'matrix',code:'MATH 251',name:'Matrix Algebra',semester:'Winter 2026',description:'Linear systems, matrices, and transformations.',symbol:'Mx'},
  {id:'c',code:'COMP',name:'C Programming',semester:'Winter 2026',description:'From the fundamentals to pointers and data structures.',symbol:'C'},
  {id:'stats',code:'STAT 254',name:'Statistics',semester:'Winter 2026',description:'Probability, distributions, and statistical inference.',symbol:'σ'},
- {id:'engr290',code:'ENGR 290',name:'Materials and Thermodynamics',semester:'Fall 2026',description:'Crystal structures, bonding, defects, dislocations, and diffusion. Lessons and practice based on the supplied materials.',symbol:'En'},
+ {id:'engr290',code:'ENGR 290',name:'Materials and Thermodynamics',semester:'Fall 2026',description:'Engineering materials and thermodynamics. The final covers the second half, with worked Assignments 3 and 4, property tables, cycle review and timed practice.',symbol:'En'},
  {id:'math250b',code:'MATH 250B',name:'Intermediate Calculus 2',semester:'Fall 2026',description:'Partial derivatives, optimization, multiple integrals, and vector calculus. Typeset lessons and practice using the supplied 2025 references.',symbol:'∇'},
  {id:'comp139e',code:'COMP 139E',name:'Data Structures & Applications',semester:'Fall 2026',description:'Five covered lecture decks with ten simple programs, 18 tutorials, nine lab guides, and an online C++ editor with member suggestions.',symbol:'C++'}
 ];
@@ -51,6 +51,28 @@ if (physicsEMDrill) Object.assign(physicsEMDrill, {
 });
 const physicsMidterm2=resources.find(r=>r.url==='phys210/midterm-2.html');
 if(physicsMidterm2)Object.assign(physicsMidterm2,{title:'Midterm 2 · Topic map & worked solutions',description:'October 30 midterm: 86 tutorial, homework and textbook solutions, signed-in manual links and a tilted-capacitor angle solver. D2L checked October 28.',kind:'Study notes'});
+const thermoTopics = require('./engr290-thermodynamics.cjs');
+const thermoSources = [...new Set(thermoTopics.flatMap(t=>t.sources).concat('5506268'))];
+const thermoPages = {
+ 'final':['Thermodynamics final review','Study notes',[...thermoSources,'5506267','final-timetable'],'Equations, worked examples and readings for the second half.'],
+ 'exam':['Thermodynamics final practice test','Practice exam',thermoSources,'Timed thermodynamics practice across six topics.'],
+ 'thermodynamics-quiz':['Thermodynamics topic quiz','Quiz',thermoSources,'Choose a topic and check answers as you go.'],
+ 'assignment-3-solutions':['Assignment 3 · First and second laws','Worked solutions',['5506268','5350196','5350197'],'Seven calculations, with the formula sheet and printable solutions.'],
+ 'assignment-4-solutions':['Assignment 4 · Vapour cycles','Worked solutions',['5506269','5350197'],'Three worked power and refrigeration cycles, with state-property lookups.'],
+ 'assignment-1-solutions':['Assignment 1 · Clean worked solutions','Worked solutions',['5465527','5465529'],'Six materials questions with full calculations and diagrams.'],
+ 'assignment-2-solutions':['Assignment 2 · Clean worked solutions','Worked solutions',['5494675','5494677'],'Fourteen materials questions with full calculations and diagrams.'],
+ 'midterm':['First-half materials midterm pack','Study notes',['5500595','5500596'],'Study guide, printable practice and answer keys.'],
+ 'midterm-quiz':['First-half materials midterm quiz','Quiz',['5500595','5500596'],'Non-calculator practice on first-half materials.'],
+ 'quiz':['First-half materials topic quiz','Quiz',['5465527'],'Opening materials practice with immediate feedback.'],
+ 'materials-exam':['First-half materials practice test','Practice exam',['5465527','5494675'],'Opening materials topics for midterm review.'],
+ 'review':['Materials and Thermodynamics · Course review','Study notes',[...thermoSources,'5465527','5494675'],'Start with the thermodynamics final or revisit the materials midterm.'],
+ 'assignments':['Assignments 1–4 and worked solutions','Study notes',['5465527','5494675','5506268','5506269'],'Handouts and solutions for both halves of the course.'],
+ 'materials':['ENGR 290 · Course materials','Study notes',[],'Fall 2026 D2L sources checked December 6.']
+};
+for (const [slug,[title,kind,ids,description]] of Object.entries(thermoPages)) {
+ const entry = resources.find(r=>r.url===`engr290/${slug}.html`);
+ if(entry) Object.assign(entry,{title,kind,description,referenceIds:ids.map(id=>'ref-d2l-engr290-'+id)});
+}
 const engrReps=resources.find(r=>r.url==='engr290/assignment-practice.html');
 if(engrReps)Object.assign(engrReps,{title:'Assignments 1 & 2 · Multiple-choice reps',kind:'Practice quiz',description:'42 questions covering all 20 assigned problems, with hints, worked solutions and missed-question retries.',referenceIds:['ref-d2l-engr290-5465527','ref-d2l-engr290-5494675']});
 const compPractice=require('../comp139e/practice-exercises.json');
@@ -101,5 +123,25 @@ walk('ENGR 290','engr290');
 walk('Math 250B','math250b');
 walk('comp139e/workspace/reference/course','comp139e');
 for(const rel of compSources)references.push({id:'ref-'+id(rel),courseId:'comp139e',name:rel.endsWith('/README.md')?rel.replace('comp139e/workspace/','').replace('/README.md',' guide'):path.basename(rel),url:url(rel),size:fs.statSync(path.join(root,rel)).size,stage:'unreviewed',notes:'Imported from the existing COMP 139E course setup.',builtin:true,createdAt:'2026-09-21T00:00:00.000Z'});
-fs.writeFileSync(path.join(root,'assets/workspace/catalog.js'),'/* Generated by dev/build-workspace-catalog.cjs. */\nwindow.TESSELATE_CATALOG = '+JSON.stringify({courses,resources,references},null,2)+';\n');
-console.log(`Catalog: ${courses.length} courses, ${resources.length} study pages, ${references.length} references.`);
+const catalogPath = path.join(root,'assets/workspace/catalog.js');
+const catalog = {courses,resources,references};
+const onlyCourse = process.argv.find(arg=>arg.startsWith('--course='))?.slice(9);
+if (onlyCourse) {
+ if (!courses.some(c=>c.id===onlyCourse)) throw new Error('Unknown course '+onlyCourse);
+ const context = {window:{}};
+ require('node:vm').runInNewContext(fs.readFileSync(catalogPath,'utf8'),context);
+ for (const key of Object.keys(catalog)) {
+  const previous = context.window.TESSELATE_CATALOG[key];
+  const matches = item=>(item.courseId||item.id)===onlyCourse;
+  const current = catalog[key].filter(matches);
+  const byId = new Map(current.map(item=>[item.id,item]));
+  catalog[key] = previous.flatMap(item=>{
+   if (!matches(item)) return [item];
+   const replacement = byId.get(item.id);
+   byId.delete(item.id);
+   return replacement?[replacement]:[];
+  }).concat([...byId.values()]);
+ }
+}
+fs.writeFileSync(catalogPath,'/* Generated by dev/build-workspace-catalog.cjs. */\nwindow.TESSELATE_CATALOG = '+JSON.stringify(catalog,null,2)+';\n');
+console.log(`Catalog: ${catalog.courses.length} courses, ${catalog.resources.length} study pages, ${catalog.references.length} references.`);

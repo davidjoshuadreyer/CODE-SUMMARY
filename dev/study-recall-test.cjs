@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const R=require('../assets/workspace/study-recall'),M=require('../assets/workspace/study-memory'),E=require('../assets/workspace/study-engine');
 const ctx={window:{}};for(const f of ['learning-paths','study-mcq'])vm.runInNewContext(fs.readFileSync('assets/workspace/'+f+'.js','utf8'),ctx);
 const cards=JSON.parse(JSON.stringify(ctx.window.TESSELATE_STUDY_MCQ)),topics=E.topics(ctx.window.TESSELATE_PATHS),date='2026-09-28',now=date+'T20:00:00Z';
-assert.equal(cards.length,224);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
+assert.equal(cards.length,248);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
 for(const t of topics)assert(cards.filter(c=>R.topicIds(c).includes(t.id)).length>=2,t.id);
 for(const c of cards){assert.equal(c.options.length,4);assert.equal(new Set(c.options).size,4);assert(c.back&&c.source);assert(R.topicIds(c).every(id=>topics.some(t=>t.id===id)));assert.deepEqual(R.choices(c,date).map(o=>o.index).sort(),[0,1,2,3]);}
 assert(new Set(cards.map(c=>R.choices(c,date).findIndex(o=>o.index===c.correct))).size===4,'Correct choices must appear in varied positions');

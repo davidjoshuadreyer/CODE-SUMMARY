@@ -5,6 +5,13 @@ const topics=E.topics(ctx.window.TESSELATE_PATHS),byId=new Map(topics.map(t=>[t.
 const cards=groups.flatMap(g=>g.rows.map(([id,front,right,...rest])=>({id:'mcq-'+id,prep:Boolean(g.prep),topic:g.topics[0],topics:g.topics,front,options:[right,...rest.slice(0,3)],correct:0,back:rest[3],source:byId.get(g.topics[0]).url,supplemental:g.topics[0].startsWith('ecet-ch')&&Number(g.topics[0].slice(7))>3})));
 const aliases={0:18,1:18,2:19,4:20,6:21,11:22,12:22};
 for(const q of require('./comp139e-content.cjs').questions){const topic='comp139e-'+q.topic;cards.push({id:'mcq-comp-'+q.id,topic,topics:[topic,...(aliases[q.topic]!==undefined?['comp139e-'+aliases[q.topic]]:[])],front:q.prompt.replaceAll('`',''),options:q.options.map(x=>x.replaceAll('`','')),correct:q.correct,back:q.explanation.replaceAll('`',''),source:byId.get(topic).url});}
+const materialsTopicCount = require('../engr290/content.json').lessons.length;
+for (const [i,t] of require('./engr290-thermodynamics.cjs').entries()) {
+  const topic = 'engr290-'+(materialsTopicCount+i);
+  t.questions.forEach(([front,options,correct,back],j)=>cards.push({
+    id:'mcq-thermo-'+t.id+'-'+(j+1),topic,topics:[topic],front,options,correct,back,source:byId.get(topic).url
+  }));
+}
 assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
 for(const c of cards){assert(c.front&&c.back);assert.equal(c.options.length,4);assert.equal(new Set(c.options).size,4);assert(c.options.every(x=>x&&x.length<230));assert(c.topics.every(id=>byId.has(id)));assert(c.correct>=0&&c.correct<4);}
 for(const t of topics)assert(cards.filter(c=>c.topics.includes(t.id)).length>=2,'Missing recall coverage: '+t.id);

@@ -36,6 +36,7 @@ const ranges=(course,nums)=>nums.map(i=>course+'-'+i);
 function scope(e){
  if(e.coverage)return {label:(e.coverageConfirmed?'Instructor-confirmed: ':'Personal review scope: ')+e.coverage,confirmed:Boolean(e.coverageConfirmed),topics:[]};
  const id=e.id;
+ if(id==='engr290-final')return {label:'Second-half thermodynamics · Assignments 3 and 4 and the posted thermodynamics lectures.',confirmed:true,topics:ranges('engr290',[5,6,7,8,9,10])};
  if(id==='f26-29')return {label:'Posted scope: §§11.7, 12.1–12.7. The pacing sheet labels coverage tentative; check for instructor updates.',confirmed:true,topics:['11.7','12.1','12.2','12.3','12.4','12.5','12.6','12.7'].map(s=>'calc-'+s)};
  if(id==='f26-30')return {label:'Posted scope: §§12.8–12.10, 13.1–13.6. Subject to instructor updates.',confirmed:true,topics:['12.8','12.9','12.10','13.1','13.2','13.3','13.4','13.5','13.6'].map(s=>'calc-'+s)};
  if(id==='f26-31')return {label:'Posted scope: §§11.8, 13.7–13.9, 14.1–14.2. Subject to instructor updates.',confirmed:true,topics:['11.8','13.7','13.8','13.9','14.1','14.2'].map(s=>'calc-'+s)};

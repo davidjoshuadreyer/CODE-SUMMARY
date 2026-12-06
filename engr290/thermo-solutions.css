@@ -1,0 +1,37 @@
+main .question { border-top: 1px solid var(--line); padding-top: 1.5rem; margin: 2rem 0; }
+.question h2 span { display: block; font-size: .85em; font-weight: 500; }
+.question h3 { margin: 1.2rem 0 .35rem; }
+.question .equation { overflow-x: auto; padding: .25rem; }
+.question .katex-display { margin: .45em 0; }
+.question .katex-display > .katex { text-align: left; }
+.question .answer { border: 1px solid var(--accent); border-radius: 4px; padding: .65rem 1rem; margin: 1rem 0; }
+.question .answer h3 { margin: 0; font-size: 1rem; }
+.question .check { color: var(--muted); }
+.question-nav { margin: 1.3rem 0; }
+.solution-label { font-weight: 650; }
+@page {
+  size: letter; margin: .64in .68in .62in;
+  @top-left { content: 'ENGR 290 · Thermodynamics'; font: 9pt Georgia, serif; }
+  @bottom-center { content: counter(page); font: 9pt Georgia, serif; }
+}
+@page :first { @top-left { content: none; } }
+@media print {
+  html, body { background: white !important; color: black !important; }
+  header, footer, .skip, .actions, .question-nav, .course-sources, .answer h3 { display: none !important; }
+  body, main#main { font: 10.6pt/1.25 KaTeX_Main, "Times New Roman", serif; color: black; padding: 0; margin: 0; max-width: none; }
+  main#main > .eyebrow, main#main h1 { text-align: center; color: black; font: bold 13pt/1.15 KaTeX_Main, serif; letter-spacing: 0; text-transform: none; margin: 0 0 3pt; }
+  main#main .solution-label { width: 68%; margin: 7pt auto 10pt; padding: 3pt; border: 3px double black; text-align: center; }
+  main#main .question { border: 0; padding: 0; margin: 0 0 10pt; break-inside: avoid; }
+  main#main .question + .question { border-top: .5pt solid #555; padding-top: 9pt; }
+  main#main .question h2 { font: bold 11pt/1.2 KaTeX_Main, serif; color: black; margin: 0 0 5pt; letter-spacing: 0; }
+  main#main .question h2 span { display: inline; font: inherit; margin-left: 5pt; }
+  main#main .question h3 { font: bold 10.6pt/1.2 KaTeX_Main, serif; margin: 6pt 0 2pt; color: black; }
+  main#main .question p { font: inherit; color: black; margin: 3pt 0; }
+  main#main .question .equation { padding: 1pt 0 1pt 10pt; overflow: visible; }
+  main#main .question .katex { font-size: 1em; }
+  main#main .question .katex-display { margin: 2pt 0; }
+  main#main .question .answer { display: table; margin: 5pt 0; border: .8pt solid black; border-radius: 0; padding: 3pt 8pt; }
+  main#main .answer .equation { padding: 0; }
+  main#main .question .check { font-size: 9pt; }
+  .paper-3 #q3, .paper-3 #q5, .paper-3 #q7, .paper-4 #q2, .paper-4 #q3 { break-before: page; }
+}

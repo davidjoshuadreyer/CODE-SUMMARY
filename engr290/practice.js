@@ -1,9 +1,10 @@
 (() => {
  'use strict';
- const bank=window.STUDY_COURSE||window.ENGR290, exam=location.pathname.endsWith('/exam.html');
+ const bank=window.STUDY_COURSE||window.ENGR290, exam=location.pathname.endsWith('/exam.html') || location.pathname.endsWith('/materials-exam.html');
  const $=s=>document.querySelector(s), key=(bank.id||'engr290')+'-practice-v1-'+(exam?'exam':'quiz');
  const formatter=window.StudyFormat||window.StudyMath;
  const esc=formatter?formatter.format:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const lessonURL=topic=>bank.lessons[topic].url || bank.lessons[topic].slug+'.html';
  const question=id=>bank.questions.find(q=>q.id===id);
  let attempt=null, clock=null, saved=null;
  const requested=new URLSearchParams(location.search).get('topic');
@@ -13,7 +14,7 @@
  try{const value=JSON.parse(localStorage.getItem(key));if(valid(value))saved=value;}catch{}
  if(saved){$('#resume').hidden=false;$('#resume').textContent=saved.submitted?'View previous result':'Resume saved attempt';}
  function shuffle(items){const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
- function explanation(q){const picked=attempt.answers[q.id],ok=picked===q.correct;return `<div class="feedback"><strong class="${ok?'correct':'incorrect'}">${ok?'Correct':picked===undefined?'Unanswered':'Incorrect'}</strong><p>Answer: ${esc(q.options[q.correct])}</p><p>${esc(q.explanation)}</p><a href="${bank.lessons[q.topic].slug}.html">Review this lesson →</a></div>`;}
+ function explanation(q){const picked=attempt.answers[q.id],ok=picked===q.correct;return `<div class="feedback"><strong class="${ok?'correct':'incorrect'}">${ok?'Correct':picked===undefined?'Unanswered':'Incorrect'}</strong><p>Answer: ${esc(q.options[q.correct])}</p><p>${esc(q.explanation)}</p><a href="${lessonURL(q.topic)}">Review this lesson →</a></div>`;}
  function updateStatus(){const answered=Object.keys(attempt.answers).length;$('#answered').textContent=`${answered} of ${attempt.ids.length} answered`;}
  function timer(){if(!exam||attempt.submitted)return;const seconds=Math.max(0,Math.ceil((attempt.deadline-Date.now())/1000));$('#timer').textContent=`Time left: ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;if(seconds===0)finish(true);}
  function render(){
@@ -31,7 +32,7 @@
   const correct=attempt.ids.filter(id=>attempt.answers[id]===question(id).correct).length;
   const missed=attempt.ids.filter(id=>attempt.answers[id]!==question(id).correct);
   const topics=[...new Set(missed.map(id=>question(id).topic))];
-  $('#results').innerHTML=`<p class="eyebrow">${attempt.expired?'TIME IS UP':'ATTEMPT COMPLETE'}</p><h2>${correct} / ${attempt.ids.length} · ${Math.round(correct/attempt.ids.length*100)}%</h2><p>${attempt.ids.length-Object.keys(attempt.answers).length} unanswered. Each question is worth one point.</p>${topics.length?`<h3>Topics to revisit</h3><ul>${topics.map(t=>`<li><a href="${bank.lessons[t].slug}.html">${esc(bank.lessons[t].title)}</a></li>`).join('')}</ul>`:'<p>All correct. Try another set to reinforce what you know.</p>'}<div class="actions"><button id="again" class="primary">New attempt</button>${missed.length?'<button id="retry">Practise missed questions</button>':''}<button id="print">Print results</button></div>${attempt.ids.map((id,i)=>{const q=question(id);return `<details><summary>${i+1}. ${esc(q.prompt)} — ${attempt.answers[id]===q.correct?'Correct':'Review'}</summary><p>Your answer: ${attempt.answers[id]===undefined?'Unanswered':esc(q.options[attempt.answers[id]])}</p>${explanation(q)}</details>`;}).join('')}`;
+  $('#results').innerHTML=`<p class="eyebrow">${attempt.expired?'TIME IS UP':'ATTEMPT COMPLETE'}</p><h2>${correct} / ${attempt.ids.length} · ${Math.round(correct/attempt.ids.length*100)}%</h2><p>${attempt.ids.length-Object.keys(attempt.answers).length} unanswered. Each question is worth one point.</p>${topics.length?`<h3>Topics to revisit</h3><ul>${topics.map(t=>`<li><a href="${lessonURL(t)}">${esc(bank.lessons[t].title)}</a></li>`).join('')}</ul>`:'<p>All correct. Try another set to reinforce what you know.</p>'}<div class="actions"><button id="again" class="primary">New attempt</button>${missed.length?'<button id="retry">Practise missed questions</button>':''}<button id="print">Print results</button></div>${attempt.ids.map((id,i)=>{const q=question(id);return `<details><summary>${i+1}. ${esc(q.prompt)} — ${attempt.answers[id]===q.correct?'Correct':'Review'}</summary><p>Your answer: ${attempt.answers[id]===undefined?'Unanswered':esc(q.options[attempt.answers[id]])}</p>${explanation(q)}</details>`;}).join('')}`;
   $('#again').addEventListener('click',reset);$('#print').addEventListener('click',()=>window.print());
   if($('#retry'))$('#retry').addEventListener('click',()=>start(missed));
   $('#results').focus();

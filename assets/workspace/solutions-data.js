@@ -2508,5 +2508,49 @@ window.TESSELATE_SOLUTIONS = {
         ]
       }
     ]
+  },
+  "engr-assignment-3": {
+    "title": "ENGR 290 · Assignment 3 · First and second laws",
+    "status": "Worked solutions · 7 questions",
+    "source": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506268/View",
+    "walkthrough": "engr290/assignment-3-solutions.html",
+    "files": [
+      {
+        "label": "Printable worked solutions",
+        "url": "engr290/assignment-3-worked-solutions.pdf"
+      },
+      {
+        "label": "One-page thermodynamics formula sheet",
+        "url": "engr290/assignment-3-formula-sheet.pdf"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Energy balances, entropy and Carnot limits",
+        "steps": [
+          "Open the walkthrough for the equations, substitutions and answer checks."
+        ]
+      }
+    ]
+  },
+  "engr-assignment-4": {
+    "title": "ENGR 290 · Assignment 4 · Vapour cycles",
+    "status": "Worked solutions · 3 questions",
+    "source": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506269/View",
+    "walkthrough": "engr290/assignment-4-solutions.html",
+    "files": [
+      {
+        "label": "Printable worked solutions",
+        "url": "engr290/assignment-4-worked-solutions.pdf"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Rankine cycles and R-134a refrigeration",
+        "steps": [
+          "Open the walkthrough for the equations, substitutions and answer checks."
+        ]
+      }
+    ]
   }
 };

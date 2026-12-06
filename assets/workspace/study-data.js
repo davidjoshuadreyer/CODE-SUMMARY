@@ -971,8 +971,15 @@ window.TESSELATE_STUDY_DATA = {
 };
 // Undated assessments stay visible and are never assigned an invented exam day.
 window.TESSELATE_STUDY_DATA.events.push(
- {id:'engr-midterm',course:'engr290',title:'Midterm · date to confirm',date:'',type:'test',certainty:'unknown',time:'Not confirmed',note:'Syllabus says week 7 (Oct 19–23); outline points to week 8 (around Oct 27). Confirm with instructor.',source:'https://online.camosun.ca/d2l/le/content/347881/viewContent/5421419/View'},
+ {id:'engr-midterm',course:'engr290',title:'Materials midterm',date:'2026-11-09',type:'test',certainty:'posted',time:'',note:'Revised date in the October 20 course announcement.',source:'https://online.camosun.ca/d2l/le/news/347881/714898/view'},
+ {id:'engr-assignment-3',course:'engr290',title:'Assignment 3 · First and second laws',date:'',dateLabel:'Due date not posted',time:'',type:'assignment',certainty:'unknown',source:'https://online.camosun.ca/d2l/le/content/347881/viewContent/5506268/View'},
+ {id:'engr-assignment-4',course:'engr290',title:'Assignment 4 · Vapour cycles',date:'',dateLabel:'Due date not posted',time:'',type:'assignment',certainty:'unknown',source:'https://online.camosun.ca/d2l/le/content/347881/viewContent/5506269/View'},
  {id:'comp-midterm',course:'comp139e',title:'Midterm · date to confirm',date:'',type:'test',certainty:'unknown',time:'Not confirmed',note:'The week of Oct 26 lists midterm review, not a confirmed exam.',source:'https://syllabus.camosun.ca/en-US/doc/8iq26ia3x/2026F-COMP-139E-X01A-Data-Structures-and-Applications?mode=view'},
  {id:'comp-lab2-due',course:'comp139e',title:'Lab 2 · confirm submission deadline',date:'',type:'assignment',certainty:'unknown',time:'Before the next lab',note:'No lab in the week of Sep 28. Exact next lab time needs confirmation.',source:'https://online.camosun.ca/d2l/lms/dropbox/dropbox.d2l?ou=347338'}
 );
-window.TESSELATE_STUDY_DATA.courses.forEach(c=>window.TESSELATE_STUDY_DATA.events.push({id:c.id+'-final',course:c.id,title:'Final exam · date to confirm',date:'',type:'test',certainty:'unknown',time:'Not confirmed',note:'Individual date, time and room are not posted in this snapshot. Math outlines give the Dec 14–22 exam period.',source:'https://online.camosun.ca/d2l/home'}));
+window.TESSELATE_STUDY_DATA.events.push({
+ id:'engr290-final',course:'engr290',title:'Thermodynamics final',date:'2026-12-18',time:'1:30 p.m.',type:'test',certainty:'posted',
+ note:'ENGR 290 X01 · IN/PISE/329B. Second-half thermodynamics, including Assignments 3 and 4.',
+ source:'https://camosun.ca/sites/default/files/2026-10/camosun-college-exam-schedule-fall-2026.pdf#page=8'
+});
+window.TESSELATE_STUDY_DATA.courses.filter(c=>c.id!=='engr290').forEach(c=>window.TESSELATE_STUDY_DATA.events.push({id:c.id+'-final',course:c.id,title:'Final exam · date to confirm',date:'',type:'test',certainty:'unknown',time:'Not confirmed',note:'Individual date, time and room are not posted in this snapshot. Math outlines give the Dec 14–22 exam period.',source:'https://online.camosun.ca/d2l/home'}));

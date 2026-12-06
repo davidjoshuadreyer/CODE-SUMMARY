@@ -1,0 +1,19 @@
+.topic-links { display: grid; gap: .35rem; margin: 1.5rem 0 2rem; }
+.thermo-equations { overflow-x: auto; padding: .3rem 1rem; background: var(--soft); }
+.thermo-equations .katex-display { text-align: left; }
+.thermo-equations .katex-display > .katex { text-align: left; }
+#main section[id] { scroll-margin-top: 1rem; }
+#main .worked h3 { margin: 0; }
+
+.cycle-figure { border-block: 1px solid var(--line); padding: 1rem 0; margin: 1.25rem 0; }
+.cycle-figure figcaption { font-weight: 650; margin-bottom: .75rem; }
+.cycle-figure ol { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; padding: 0; margin: 0; }
+.cycle-figure li { position: relative; }
+.cycle-figure li:not(:last-child)::after { content: '→'; position: absolute; color: var(--muted); right: -1rem; top: 0; }
+.cycle-figure span { display: block; color: var(--muted); font-size: .9rem; }
+.cycle-figure p { margin-bottom: 0; }
+@media (max-width: 680px) {
+  .cycle-figure ol { grid-template-columns: 1fr; gap: .85rem; }
+  .cycle-figure li { padding-left: 1.4rem; }
+  .cycle-figure li:not(:last-child)::after { content: '↓'; left: 0; top: 1em; right: auto; }
+}

@@ -4263,5 +4263,413 @@ window.TESSELATE_STUDY_MCQ = [
     "correct": 1,
     "back": "Separate executables isolate conflicting names and entry points. The course launcher chooses which program to execute.",
     "source": "comp139e/lesson-18.html"
+  },
+  {
+    "id": "mcq-thermo-properties-1",
+    "topic": "engr290-5",
+    "topics": [
+      "engr290-5"
+    ],
+    "front": "A sealed rigid tank absorbs 18 kJ. With no other work or changes in speed or elevation, what is ΔU?",
+    "options": [
+      "−18 kJ",
+      "0 kJ",
+      "+18 kJ",
+      "+36 kJ"
+    ],
+    "correct": 2,
+    "back": "The boundary does not move, so W = 0 and ΔU = Q = +18 kJ.",
+    "source": "engr290/final.html#properties"
+  },
+  {
+    "id": "mcq-thermo-properties-2",
+    "topic": "engr290-5",
+    "topics": [
+      "engr290-5"
+    ],
+    "front": "Wet steam has h = 1470 kJ/kg. At that pressure hf = 270 and hg = 2670 kJ/kg. What is its quality?",
+    "options": [
+      "0.45",
+      "0.50",
+      "0.55",
+      "1.22"
+    ],
+    "correct": 1,
+    "back": "x = (1470 − 270)/(2670 − 270) = 0.50. This is a mass fraction.",
+    "source": "engr290/final.html#properties"
+  },
+  {
+    "id": "mcq-thermo-properties-3",
+    "topic": "engr290-5",
+    "topics": [
+      "engr290-5"
+    ],
+    "front": "A 2 kg charge of air in a constant-pressure piston warms by 10 K. Take cₚ = 1.00 kJ/(kg·K). How much heat enters?",
+    "options": [
+      "7.17 kJ",
+      "10 kJ",
+      "14.34 kJ",
+      "20 kJ"
+    ],
+    "correct": 3,
+    "back": "For constant pressure and only boundary work, Q = m cₚ ΔT = 2 × 1.00 × 10.",
+    "source": "engr290/final.html#properties"
+  },
+  {
+    "id": "mcq-thermo-properties-4",
+    "topic": "engr290-5",
+    "topics": [
+      "engr290-5"
+    ],
+    "front": "Water is at 200°C at a pressure whose saturation temperature is 150°C. Which table region applies?",
+    "options": [
+      "Superheated vapour",
+      "Compressed liquid",
+      "Two-phase mixture",
+      "Saturated liquid"
+    ],
+    "correct": 0,
+    "back": "At fixed pressure, a temperature above saturation places the water in the superheated region.",
+    "source": "engr290/final.html#properties"
+  },
+  {
+    "id": "mcq-thermo-flow-1",
+    "topic": "engr290-6",
+    "topics": [
+      "engr290-6"
+    ],
+    "front": "A steady splitter receives 3.20 kg/s. One outlet carries 0.75 kg/s. What leaves through the other?",
+    "options": [
+      "2.45 kg/s",
+      "3.95 kg/s",
+      "4.27 kg/s",
+      "0.234 kg/s"
+    ],
+    "correct": 0,
+    "back": "Conservation of mass gives 3.20 − 0.75 = 2.45 kg/s.",
+    "source": "engr290/final.html#flow"
+  },
+  {
+    "id": "mcq-thermo-flow-2",
+    "topic": "engr290-6",
+    "topics": [
+      "engr290-6"
+    ],
+    "front": "Steam flows at 2 kg/s with specific volume 0.10 m³/kg through 0.020 m². What is the mean speed?",
+    "options": [
+      "0.4 m/s",
+      "100 m/s",
+      "10 m/s",
+      "1 m/s"
+    ],
+    "correct": 2,
+    "back": "V = ṁv/A = 2 × 0.10/0.020 = 10 m/s.",
+    "source": "engr290/final.html#flow"
+  },
+  {
+    "id": "mcq-thermo-flow-3",
+    "topic": "engr290-6",
+    "topics": [
+      "engr290-6"
+    ],
+    "front": "An insulated turbine receives 0.25 kg/s. Enthalpy falls by 160 kJ/kg. With negligible kinetic change, what shaft power leaves?",
+    "options": [
+      "640 kW",
+      "40 kW",
+      "160 kW",
+      "0.64 kW"
+    ],
+    "correct": 1,
+    "back": "Power out is ṁ(hi − he) = 0.25 × 160 = 40 kW.",
+    "source": "engr290/final.html#flow"
+  },
+  {
+    "id": "mcq-thermo-flow-4",
+    "topic": "engr290-6",
+    "topics": [
+      "engr290-6"
+    ],
+    "front": "A steady insulated throttle has no shaft or significant kinetic or elevation changes. Which property stays constant?",
+    "options": [
+      "Temperature",
+      "Pressure",
+      "Entropy",
+      "Enthalpy"
+    ],
+    "correct": 3,
+    "back": "The steady energy balance reduces to hin = hout. Entropy can increase across the valve.",
+    "source": "engr290/final.html#flow"
+  },
+  {
+    "id": "mcq-thermo-entropy-1",
+    "topic": "engr290-7",
+    "topics": [
+      "engr290-7"
+    ],
+    "front": "A reversible engine operates between 500 K and 300 K. What is its efficiency?",
+    "options": [
+      "60%",
+      "40%",
+      "67%",
+      "20%"
+    ],
+    "correct": 1,
+    "back": "η = 1 − TC/TH = 1 − 300/500 = 0.40.",
+    "source": "engr290/final.html#entropy"
+  },
+  {
+    "id": "mcq-thermo-entropy-2",
+    "topic": "engr290-7",
+    "topics": [
+      "engr290-7"
+    ],
+    "front": "A steady insulated mixer receives entropy at 2.0 kW/K and discharges 2.3 kW/K. What is the generation rate?",
+    "options": [
+      "+0.3 kW/K",
+      "−0.3 kW/K",
+      "4.3 kW/K",
+      "0 kW/K"
+    ],
+    "correct": 0,
+    "back": "There is no heat-transfer term. Entropy generation is 2.3 − 2.0 = 0.3 kW/K.",
+    "source": "engr290/final.html#entropy"
+  },
+  {
+    "id": "mcq-thermo-entropy-3",
+    "topic": "engr290-7",
+    "topics": [
+      "engr290-7"
+    ],
+    "front": "For a reversible cycle with heat exchanged at the boundary temperature, what is the cyclic sum of δQ/T?",
+    "options": [
+      "Always positive",
+      "Equal to net work",
+      "Equal to the hot reservoir temperature",
+      "Zero"
+    ],
+    "correct": 3,
+    "back": "A reversible cycle returns to its initial state and has zero entropy generation.",
+    "source": "engr290/final.html#entropy"
+  },
+  {
+    "id": "mcq-thermo-entropy-4",
+    "topic": "engr290-7",
+    "topics": [
+      "engr290-7"
+    ],
+    "front": "An ideal gas doubles its absolute pressure in a sealed rigid tank. With constant cᵥ, what is its specific entropy change?",
+    "options": [
+      "R ln 2 only",
+      "Zero",
+      "cᵥ ln 2",
+      "−cₚ ln 2"
+    ],
+    "correct": 2,
+    "back": "Specific volume is constant, so T₂/T₁ = 2 and Δs = cᵥ ln 2.",
+    "source": "engr290/final.html#entropy"
+  },
+  {
+    "id": "mcq-thermo-rankine-1",
+    "topic": "engr290-8",
+    "topics": [
+      "engr290-8"
+    ],
+    "front": "A steam turbine produces 12 MW at a specific turbine work of 1000 kJ/kg. What is the steam flow?",
+    "options": [
+      "0.012 kg/s",
+      "83.3 kg/s",
+      "120 kg/s",
+      "12 kg/s"
+    ],
+    "correct": 3,
+    "back": "The turbine shaft rating is 12,000 kJ/s. Divide by 1000 kJ/kg to obtain 12 kg/s.",
+    "source": "engr290/final.html#rankine"
+  },
+  {
+    "id": "mcq-thermo-rankine-2",
+    "topic": "engr290-8",
+    "topics": [
+      "engr290-8"
+    ],
+    "front": "A turbine has a 900 kJ/kg isentropic enthalpy drop and 80% isentropic efficiency. What is its actual work?",
+    "options": [
+      "1125 kJ/kg",
+      "720 kJ/kg",
+      "180 kJ/kg",
+      "900 kJ/kg"
+    ],
+    "correct": 1,
+    "back": "Actual turbine work = ηt × ideal work = 0.80 × 900 = 720 kJ/kg.",
+    "source": "engr290/final.html#rankine"
+  },
+  {
+    "id": "mcq-thermo-rankine-3",
+    "topic": "engr290-8",
+    "topics": [
+      "engr290-8"
+    ],
+    "front": "A reheat cycle adds 2800 kJ/kg in the boiler and 400 kJ/kg during reheat. Net work is 1120 kJ/kg. What is its efficiency?",
+    "options": [
+      "35%",
+      "40%",
+      "47%",
+      "29%"
+    ],
+    "correct": 0,
+    "back": "Count both external heat inputs. η = 1120/(2800 + 400) = 0.35.",
+    "source": "engr290/final.html#rankine"
+  },
+  {
+    "id": "mcq-thermo-rankine-4",
+    "topic": "engr290-8",
+    "topics": [
+      "engr290-8"
+    ],
+    "front": "Bleed steam is 10% of the main flow. The remaining steam drops 600 kJ/kg in the low-pressure turbine. What is that stage’s work per kg entering the boiler?",
+    "options": [
+      "60 kJ/kg",
+      "667 kJ/kg",
+      "540 kJ/kg",
+      "600 kJ/kg"
+    ],
+    "correct": 2,
+    "back": "Only 0.90 kg reaches this stage per kilogram in the boiler. Its contribution is 0.90 × 600.",
+    "source": "engr290/final.html#rankine"
+  },
+  {
+    "id": "mcq-thermo-refrigeration-1",
+    "topic": "engr290-9",
+    "topics": [
+      "engr290-9"
+    ],
+    "front": "Across an ideal refrigeration expansion valve h₃ = 110 kJ/kg. What is h₄?",
+    "options": [
+      "0 kJ/kg",
+      "55 kJ/kg",
+      "110 kJ/kg",
+      "220 kJ/kg"
+    ],
+    "correct": 2,
+    "back": "Throttling is isenthalpic under the usual steady, adiabatic assumptions.",
+    "source": "engr290/final.html#refrigeration"
+  },
+  {
+    "id": "mcq-thermo-refrigeration-2",
+    "topic": "engr290-9",
+    "topics": [
+      "engr290-9"
+    ],
+    "front": "A refrigerator removes 36 kW and draws 12 kW. What is its refrigerator COP?",
+    "options": [
+      "0.33",
+      "3",
+      "4",
+      "48"
+    ],
+    "correct": 1,
+    "back": "COPR = useful cooling/compressor input = 36/12 = 3.",
+    "source": "engr290/final.html#refrigeration"
+  },
+  {
+    "id": "mcq-thermo-refrigeration-3",
+    "topic": "engr290-9",
+    "topics": [
+      "engr290-9"
+    ],
+    "front": "Which R-134a lookup gives the ideal compressor exit enthalpy?",
+    "options": [
+      "High pressure and condenser outlet quality",
+      "Low pressure and inlet entropy",
+      "High pressure and saturated-liquid enthalpy",
+      "High pressure and compressor inlet entropy"
+    ],
+    "correct": 3,
+    "back": "Minimum-work compression is isentropic. Use s₂s = s₁ at the high pressure to obtain h₂s.",
+    "source": "engr290/final.html#refrigeration"
+  },
+  {
+    "id": "mcq-thermo-refrigeration-4",
+    "topic": "engr290-9",
+    "topics": [
+      "engr290-9"
+    ],
+    "front": "A heat pump draws 2 kW and extracts 6 kW from outside. What is the heating COP?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "0.25"
+    ],
+    "correct": 0,
+    "back": "The delivered heat rate is 6 + 2 = 8 kW. COPHP = 8/2 = 4.",
+    "source": "engr290/final.html#refrigeration"
+  },
+  {
+    "id": "mcq-thermo-gas-cycles-1",
+    "topic": "engr290-10",
+    "topics": [
+      "engr290-10"
+    ],
+    "front": "Which air-standard engine model adds heat at constant volume?",
+    "options": [
+      "Diesel",
+      "Brayton",
+      "Rankine",
+      "Otto"
+    ],
+    "correct": 3,
+    "back": "The ideal Otto model has constant-volume heat addition and rejection.",
+    "source": "engr290/final.html#gas-cycles"
+  },
+  {
+    "id": "mcq-thermo-gas-cycles-2",
+    "topic": "engr290-10",
+    "topics": [
+      "engr290-10"
+    ],
+    "front": "An ideal Brayton cycle uses a pressure ratio of 8 and k = 1.4. Estimate its thermal efficiency.",
+    "options": [
+      "56.5%",
+      "44.8%",
+      "87.5%",
+      "28.6%"
+    ],
+    "correct": 1,
+    "back": "η = 1 − 8^(−0.4/1.4) ≈ 0.448.",
+    "source": "engr290/final.html#gas-cycles"
+  },
+  {
+    "id": "mcq-thermo-gas-cycles-3",
+    "topic": "engr290-10",
+    "topics": [
+      "engr290-10"
+    ],
+    "front": "During which ideal Diesel process does the cutoff ratio V₃/V₂ apply?",
+    "options": [
+      "Isentropic compression",
+      "Constant-volume heat rejection",
+      "Constant-pressure heat addition",
+      "Isentropic expansion"
+    ],
+    "correct": 2,
+    "back": "At constant pressure, the heated gas expands from V₂ to V₃.",
+    "source": "engr290/final.html#gas-cycles"
+  },
+  {
+    "id": "mcq-thermo-gas-cycles-4",
+    "topic": "engr290-10",
+    "topics": [
+      "engr290-10"
+    ],
+    "front": "A Brayton regenerator can preheat compressed air when which stream is hotter?",
+    "options": [
+      "Turbine exhaust compared with compressor discharge",
+      "Compressor inlet compared with turbine exhaust",
+      "Fuel compared with the environment only",
+      "Compressor discharge compared with turbine exhaust"
+    ],
+    "correct": 0,
+    "back": "Useful internal heat transfer requires turbine exhaust hotter than the compressed air entering the regenerator.",
+    "source": "engr290/final.html#gas-cycles"
   }
 ];

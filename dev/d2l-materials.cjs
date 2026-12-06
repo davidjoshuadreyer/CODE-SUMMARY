@@ -69,11 +69,36 @@ add('ecet250e',347548,'Released solutions',`5366866|Problemset 1 - Chapter 1 - S
 add('engr290',347881,'Course information',`5421418|ENGR290CourseOutline_2026
 5421419|ENGR-290-X01 course syllabus_2026
 5475752|Ferguson_Timetable_Sept - Dec_2026`);
-add('engr290',347881,'Lecture slides',`5421421|Week 1 Atomic Structure_2026
-5475178|Week 2a Bonding_2026 (Revised)
-5421576|Week 2b Dislocations_2026`);
 add('engr290',347881,'Assignments',`5465527|ENGR 290_Assign_1_2026
-5494675|ENGR 290_Assign_2_2026`);
+5494675|ENGR 290_Assign_2_2026
+5506268|ENGR 290_Assign_3_1st and 2nd Laws_2026
+5506269|ENGR 290_Assignment 4_Vapour Cycles_2026`);
+add('engr290',347881,'Property tables',`5350197|ENGR290CengelBolesTablesSI
+5350196|ENGR290CengelBolesTablesImperial`);
+add('engr290',347881,'Thermodynamics · Weeks 11–14',`5506256|Week 7A 1st Law of Thermodynamics_2026
+5506259|Week 7B 1st Law of Thermodynamics (cont'd)_2026
+5506257|Week 9A 1st Law of Thermodynamics (cont'd)_2026
+5506260|Week 9B 2nd Law of Thermodynamics_2026
+5506261|Week 10A 2nd Law of Thermodynamics (open systems)_2026
+5506262|Week 10B 2nd Law of Thermodynamics_cont'd_2026
+5506263|Week 11A Thermodynamics Review_2026
+5506264|Week 11B Vapour Cycles_2026
+5506265|Week 11C Vapour Cycles_2026 (Reheat & Regen)
+5506266|Week 12 ENGR290Lecture7GasCycles_2026
+5506267|Week 13 ENGR290Lecture8Psychrometrics_2026`);
+add('engr290',347881,'Materials · first-half lectures',`5421421|Week 1 Atomic Structure_2026
+5475178|Week 2a Bonding_2026 (Revised)
+5421576|Week 2b Dislocations_2026
+5490742|Week 3 Diffusion (corrected)_2026
+5492426|Week 4 Nuclation and Growth_2026
+5500588|Week 5A Polymers_2026
+5500589|Week 5B Phase Diagrams_2026
+5500591|Week 6A Phase Diagrams_2026
+5500592|Week 6B Heat Treatments of Steels_2026`);
+add('engr290',347881,'First-half solutions and midterm',`5465529|ENGR 290_Assign_1_2026_solution
+5494677|ENGR 290_Assign_2_2026_solution
+5500595|Midterm exam information_Oct 2026
+5500596|Things to study for Midterm Exam_2026`);
 add('comp139e',347338,'Course information',`5457464|COMP 139E X01A Syllabus`);
 add('comp139e',347338,'Labs',`5404942|Example of a well-documented program.
 5404902|139E - Lab 1
@@ -123,7 +148,10 @@ for(const [key,source] of Object.entries(require('./physics-homework-sources.jso
  if(['1','2','4'].includes(key))continue;
  data.phys210.push({id:'hw'+key+'-2026',title:key==='9-supplement'?'PHYS 210 Homework 9 · Supplemental resistivity problem':`PHYS 210 Homework ${key}${key==='3'?' v2 · six questions':''}`,group:'Homework',url:source.url,access:'Camosun login',checked:'2026-09-28'});
 }
-for(const course of ['phys210','engr290'])for(const item of data[course])item.checked='2026-09-28';
+for(const item of data.phys210)item.checked='2026-09-28';
+data.engr290.push(
+ {id:'thermo-ebook',title:'Thermodynamics e-book · November 23 instructor announcement',group:'Course information',url:'https://online.camosun.ca/d2l/le/news/347881/718988/view',access:'Camosun login'},
+ {id:'final-timetable',title:'Fall 2026 final exam timetable · ENGR 290 X01, page 8',group:'Course information',url:'https://camosun.ca/sites/default/files/2026-10/camosun-college-exam-schedule-fall-2026.pdf#page=8',access:'Public registrar resource'}
+);
+for(const item of data.engr290)item.checked='2026-12-06';
 module.exports=data;
-
-for(const item of data.engr290)if(item.id==='5494675')item.checked='2026-10-26';

@@ -1,0 +1,160 @@
+[
+  {
+    "n": 1,
+    "title": "Heating air under a moving piston",
+    "given": "A frictionless piston holds 0.200 m³ of air at 400 kPa while 50.0 kJ of heat enters. Find the final temperature for initial temperatures of (a) 0°C and (b) 200°C.",
+    "steps": [
+      {
+        "title": "Choose the system and the heat capacity",
+        "text": "The piston moves, so some of the heat does boundary work. At constant pressure the closed-system balance reduces to an enthalpy change. Use the lecture approximation for air, cₚ = 1.00 kJ/(kg·K), and R = 0.287 kJ/(kg·K).",
+        "math": "Q=\\Delta U+p(V_2-V_1)=\\Delta H=m c_p(T_2-T_1)"
+      },
+      {
+        "title": "(a) Start at 0°C",
+        "text": "Find the trapped mass from the initial absolute temperature. A temperature difference has the same numerical value in kelvins and degrees Celsius.",
+        "math": "m_a=\\frac{400(0.200)}{0.287(273.15)}=1.0205\\ \\mathrm{kg}\\\\T_{2a}=0+\\frac{50.0}{1.0205(1.00)}=49.0^\\circ\\mathrm C"
+      },
+      {
+        "title": "(b) Start at 200°C",
+        "text": "The same initial volume and pressure now enclose less air. Recalculate its mass before applying the heat balance.",
+        "math": "m_b=\\frac{400(0.200)}{0.287(473.15)}=0.5891\\ \\mathrm{kg}\\\\T_{2b}=200+\\frac{50.0}{0.5891(1.00)}=284.9^\\circ\\mathrm C"
+      }
+    ],
+    "answer": "\\text{(a) }49^\\circ\\mathrm C \\qquad \\text{(b) }285^\\circ\\mathrm C",
+    "note": "The earlier formula sheet uses cₚ = 1.005 kJ/(kg·K). With that value the two results are 48.8°C and 284.4°C."
+  },
+  {
+    "n": 2,
+    "title": "Airflow through a three-port splitter",
+    "given": "At inlet 1, air enters an 8 cm pipe at 2.0 MPa, 350°C and 125 m/s. Outlet 2 is 10 cm across at 150 kPa, 150°C and 40 m/s. Outlet 3 is 10 cm across at 0.45 MPa and 200°C. Find its mass flow and speed.",
+    "steps": [
+      {
+        "title": "Convert each port to a mass flow",
+        "text": "Use absolute pressure in kPa, temperature in K and diameter in m. The arrows give one inlet and two outlets.",
+        "math": "\\rho_i=\\frac{p_i}{R T_i},\\quad A_i=\\frac{\\pi d_i^2}{4},\\quad \\dot m_i=\\rho_i A_i V_i"
+      },
+      {
+        "title": "(a) Balance the two known streams",
+        "text": "Use the temperature and pressure at each opening to find its density. Carry the full values into the subtraction.",
+        "math": "\\dot m_1=\\frac{2000}{0.287(623.15)}\\,\\frac{\\pi(0.08)^2}{4}(125)=7.02644\\ \\mathrm{kg/s}\\\\\\dot m_2=\\frac{150}{0.287(423.15)}\\,\\frac{\\pi(0.10)^2}{4}(40)=0.38803\\ \\mathrm{kg/s}\\\\\\dot m_3=\\dot m_1-\\dot m_2=6.63841\\ \\mathrm{kg/s}"
+      },
+      {
+        "title": "(b) Convert side flow to speed",
+        "text": "Divide by both density and area. Enter the entire product in the denominator on a calculator.",
+        "math": "\\rho_3=\\frac{450}{0.287(473.15)}=3.31384\\ \\mathrm{kg/m^3}\\\\V_3=\\frac{6.63841}{3.31384\\,\\pi(0.10)^2/4}=255.06\\ \\mathrm{m/s}"
+      }
+    ],
+    "answer": "\\dot m_3=6.64\\ \\mathrm{kg/s}\\qquad V_3=255\\ \\mathrm{m/s}",
+    "note": "The handout lists 6.7 kg/s and 258 m/s. Using the stated diameters, pressures and temperatures gives the values above."
+  },
+  {
+    "n": 3,
+    "title": "Minimum power for an insulated compressor",
+    "given": "Air enters from still surroundings at 80 kPa and 25°C. The 100 mm outlet carries air at 500 kPa and 100 m/s. Find the minimum steady shaft power.",
+    "steps": [
+      {
+        "title": "Find the reversible outlet temperature",
+        "text": "An adiabatic compressor needs the least specific work when it is internally reversible. For ideal air take k = 1.40 and use absolute temperatures.",
+        "math": "T_{2s}=298.15\\left(\\frac{500}{80}\\right)^{(1.4-1)/1.4}=503.30\\ \\mathrm K"
+      },
+      {
+        "title": "Use the measured outlet speed and diameter",
+        "text": "Use the outlet density because the area and speed belong to the outlet.",
+        "math": "\\dot m=\\frac{500}{0.287(503.30)}\\,\\frac{\\pi(0.100)^2}{4}(100)=2.719\\ \\mathrm{kg/s}"
+      },
+      {
+        "title": "Include the exit kinetic energy",
+        "text": "Neglect elevation change. Divide the squared speed by 2000 to express kinetic energy in kJ/kg. Use the lecture value cₚ = 1.00 kJ/(kg·K).",
+        "math": "\\dot W_{\\mathrm{in,min}}=\\dot m\\!\\left[c_p(T_{2s}-T_1)+\\frac{V_2^2-V_1^2}{2000}\\right]\\\\=2.7186[1.00(503.30-298.15)+5.00]=571.3\\ \\mathrm{kW}"
+      }
+    ],
+    "answer": "\\dot W_{\\mathrm{in,min}}\\simeq571\\ \\mathrm{kW}",
+    "note": ""
+  },
+  {
+    "n": 4,
+    "title": "Entropy change of four gases in a rigid tank",
+    "given": "A sealed 10 ft³ tank starts at 13 psia and 10°F. It is heated to 100 psia. Find the total entropy change separately for air, CO₂, N₂ and H₂.",
+    "steps": [
+      {
+        "title": "Use the constant-volume ideal-gas relation",
+        "text": "Each gas occupies the whole tank in its own trial. Absolute pressure may be used in the ratio because volume and mass stay fixed.",
+        "math": "T_1=10+459.67=469.67^\\circ\\mathrm R,\\qquad \\frac{T_2}{T_1}=\\frac{100}{13}\\\\m=\\frac{13(10)}{R(469.67)},\\qquad \\Delta S=m c_v\\ln(100/13)"
+      },
+      {
+        "title": "Evaluate one case",
+        "text": "For air use R in psia·ft³/(lbm·°R) and cᵥ in Btu/(lbm·°R). The table constants below use the same units for all four gases.",
+        "math": "m_{\\rm air}=\\frac{130}{0.3704(469.67)}=0.7473\\ \\mathrm{lbm}\\\\\\Delta S_{\\rm air}=0.7473(0.171)\\ln(100/13)=0.2607\\ \\mathrm{Btu/{}^\\circ R}"
+      },
+      {
+        "title": "Repeat with each gas constant",
+        "text": "Use Tables A–1E and A–2E. The constant-specific-heat model is the one used for this exercise.",
+        "math": "\\begin{array}{lrrr}\\text{Gas}& R &c_v &m\\;(\\mathrm{lbm})\\\\\\hline \\mathrm{Air}&0.3704&0.171&0.7473\\\\ \\mathrm{CO_2}&0.2438&0.158&1.1353\\\\ \\mathrm{N_2}&0.3830&0.177&0.7227\\\\ \\mathrm{H_2}&5.3224&2.440&0.05200\\end{array}"
+      }
+    ],
+    "answer": "\\begin{array}{ll}\\text{(a) Air: }0.261 & \\text{(b) CO}_2\\text{: }0.366\\\\\\text{(c) N}_2\\text{: }0.261 & \\text{(d) H}_2\\text{: }0.259\\end{array}\\quad\\mathrm{Btu/{}^\\circ R}",
+    "note": "The printed CO₂ check is 0.367 Btu/°R. Small differences follow from the tabulated specific heats."
+  },
+  {
+    "n": 5,
+    "title": "Carnot efficiency and steam quality",
+    "given": "A reversible steam engine receives heat at 300°C and rejects it at 20°C. State 2 is saturated vapour after heat addition. The net output is 300 kJ/kg. Find the efficiency and the quality at state 1.",
+    "steps": [
+      {
+        "title": "(a) Convert reservoir temperatures to kelvin",
+        "text": "A reversible engine exchanges heat at the two reservoir temperatures.",
+        "math": "\\eta=1-\\frac{293.15}{573.15}=0.48853,\\qquad q_H=\\frac{300}{0.48853}=614.09\\ \\mathrm{kJ/kg}"
+      },
+      {
+        "title": "(b) Find the fraction evaporated",
+        "text": "At 300°C, SI Table A–4 gives hfg = 1404.8 kJ/kg. On this two-phase isothermal leg pressure is constant. Heat addition takes the mixture at state 1 to dry saturated vapour.",
+        "math": "h_1=h_f+x_1h_{fg},\\quad h_2=h_g,\\quad q_H=h_2-h_1=(1-x_1)h_{fg}\\\\x_1=1-\\frac{614.09}{1404.8}=0.5629"
+      }
+    ],
+    "answer": "\\eta=48.85\\%,\\qquad x_1=0.563",
+    "note": "About 56.3% of the initial mixture mass is vapour. The printed efficiency check is 48%."
+  },
+  {
+    "n": 6,
+    "title": "Check the Clausius inequality",
+    "given": "Use the reversible Carnot cycle and the net work from Question 5. Evaluate the cyclic heat-to-temperature sum with heat into the system positive.",
+    "steps": [
+      {
+        "title": "Find the heat rejected",
+        "text": "The working fluid returns to its original state. Over a cycle its internal energy change is zero.",
+        "math": "q_C=q_H-w_{\\rm net}=614.09-300=314.09\\ \\mathrm{kJ/kg}"
+      },
+      {
+        "title": "Apply the signs on the two isotherms",
+        "text": "The two adiabatic legs have zero heat transfer. At the cold reservoir heat leaves the engine. Retain unrounded quantities in the sum.",
+        "math": "\\oint\\frac{\\delta q}{T}=\\frac{q_H}{T_H}-\\frac{q_C}{T_C}\\\\=\\frac{614.09}{573.15}-\\frac{314.09}{293.15}\\simeq1.07143-1.07143=0"
+      }
+    ],
+    "answer": "\\oint\\frac{\\delta q}{T}=0\\ \\mathrm{kJ/(kg\\,K)}",
+    "note": "Equality is the reversible limit of the Clausius inequality."
+  },
+  {
+    "n": 7,
+    "title": "Entropy generated in a feedwater heater",
+    "given": "An insulated steady mixer takes 8 lbm/s of water at 80°F and a second stream of steam at 500°F. All three streams are at 60 psia. The outlet is saturated liquid. Find the entropy production rate.",
+    "steps": [
+      {
+        "title": "Read the three stream properties",
+        "text": "Use Imperial Tables A–4E, A–5E and A–6E. Approximate cold-water properties with saturated-liquid values at 80°F. Enthalpies below are in Btu/lbm and entropies are in Btu/(lbm·°R).",
+        "math": "\\begin{array}{lrr}\\text{Stream}&h&s\\\\\\hline \\text{Cold water}&48.07&0.09328\\\\ \\text{Steam}&1283.1&1.7682\\\\ \\text{Outlet}&262.20&0.42728\\end{array}"
+      },
+      {
+        "title": "Solve mass and energy balances first",
+        "text": "Neglect shaft work and kinetic and potential energy changes. The total outlet flow is the sum of both inlet flows.",
+        "math": "\\dot m_c h_c+\\dot m_s h_s=(\\dot m_c+\\dot m_s)h_o\\\\\\dot m_s=8\\frac{262.20-48.07}{1283.1-262.20}=1.6780\\ \\mathrm{lbm/s}\\\\\\dot m_o=8+1.6780=9.6780\\ \\mathrm{lbm/s}"
+      },
+      {
+        "title": "Balance entropy rates",
+        "text": "Insulation removes the heat-transfer term. Outgoing entropy flow minus incoming entropy flow gives production.",
+        "math": "\\dot S_{\\rm gen}=\\dot m_o s_o-\\dot m_s s_s-\\dot m_c s_c\\\\=9.6780(0.42728)-1.6780(1.7682)-8(0.09328)"
+      }
+    ],
+    "answer": "\\dot S_{\\rm gen}=0.422\\ \\mathrm{Btu/(s\\,{}^\\circ R)}",
+    "note": "The positive sign is consistent with irreversible mixing. The handout gives 0.423 Btu/(s·°R)."
+  }
+]

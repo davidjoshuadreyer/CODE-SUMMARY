@@ -1,0 +1,89 @@
+[
+  {
+    "n": 1,
+    "title": "Ideal Rankine steam plant",
+    "given": "Steam enters the turbine at 6 MPa and 500°C. The condenser operates at 10 kPa and the turbine produces 20 MW. Find the steam flow and thermal efficiency. Number the states 1–2–3–4 from the pump inlet.",
+    "steps": [
+      {
+        "title": "Identify the inlet states",
+        "text": "SI Tables A–5 and A–6 give saturated liquid at the pump inlet and superheated steam at the turbine inlet. Use kJ/kg for h and kJ/(kg·K) for s.",
+        "math": "h_1=191.81,\\quad v_1=0.001010\\ \\mathrm{m^3/kg}\\\\ h_3=3423.1,\\quad s_3=6.8826"
+      },
+      {
+        "title": "Expand isentropically to 10 kPa",
+        "text": "Use s₄ = s₃. At 10 kPa the table gives sf = 0.6492, sfg = 7.4996 and hfg = 2392.1. The quality lies inside the saturation dome.",
+        "math": "x_4=\\frac{6.8826-0.6492}{7.4996}=0.8312\\\\h_4=191.81+0.83116(2392.1)=2180.0\\ \\mathrm{kJ/kg}"
+      },
+      {
+        "title": "Use the turbine rating for steam flow",
+        "text": "The 20 MW is marked on the turbine shaft. Pump consumption enters the net work calculation.",
+        "math": "w_t=h_3-h_4=1243.1\\ \\mathrm{kJ/kg}\\\\\\dot m=\\frac{20{,}000}{1243.1}=16.09\\ \\mathrm{kg/s}"
+      },
+      {
+        "title": "Account for pump work and boiler heat",
+        "text": "For an ideal liquid pump, kPa·m³/kg gives kJ/kg. The boiler starts at state 2.",
+        "math": "w_p=v_1(p_2-p_1)=0.001010(6000-10)=6.05\\\\ h_2=197.86,\\quad q_{\\rm in}=3423.1-197.86=3225.24\\\\\\eta=\\frac{1243.1-6.05}{3225.24}=0.3835"
+      }
+    ],
+    "answer": "\\dot m=16.1\\ \\mathrm{kg/s}\\qquad \\eta=38.4\\%",
+    "note": "Neglecting pump work gives about 38.5%, the handout check."
+  },
+  {
+    "n": 2,
+    "title": "Steam plant with turbine losses and cooling water",
+    "given": "The turbine takes steam at 5.7 MPa and 580°C, exhausts at 12 kPa, delivers 40 MW and has an isentropic efficiency of 85%. The boiler heats water from 5.9 MPa, 35°C to 5.8 MPa, 600°C. Condensate leaves at 10 kPa, 40°C and is pumped to 6 MPa. Cooling water warms from 20°C to 30°C. Find efficiency, steam flow, inlet pipe diameter at 10 m/s and cooling-water flow.",
+    "steps": [
+      {
+        "title": "Read the actual turbine inlet",
+        "text": "From Table A–6 interpolate temperature within each bounding pressure block, then interpolate from 5.0 to 6.0 MPa. Keep the boiler outlet and turbine inlet as distinct states.",
+        "math": "h_i\\simeq3614.4,\\quad s_i\\simeq7.141,\\quad v_i\\simeq0.06750\\ \\mathrm{m^3/kg}"
+      },
+      {
+        "title": "Find ideal and actual exhaust enthalpies",
+        "text": "At 12 kPa interpolate between 10 and 15 kPa in Table A–5. Use sf ≈ 0.6915, sfg ≈ 7.4006, hf ≈ 205.46 and hfg ≈ 2384.18. Only the comparison expansion to state es has constant entropy.",
+        "math": "x_{es}=\\frac{7.141-0.6915}{7.4006}=0.8715,\\qquad h_{es}\\simeq2283.2\\\\ w_t=\\eta_t(h_i-h_{es})=0.85(3614.4-2283.2)=1131.5\\\\h_e=h_i-w_t=2482.9\\ \\mathrm{kJ/kg}"
+      },
+      {
+        "title": "(a) Calculate cycle efficiency",
+        "text": "Use a liquid pump with v ≈ 0.001008 m³/kg. At 35°C approximate the boiler inlet by hf + vf(p − psat) ≈ 152.6 kJ/kg. Interpolate the boiler outlet at 5.8 MPa, 600°C to get 3660.4 kJ/kg.",
+        "math": "w_p=0.001008(6000-10)=6.04,\\quad q_B=3660.4-152.6=3507.8\\\\\\eta=\\frac{1131.5-6.04}{3507.8}=0.3208"
+      },
+      {
+        "title": "(b, c) Use turbine power and inlet continuity",
+        "text": "The inlet area below is the minimum for the stated maximum speed. Specific volume converts the steam mass flow to a volume flow.",
+        "math": "\\dot m_s=\\frac{40{,}000}{1131.5}=35.35\\ \\mathrm{kg/s}\\\\d_{\\min}=\\sqrt{\\frac{4\\dot m_s v_i}{\\pi V_{\\max}}}=\\sqrt{\\frac{4(35.35)(0.06750)}{\\pi(10)}}=0.551\\ \\mathrm m"
+      },
+      {
+        "title": "(d) Balance the condenser",
+        "text": "At 40°C take hcond,out ≈ hf = 167.53 kJ/kg. The energy lost by the exhaust steam heats the cooling water.",
+        "math": "\\dot m_{\\rm cw}=\\frac{\\dot m_s(h_e-h_{\\rm cond,out})}{c_p(T_{\\rm out}-T_{\\rm in})}\\\\=\\frac{35.35(2482.9-167.53)}{4.18(30-20)}\\simeq1.96\\times10^3\\ \\mathrm{kg/s}"
+      }
+    ],
+    "answer": "\\eta\\simeq32.1\\%,\\quad \\dot m_s\\simeq35.4\\ \\mathrm{kg/s}\\\\d_{\\min}\\simeq0.551\\ \\mathrm m,\\quad \\dot m_{\\rm cw}\\simeq1.96\\times10^3\\ \\mathrm{kg/s}",
+    "note": "The handout prints 33%, 34.7 kg/s, 0.541 m and 1942 kg/s. The stated turbine inlet and 12 kPa exhaust, with the course tables and the approximations shown, give the values above."
+  },
+  {
+    "n": 3,
+    "title": "R-134a refrigerator",
+    "given": "An ideal vapour-compression refrigerator supplies 20 refrigeration tons at 120 kPa evaporator pressure and 1.2 MPa condenser pressure. Find minimum compressor power for this cycle and its refrigerator COP.",
+    "steps": [
+      {
+        "title": "Locate the three independent states",
+        "text": "Use dry saturated vapour at the compressor inlet (1), reversible adiabatic compression to 2s, and saturated liquid leaving the condenser (3). The expansion valve takes 3 to 4 at constant enthalpy. SI Table A–12 gives the following properties.",
+        "math": "h_1=236.97,\\quad s_1=0.94779,\\quad h_3=h_4=117.77"
+      },
+      {
+        "title": "Interpolate at constant entropy",
+        "text": "At 1.2 MPa, Table A–13 gives (s,h) = (0.9267, 278.27) at 50°C and (0.9614, 289.64) at 60°C. Entropies are in kJ/(kg·K) and enthalpies in kJ/kg.",
+        "math": "h_{2s}=278.27+\\frac{0.94779-0.9267}{0.9614-0.9267}(289.64-278.27)=285.18"
+      },
+      {
+        "title": "Convert the load into a compressor input",
+        "text": "One refrigeration ton is 3.51685 kW of cooling. The evaporator absorbs heat at the low pressure. Use the enthalpy rise across the compressor for the work input.",
+        "math": "q_L=h_1-h_4=119.20,\\quad w_{\\rm in,min}=h_{2s}-h_1=48.21\\\\\\dot Q_L=20(3.51685)=70.34\\ \\mathrm{kW},\\quad \\dot m=\\frac{70.34}{119.20}=0.5901\\ \\mathrm{kg/s}\\\\\\dot W_{\\rm in,min}=0.5901(48.21)=28.45\\ \\mathrm{kW},\\quad \\mathrm{COP}_R=\\frac{119.20}{48.21}=2.47"
+      }
+    ],
+    "answer": "\\dot W_{\\rm in,min}\\simeq28.5\\ \\mathrm{kW},\\qquad \\mathrm{COP}_R\\simeq2.47",
+    "note": "A COP of 2.47 means each kilojoule of shaft work removes about 2.47 kJ from the cold space."
+  }
+]

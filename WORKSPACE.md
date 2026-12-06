@@ -11,7 +11,7 @@ Open `index.html` through your usual local static server or the deployed site. T
 5. **Add study page** to write plain-text notes or link a page, quiz, lab report, or exam. Select the reference materials used. Alternatively, open a reference and select the existing study pages made from it.
 6. A reference becomes **Converted** whenever at least one study page links to it. Removing its last link restores the previous progress. This is a tracking workflow; it does not automatically generate summaries or quizzes.
 
-The four original courses are grouped under Winter 2026 based on their existing course materials. ENGR 290 Engineering Materials is under Fall 2026, with five lessons, a review index, a topic quiz, and a timed practice test. Its opening materials coverage uses the supplied slides and Assignment 1; later polymers, phase diagrams, and thermodynamics topics are not yet covered. All old page URLs remain intact. The catalog also exposes Statistics and lab reports that weren't previously linked from the home page. Existing PDFs start as **Needs review**, since their conversion history is unknown.
+The four original courses are grouped under Winter 2026 based on their existing course materials. ENGR 290 Materials and Thermodynamics is under Fall 2026. Its final covers second-half thermodynamics. The course includes four worked assignments, a thermodynamics final guide and question bank, and a separate materials midterm pack. All old page URLs remain intact. The catalog also exposes Statistics and lab reports that weren't previously linked from the home page. Existing PDFs start as **Needs review**, since their conversion history is unknown.
 
 ## Storage and backups
 
@@ -104,7 +104,7 @@ Build: `node dev/build-physics-course.cjs`, `node dev/build-learning-paths.cjs`,
 
 Practice notes and self-checks use the `tesselate-phys210-practice-v1:` localStorage namespace. They are browser-local and are not included in workspace cloud backup. A storage failure leaves practice usable and is reported in the status line. Numeric answer checks cover the specifically labelled result, allow 2% rounding, and never gate access to solutions.
 
-Coverage is explicit in the learning-path data: Engineering remains limited to the supplied materials topics, Circuits has three introductory lessons, and Calculus uses the supplied 2025 references. These are not represented as full current-course conversions.
+Coverage is explicit in the learning-path data: Engineering includes the materials midterm and the second-half thermodynamics final, Circuits has three introductory lessons, and Calculus uses the supplied 2025 references. These are not represented as full current-course conversions.
 
 ## Daily study planner
 
@@ -200,6 +200,8 @@ claim confirmed exam coverage. The existing September schedule snapshot remains
 labelled separately. Circuits lesson aliases include the new worked-library entry.
 
 ## ENGR 290 assignment reps
+
+The December 6 ENGR 290 update indexes the posted D2L content through Week 14. The final guide is at `engr290/final.html`. Rebuild it and both practice banks with `node dev/build-engr290.cjs`, and rebuild the worked pages with `node dev/build-engr290-solutions.cjs 3 4`. The worked PDFs use the print stylesheet on those pages. Use `--course=engr290` with the fall course, assignment index, learning path and catalog builders for a course-only refresh. Rebuild the planner recall bank with `node dev/build-study-mcq.cjs` after the learning paths.
 
 `engr290/assignment-practice.html` provides 42 multiple-choice questions covering all six Assignment 1 and fourteen Assignment 2 problems, verified against D2L on October 26, 2026. Edit `dev/build-engr290-reps.cjs` and run it to rebuild the bank. Graph readings are approximate and stated explicitly; Assignment 2 Q5(c)'s apparent key error is explained. Progress uses `engr290-assignment-reps-v1` in browser localStorage, separate from account backups. Hints count as assisted, revealed answers do not count as correct, and missed/assisted questions can be retried.
 

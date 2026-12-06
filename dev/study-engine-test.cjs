@@ -15,7 +15,19 @@ assert.equal(E.scope({...D.events.find(e=>e.id==='f26-29'),coverage:'Only chapte
 assert.equal(E.plan('2027-01-01',D,P,r).tasks.length,0);
 const testDay=E.plan('2026-09-28',D,P,r);const topic=testDay.tasks.find(t=>t.topic);assert(topic);r['topic/'+topic.topic]={value:require('../assets/workspace/study-memory.js').review({},3,'2026-09-28')};assert(!E.plan('2026-09-28',D,P,r).tasks.some(t=>t.topic===topic.topic));
 const custom={...r,'custom/test':{value:{title:'New test',course:'comp139e',type:'test',date:'2026-09-30',coverage:'Recursion',source:'https://example.com'}}};assert(E.events(D,custom).some(e=>e.id==='custom/test'));assert(E.plan('2026-09-30',D,P,custom).tasks.some(t=>t.event==='custom/test'));
-for(const t of E.topics(P)){if(!/^https?:/.test(t.url))assert(fs.existsSync(t.url),'Missing lesson '+t.url);}
+for(const t of E.topics(P)){
+ if(/^https?:/.test(t.url))continue;
+ const [file,anchor]=t.url.split('#');
+ assert(fs.existsSync(file),'Missing lesson '+t.url);
+ if(anchor)assert(fs.readFileSync(file,'utf8').includes('id="'+anchor+'"'),'Missing section '+t.url);
+}
+const engrFinal=D.events.filter(e=>e.id==='engr290-final');
+assert.equal(engrFinal.length,1);
+assert.equal(engrFinal[0].date,'2026-12-18');
+const finalTopics=E.scope(engrFinal[0]).topics;
+assert.equal(finalTopics.length,6);
+assert.ok(finalTopics.every(id=>E.topics(P).some(t=>t.id===id&&t.url.startsWith('engr290/final.html#'))));
+
 assert(E.scope(D.events.find(e=>e.id==='f26-29')).topics.includes('calc-12.5'));
 assert(!E.scope(D.events.find(e=>e.id==='f26-29')).topics.includes('calc-12.8'));
 assert(!E.scope(D.events.find(e=>e.id==='f26-31')).topics.includes('math250b-7'));

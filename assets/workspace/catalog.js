@@ -62,7 +62,7 @@ window.TESSELATE_CATALOG = {
       "code": "ENGR 290",
       "name": "Materials and Thermodynamics",
       "semester": "Fall 2026",
-      "description": "Crystal structures, bonding, defects, dislocations, and diffusion. Lessons and practice based on the supplied materials.",
+      "description": "Engineering materials and thermodynamics. The final covers the second half, with worked Assignments 3 and 4, property tables, cycle review and timed practice.",
       "symbol": "En"
     },
     {
@@ -1317,90 +1317,94 @@ window.TESSELATE_CATALOG = {
     {
       "id": "page-ZW5ncjI5MC9hc3NpZ25tZW50cy5odG1s",
       "courseId": "engr290",
-      "title": "Assignments & solutions",
+      "title": "Assignments 1–4 and worked solutions",
       "kind": "Study notes",
       "url": "engr290/assignments.html",
       "body": "",
-      "description": "",
+      "description": "Handouts and solutions for both halves of the course.",
       "referenceIds": [
-        "ref-RU5HUiAyOTAvV2VlayAxIEF0b21pYyBTdHJ1Y3R1cmVfMjAyNigxKS5wcHR4",
-        "ref-RU5HUiAyOTAvV2VlayAyYSBCb25kaW5nXzIwMjYucHB0eA",
-        "ref-RU5HUiAyOTAvV2VlayAyYiBEaXNsb2NhdGlvbnNfMjAyNi5wcHR4",
-        "ref-RU5HUiAyOTAvRU5HUiAyOTBfQXNzaWduXzFfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUjI5MENvdXJzZU91dGxpbmVfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUi0yOTAtWDAxIGNvdXJzZSBzeWxsYWJ1c18yMDI2LmRvY3g"
+        "ref-d2l-engr290-5465527",
+        "ref-d2l-engr290-5494675",
+        "ref-d2l-engr290-5506268",
+        "ref-d2l-engr290-5506269"
       ],
       "builtin": true
     },
     {
       "id": "page-ZW5ncjI5MC9leGFtLmh0bWw",
       "courseId": "engr290",
-      "title": "Practice exams",
+      "title": "Thermodynamics final practice test",
       "kind": "Practice exam",
       "url": "engr290/exam.html",
       "body": "",
-      "description": "",
+      "description": "Timed thermodynamics practice across six topics.",
       "referenceIds": [
-        "ref-RU5HUiAyOTAvV2VlayAxIEF0b21pYyBTdHJ1Y3R1cmVfMjAyNigxKS5wcHR4",
-        "ref-RU5HUiAyOTAvV2VlayAyYSBCb25kaW5nXzIwMjYucHB0eA",
-        "ref-RU5HUiAyOTAvV2VlayAyYiBEaXNsb2NhdGlvbnNfMjAyNi5wcHR4",
-        "ref-RU5HUiAyOTAvRU5HUiAyOTBfQXNzaWduXzFfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUjI5MENvdXJzZU91dGxpbmVfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUi0yOTAtWDAxIGNvdXJzZSBzeWxsYWJ1c18yMDI2LmRvY3g"
+        "ref-d2l-engr290-5506256",
+        "ref-d2l-engr290-5506259",
+        "ref-d2l-engr290-5506263",
+        "ref-d2l-engr290-5350197",
+        "ref-d2l-engr290-5350196",
+        "ref-d2l-engr290-5506257",
+        "ref-d2l-engr290-5506261",
+        "ref-d2l-engr290-5506260",
+        "ref-d2l-engr290-5506262",
+        "ref-d2l-engr290-5506264",
+        "ref-d2l-engr290-5506265",
+        "ref-d2l-engr290-5506269",
+        "ref-d2l-engr290-5506266",
+        "ref-d2l-engr290-5506268"
       ],
       "builtin": true
     },
     {
       "id": "page-ZW5ncjI5MC9tYXRlcmlhbHMuaHRtbA",
       "courseId": "engr290",
-      "title": "D2L course materials · Fall 2026",
+      "title": "ENGR 290 · Course materials",
       "kind": "Study notes",
       "url": "engr290/materials.html",
       "body": "",
-      "description": "",
-      "referenceIds": [
-        "ref-RU5HUiAyOTAvV2VlayAxIEF0b21pYyBTdHJ1Y3R1cmVfMjAyNigxKS5wcHR4",
-        "ref-RU5HUiAyOTAvV2VlayAyYSBCb25kaW5nXzIwMjYucHB0eA",
-        "ref-RU5HUiAyOTAvV2VlayAyYiBEaXNsb2NhdGlvbnNfMjAyNi5wcHR4",
-        "ref-RU5HUiAyOTAvRU5HUiAyOTBfQXNzaWduXzFfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUjI5MENvdXJzZU91dGxpbmVfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUi0yOTAtWDAxIGNvdXJzZSBzeWxsYWJ1c18yMDI2LmRvY3g"
-      ],
+      "description": "Fall 2026 D2L sources checked December 6.",
+      "referenceIds": [],
       "builtin": true
     },
     {
       "id": "page-ZW5ncjI5MC9xdWl6Lmh0bWw",
       "courseId": "engr290",
-      "title": "Practice quiz",
+      "title": "First-half materials topic quiz",
       "kind": "Quiz",
       "url": "engr290/quiz.html",
       "body": "",
-      "description": "",
+      "description": "Opening materials practice with immediate feedback.",
       "referenceIds": [
-        "ref-RU5HUiAyOTAvV2VlayAxIEF0b21pYyBTdHJ1Y3R1cmVfMjAyNigxKS5wcHR4",
-        "ref-RU5HUiAyOTAvV2VlayAyYSBCb25kaW5nXzIwMjYucHB0eA",
-        "ref-RU5HUiAyOTAvV2VlayAyYiBEaXNsb2NhdGlvbnNfMjAyNi5wcHR4",
-        "ref-RU5HUiAyOTAvRU5HUiAyOTBfQXNzaWduXzFfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUjI5MENvdXJzZU91dGxpbmVfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUi0yOTAtWDAxIGNvdXJzZSBzeWxsYWJ1c18yMDI2LmRvY3g"
+        "ref-d2l-engr290-5465527"
       ],
       "builtin": true
     },
     {
       "id": "page-ZW5ncjI5MC9yZXZpZXcuaHRtbA",
       "courseId": "engr290",
-      "title": "Review sheet",
+      "title": "Materials and Thermodynamics · Course review",
       "kind": "Study notes",
       "url": "engr290/review.html",
       "body": "",
-      "description": "",
+      "description": "Start with the thermodynamics final or revisit the materials midterm.",
       "referenceIds": [
-        "ref-RU5HUiAyOTAvV2VlayAxIEF0b21pYyBTdHJ1Y3R1cmVfMjAyNigxKS5wcHR4",
-        "ref-RU5HUiAyOTAvV2VlayAyYSBCb25kaW5nXzIwMjYucHB0eA",
-        "ref-RU5HUiAyOTAvV2VlayAyYiBEaXNsb2NhdGlvbnNfMjAyNi5wcHR4",
-        "ref-RU5HUiAyOTAvRU5HUiAyOTBfQXNzaWduXzFfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUjI5MENvdXJzZU91dGxpbmVfMjAyNi5kb2N4",
-        "ref-RU5HUiAyOTAvRU5HUi0yOTAtWDAxIGNvdXJzZSBzeWxsYWJ1c18yMDI2LmRvY3g"
+        "ref-d2l-engr290-5506256",
+        "ref-d2l-engr290-5506259",
+        "ref-d2l-engr290-5506263",
+        "ref-d2l-engr290-5350197",
+        "ref-d2l-engr290-5350196",
+        "ref-d2l-engr290-5506257",
+        "ref-d2l-engr290-5506261",
+        "ref-d2l-engr290-5506260",
+        "ref-d2l-engr290-5506262",
+        "ref-d2l-engr290-5506264",
+        "ref-d2l-engr290-5506265",
+        "ref-d2l-engr290-5506269",
+        "ref-d2l-engr290-5506266",
+        "ref-d2l-engr290-5506268",
+        "ref-d2l-engr290-5465527",
+        "ref-d2l-engr290-5494675"
       ],
       "builtin": true
     },
@@ -2744,22 +2748,28 @@ window.TESSELATE_CATALOG = {
       "id": "page-ZW5ncjI5MC9hc3NpZ25tZW50LTEtc29sdXRpb25zLmh0bWw",
       "courseId": "engr290",
       "title": "Assignment 1 · Clean worked solutions",
-      "kind": "Study notes",
+      "kind": "Worked solutions",
       "url": "engr290/assignment-1-solutions.html",
       "body": "",
-      "description": "6 materials questions with full calculations and diagrams.",
-      "referenceIds": [],
+      "description": "Six materials questions with full calculations and diagrams.",
+      "referenceIds": [
+        "ref-d2l-engr290-5465527",
+        "ref-d2l-engr290-5465529"
+      ],
       "builtin": true
     },
     {
       "id": "page-ZW5ncjI5MC9hc3NpZ25tZW50LTItc29sdXRpb25zLmh0bWw",
       "courseId": "engr290",
       "title": "Assignment 2 · Clean worked solutions",
-      "kind": "Study notes",
+      "kind": "Worked solutions",
       "url": "engr290/assignment-2-solutions.html",
       "body": "",
-      "description": "14 materials questions with full calculations and diagrams.",
-      "referenceIds": [],
+      "description": "Fourteen materials questions with full calculations and diagrams.",
+      "referenceIds": [
+        "ref-d2l-engr290-5494675",
+        "ref-d2l-engr290-5494677"
+      ],
       "builtin": true
     },
     {
@@ -2814,6 +2824,131 @@ window.TESSELATE_CATALOG = {
       "description": "Rebuild the electron charge-to-mass derivation in eight moves, with hints, answer checks and a fresh practice round.",
       "referenceIds": [
         "ref-d2l-phys210-5448828"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9hc3NpZ25tZW50LTMtc29sdXRpb25zLmh0bWw",
+      "courseId": "engr290",
+      "title": "Assignment 3 · First and second laws",
+      "kind": "Worked solutions",
+      "url": "engr290/assignment-3-solutions.html",
+      "body": "",
+      "description": "Seven calculations, with the formula sheet and printable solutions.",
+      "referenceIds": [
+        "ref-d2l-engr290-5506268",
+        "ref-d2l-engr290-5350196",
+        "ref-d2l-engr290-5350197"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9hc3NpZ25tZW50LTQtc29sdXRpb25zLmh0bWw",
+      "courseId": "engr290",
+      "title": "Assignment 4 · Vapour cycles",
+      "kind": "Worked solutions",
+      "url": "engr290/assignment-4-solutions.html",
+      "body": "",
+      "description": "Three worked power and refrigeration cycles, with state-property lookups.",
+      "referenceIds": [
+        "ref-d2l-engr290-5506269",
+        "ref-d2l-engr290-5350197"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9maW5hbC5odG1s",
+      "courseId": "engr290",
+      "title": "Thermodynamics final review",
+      "kind": "Study notes",
+      "url": "engr290/final.html",
+      "body": "",
+      "description": "Equations, worked examples and readings for the second half.",
+      "referenceIds": [
+        "ref-d2l-engr290-5506256",
+        "ref-d2l-engr290-5506259",
+        "ref-d2l-engr290-5506263",
+        "ref-d2l-engr290-5350197",
+        "ref-d2l-engr290-5350196",
+        "ref-d2l-engr290-5506257",
+        "ref-d2l-engr290-5506261",
+        "ref-d2l-engr290-5506260",
+        "ref-d2l-engr290-5506262",
+        "ref-d2l-engr290-5506264",
+        "ref-d2l-engr290-5506265",
+        "ref-d2l-engr290-5506269",
+        "ref-d2l-engr290-5506266",
+        "ref-d2l-engr290-5506268",
+        "ref-d2l-engr290-5506267",
+        "ref-d2l-engr290-final-timetable"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9tYXRlcmlhbHMtZXhhbS5odG1s",
+      "courseId": "engr290",
+      "title": "First-half materials practice test",
+      "kind": "Practice exam",
+      "url": "engr290/materials-exam.html",
+      "body": "",
+      "description": "Opening materials topics for midterm review.",
+      "referenceIds": [
+        "ref-d2l-engr290-5465527",
+        "ref-d2l-engr290-5494675"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9taWR0ZXJtLXF1aXouaHRtbA",
+      "courseId": "engr290",
+      "title": "First-half materials midterm quiz",
+      "kind": "Quiz",
+      "url": "engr290/midterm-quiz.html",
+      "body": "",
+      "description": "Non-calculator practice on first-half materials.",
+      "referenceIds": [
+        "ref-d2l-engr290-5500595",
+        "ref-d2l-engr290-5500596"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9taWR0ZXJtLmh0bWw",
+      "courseId": "engr290",
+      "title": "First-half materials midterm pack",
+      "kind": "Study notes",
+      "url": "engr290/midterm.html",
+      "body": "",
+      "description": "Study guide, printable practice and answer keys.",
+      "referenceIds": [
+        "ref-d2l-engr290-5500595",
+        "ref-d2l-engr290-5500596"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC90aGVybW9keW5hbWljcy1xdWl6Lmh0bWw",
+      "courseId": "engr290",
+      "title": "Thermodynamics topic quiz",
+      "kind": "Quiz",
+      "url": "engr290/thermodynamics-quiz.html",
+      "body": "",
+      "description": "Choose a topic and check answers as you go.",
+      "referenceIds": [
+        "ref-d2l-engr290-5506256",
+        "ref-d2l-engr290-5506259",
+        "ref-d2l-engr290-5506263",
+        "ref-d2l-engr290-5350197",
+        "ref-d2l-engr290-5350196",
+        "ref-d2l-engr290-5506257",
+        "ref-d2l-engr290-5506261",
+        "ref-d2l-engr290-5506260",
+        "ref-d2l-engr290-5506262",
+        "ref-d2l-engr290-5506264",
+        "ref-d2l-engr290-5506265",
+        "ref-d2l-engr290-5506269",
+        "ref-d2l-engr290-5506266",
+        "ref-d2l-engr290-5506268"
       ],
       "builtin": true
     }
@@ -4531,7 +4666,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5421418/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Course information · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Course information · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4542,7 +4677,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5421419/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Course information · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Course information · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4553,7 +4688,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5475752/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Course information · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Course information · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4564,7 +4699,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5421421/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Lecture slides · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4575,7 +4710,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5475178/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Lecture slides · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4586,7 +4721,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5421576/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Lecture slides · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4597,7 +4732,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5465527/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Assignments · Indexed 2026-09-28. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Assignments · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -4608,7 +4743,7 @@ window.TESSELATE_CATALOG = {
       "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5494675/View",
       "size": 0,
       "stage": "unreviewed",
-      "notes": "Camosun login · Assignments · Indexed 2026-10-26. Original remains at its source; this is not an offline copy.",
+      "notes": "Camosun login · Assignments · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     },
@@ -6932,6 +7067,303 @@ window.TESSELATE_CATALOG = {
       "notes": "Original D2L file · Problem sets & solutions · Collected November 2, 2026.",
       "builtin": true,
       "createdAt": "2026-11-02T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506268",
+      "courseId": "engr290",
+      "name": "ENGR 290_Assign_3_1st and 2nd Laws_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506268/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Assignments · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506269",
+      "courseId": "engr290",
+      "name": "ENGR 290_Assignment 4_Vapour Cycles_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506269/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Assignments · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5350197",
+      "courseId": "engr290",
+      "name": "ENGR290CengelBolesTablesSI",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5350197/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Property tables · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5350196",
+      "courseId": "engr290",
+      "name": "ENGR290CengelBolesTablesImperial",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5350196/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Property tables · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506256",
+      "courseId": "engr290",
+      "name": "Week 7A 1st Law of Thermodynamics_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506256/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506259",
+      "courseId": "engr290",
+      "name": "Week 7B 1st Law of Thermodynamics (cont'd)_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506259/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506257",
+      "courseId": "engr290",
+      "name": "Week 9A 1st Law of Thermodynamics (cont'd)_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506257/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506260",
+      "courseId": "engr290",
+      "name": "Week 9B 2nd Law of Thermodynamics_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506260/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506261",
+      "courseId": "engr290",
+      "name": "Week 10A 2nd Law of Thermodynamics (open systems)_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506261/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506262",
+      "courseId": "engr290",
+      "name": "Week 10B 2nd Law of Thermodynamics_cont'd_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506262/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506263",
+      "courseId": "engr290",
+      "name": "Week 11A Thermodynamics Review_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506263/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506264",
+      "courseId": "engr290",
+      "name": "Week 11B Vapour Cycles_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506264/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506265",
+      "courseId": "engr290",
+      "name": "Week 11C Vapour Cycles_2026 (Reheat & Regen)",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506265/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506266",
+      "courseId": "engr290",
+      "name": "Week 12 ENGR290Lecture7GasCycles_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506266/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506267",
+      "courseId": "engr290",
+      "name": "Week 13 ENGR290Lecture8Psychrometrics_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506267/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Thermodynamics · Weeks 11–14 · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5490742",
+      "courseId": "engr290",
+      "name": "Week 3 Diffusion (corrected)_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5490742/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5492426",
+      "courseId": "engr290",
+      "name": "Week 4 Nuclation and Growth_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5492426/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5500588",
+      "courseId": "engr290",
+      "name": "Week 5A Polymers_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5500588/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5500589",
+      "courseId": "engr290",
+      "name": "Week 5B Phase Diagrams_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5500589/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5500591",
+      "courseId": "engr290",
+      "name": "Week 6A Phase Diagrams_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5500591/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5500592",
+      "courseId": "engr290",
+      "name": "Week 6B Heat Treatments of Steels_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5500592/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Materials · first-half lectures · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5465529",
+      "courseId": "engr290",
+      "name": "ENGR 290_Assign_1_2026_solution",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5465529/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · First-half solutions and midterm · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5494677",
+      "courseId": "engr290",
+      "name": "ENGR 290_Assign_2_2026_solution",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5494677/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · First-half solutions and midterm · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5500595",
+      "courseId": "engr290",
+      "name": "Midterm exam information_Oct 2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5500595/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · First-half solutions and midterm · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5500596",
+      "courseId": "engr290",
+      "name": "Things to study for Midterm Exam_2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5500596/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · First-half solutions and midterm · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-thermo-ebook",
+      "courseId": "engr290",
+      "name": "Thermodynamics e-book · November 23 instructor announcement",
+      "url": "https://online.camosun.ca/d2l/le/news/347881/718988/view",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · Course information · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-final-timetable",
+      "courseId": "engr290",
+      "name": "Fall 2026 final exam timetable · ENGR 290 X01, page 8",
+      "url": "https://camosun.ca/sites/default/files/2026-10/camosun-college-exam-schedule-fall-2026.pdf#page=8",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Public registrar resource · Course information · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
     }
   ]
 };
