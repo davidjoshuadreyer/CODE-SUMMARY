@@ -103,11 +103,11 @@
           m`x_4=\frac{88.61-53.31}{195.35}=0.18070`,
           m`s_4=0.2089+x_4(0.9177-0.2089)=0.33698`],
         ['Apply three separate entropy balances','Each control volume is insulated from the room. Include both the air and refrigerant for the condenser. Keep extra digits because the two contributions nearly cancel.',
-          m`\dot S_{\mathrm{gen},c}=0.0707965(0.98275-0.92940)`,
+          m`\dot S_{\mathrm{gen,c}}=0.0707965(0.98275-0.92940)`,
           m`=\boxed{0.00378\ \mathrm{kW/K}}`,
-          m`\dot S_{\mathrm{gen},v}=0.0707965(0.33698-0.3302)`,
+          m`\dot S_{\mathrm{gen,v}}=0.0707965(0.33698-0.3302)`,
           m`=\boxed{0.000480\ \mathrm{kW/K}}`,
-          m`\dot S_{\mathrm{gen,cond}}=\dot m_a c_p\ln\frac{323.15}{293.15}+\dot m_r(s_3-s_2)`,
+          m`\dot S_{\mathrm{gen,cond}}=\dot m_a c_{p,a}\ln\frac{323.15}{293.15}+\dot m_r(s_3-s_2)`,
           m`=0.048882-0.046198=\boxed{0.00268\ \mathrm{kW/K}}`]
       ],
       check:'All three entropy production rates are positive. The two coefficients of performance differ by one.',
@@ -123,7 +123,7 @@
       ],
       given:'Neglect changes in kinetic and potential energy. For the air, h<sub>1</sub> = 290.16 and h<sub>2</sub> = 325.31 kJ/kg. Take s<sub>1</sub> = 1.66802 and s<sub>2</sub> = 1.78249 kJ/(kg·K).',
       tables:[
-        ['Air · supplied properties',['State','T (K)','h (kJ/kg)','s (kJ/kg·K)'],['1','290','290.16','1.66802'],['2','325','325.31','1.78249']],
+        ['Air · supplied properties',['State','T (K)','h (kJ/kg)','s° (kJ/kg·K)'],['1','290','290.16','1.66802'],['2','325','325.31','1.78249']],
         ['A-5 · Saturated water',['p (kPa)','h<sub>f</sub>','h<sub>fg</sub>','h<sub>g</sub>','s<sub>f</sub>','s<sub>fg</sub>','s<sub>g</sub>'],['100','417.46','2258.0','2675.5','1.3026','6.0568','7.3594']]
       ],
       steps:[
@@ -131,7 +131,7 @@
           m`\dot m_a(h_2-h_1)=\dot m_s(h_3-h_4)`,
           m`r=\frac{\dot m_s}{\dot m_a}=\frac{325.31-290.16}{2258.0}=\boxed{0.01557\ \frac{\mathrm{kg\ steam}}{\mathrm{kg\ air}}}`],
         ['(b) Account for the entropy lost by the steam','At constant air pressure the supplied entropy difference can be used directly. The steam passes from vapour to liquid, so its entropy change is negative.',
-          m`\frac{\dot S_{\rm gen}}{\dot m_a}=(s_2-s_1)+r(s_4-s_3)`,
+          m`\frac{\dot S_{\rm gen}}{\dot m_a}=(s_2^\circ-s_1^\circ)+r(s_4-s_3)`,
           m`=(1.78249-1.66802)-0.0155669(6.0568)`,
           m`=\boxed{0.02018\ \mathrm{kJ/(kg_{air}\,K)}}`],
         ['(c) Draw a new boundary around the duct','The air is the only mass stream. Shaft work raises the air enthalpy. The insulated wall passes no entropy by heat transfer.',
@@ -173,7 +173,7 @@
           m`\dot m_s=\frac{40\,000}{1149.003}=\boxed{34.81\ \mathrm{kg/s}}`,
           m`D_{\min}=\sqrt{\frac{4(34.813)(0.067488)}{\pi(10)}}=\boxed{0.547\ \mathrm m}`],
         ['(c) Balance the condenser','The steam cools from 4 to 1, including the subcooling at the end.',
-          m`\dot m_{\rm cw}=\frac{\dot m_s(h_4-h_1)}{c_p(T_{\rm out}-T_{\rm in})}`,
+          m`\dot m_{\rm cw}=\frac{\dot m_s(h_4-h_1)}{c_{p,w}(T_{\rm out}-T_{\rm in})}`,
           m`=\frac{34.813(2464.88-167.57)}{4.18(30-20)}=\boxed{1913\ \mathrm{kg/s}}`]
       ],
       check:'The actual turbine exhaust has higher enthalpy than the ideal exhaust. This plant produces just under 40 MW net after driving the pump.',

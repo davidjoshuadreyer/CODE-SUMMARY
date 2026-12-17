@@ -81,12 +81,14 @@
     for (const tab of $('tableTabs').children) tab.setAttribute('aria-pressed', Number(tab.dataset.table) === index);
     $('rows').innerHTML = tableHtml(tables[index], true);
   }
-  function renderTables(q) {
+  function renderTables(q, notation) {
     const heading = paperName()+' · Question '+noteKey();
     $('allHeading').textContent = heading + ' · Tables';
     const html = q.tables.map(t=>tableHtml(t)).join('');
     $('allRows').innerHTML = html;
-    $('printTables').innerHTML = `<div class="running"><strong>ENGR 290 Final Exam</strong><strong><i>Dec 2026</i></strong></div><h2>${heading} · Property tables</h2>`+html;
+    $('printTables').innerHTML = `<div class="running"><strong>ENGR 290 Final Exam</strong><strong><i>Dec 2026</i></strong></div><h2>${heading} · Property tables</h2>`+html+
+      `<section id="printNotation"><h3>Given values</h3>${notation.givens}
+        <h3>Symbol legend</h3><p>${notation.states}</p>${notation.definitions}</section>`;
     $('tableTabs').innerHTML = q.tables.map((t,i)=>`<button data-table="${i}" aria-controls="rows">${tabName(t)}</button>`).join('');
     $('tableTabs').hidden = q.tables.length === 1;
     $('interpolate').open = false;
@@ -122,6 +124,8 @@
     $('exam').setAttribute('aria-pressed',exam);
     $('guided').setAttribute('aria-pressed',!exam);
     $('flowPanel').hidden = exam;
+    $('givenBlock').hidden = $('printNotation').hidden = exam;
+    $('paper').classList.toggle('guided-paper',!exam);
     $('mobileGuide').hidden = exam;
     $('alternate').hidden = exam || !$('alternate').querySelector('a');
     $('reference').classList.toggle('tables-only',exam);
@@ -137,8 +141,29 @@
     $('reference').scrollTop = 0;
   }
   for (const mode of ['exam','guided']) $(mode).onclick=()=>{ state.exam=mode==='exam'; updateMode(); save(); };
+  function renderNotation(q,id) {
+    const notation=window.finalNotation.render(id);
+    $('givenBlock').innerHTML = `<div class="split">
+      <h3 id="givenHeading">Given values</h3>
+      <button class="plain" data-symbols aria-haspopup="dialog" aria-controls="symbols">Symbol legend <span aria-hidden="true">↗</span></button>
+      </div>${notation.givens}<p class="conditions">${notation.conditions}</p>`;
+    $('symbolQuestion').textContent = paperName()+' · Question '+noteKey()+' · '+q.topic;
+    $('symbolContent').innerHTML = `<p class="states">${notation.states}</p>
+      <h3>Given values</h3>${notation.givens}
+      <h3>Formula and table symbols</h3>
+      <p class="symbol-note">A dot means a rate. Use kg/s with kW. Δ means a change. Use kelvin for temperature ratios and logarithms.</p>
+      ${notation.definitions}`;
+    return notation;
+  }
+  $('attempt').addEventListener('click',e=>{
+    if (e.target.closest('[data-symbols]')) {
+      $('symbols').showModal();
+      $('symbols').scrollTop=0;
+    }
+  });
   function renderGuide(q) {
     const n = current().page, id=idForQuestion();
+    const notation=renderNotation(q,id);
     const clue = variants[id] || hints[n-1][1];
     $('guideHeading').innerHTML = `<span>Hint ${n}</span> ${q.topic}`;
     $('clue').innerHTML=clue;
@@ -147,12 +172,16 @@
       return `<section class="guide-step ${kind}"><button data-step="${i}" aria-controls="step-${i}">
         <span class="index">${i+1}</span><span>${title}</span><span class="tag">${label}</span>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button>
-        <div class="explain" id="step-${i}" hidden><p>${note}</p>${math.map(eq=>`<div class="math">${formula(eq)}</div>`).join('')}</div>
+        <div class="explain" id="step-${i}" hidden><p>${note}</p>${math.map(eq=>`<div class="math">${formula(eq)}</div>`).join('')}
+          <div class="step-terms">${notation.stepLegends[i]}
+            <button type="button" data-symbols aria-haspopup="dialog" aria-controls="symbols" aria-label="Full symbol legend, step ${i+1}">All symbols ↗</button>
+          </div>
+        </div>
         </section>`;
     }).join('');
     selected=0;
     expanded=false;
-    renderTables(q);
+    renderTables(q,notation);
     updateMode();
   }
   $('flowSteps').onclick=e=>{
@@ -219,6 +248,7 @@
   function draw(focus) {
     const p = current(), n = p.page;
     const end = n > count;
+    if ($('symbols').open) $('symbols').close();
     nav();
     $('summary').hidden = !end;
     $('attempt').hidden = end;
@@ -234,7 +264,9 @@
       $('question').innerHTML = `<div class="prompt"><span>${n}.</span><div><p>${q.stem}</p>
         <ol>${q.parts.map(part => `<li>${part}</li>`).join('')}</ol>
         ${q.given ? `<p class="givens">${q.given}</p>` : ''}</div></div>
-        <strong class="marks">(20)</strong>${window.finalFigure(q.figure)}`;
+        <strong class="marks">(20)</strong>
+        <section id="givenBlock" aria-labelledby="givenHeading" hidden></section>
+        ${window.finalFigure(q.figure)}`;
       $('page').textContent = isExtra() ? 'Extra ' + noteKey() : n + ' of 5';
       const related = Object.keys(drills).filter(k=>k.startsWith(state.paper+n) && k !== idForQuestion());
       $('alternate').hidden = state.exam || !related.length;

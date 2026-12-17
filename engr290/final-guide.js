@@ -110,7 +110,7 @@
       read(2,'Read the two compressor states','In A-13 use 6°C at 0.32 MPa and 75°C at 1.40 MPa. At each pressure set z = T and interpolate both h and s.',
         blend),
       flow(0,'(a) Balance the condenser','Use inlet air temperature in kelvin. The heat gained by air equals the heat released by R-134a.',
-        m`\dot m_a=\frac{p_a\dot V_a}{RT_{a,i}},\quad \dot Q_H=\dot m_a c_p(T_{a,o}-T_{a,i})`,
+        m`\dot m_a=\frac{p_a\dot V_a}{R_a T_{a,i}},\quad \dot Q_H=\dot m_a c_{p,a}(T_{a,o}-T_{a,i})`,
         m`\dot m_r=\frac{\dot Q_H}{h_2-h_3}`),
       energy(2,'(b) Find input power and COP','Use the condenser load for heating. Cooling removes one compressor input less.',
         m`\dot W_c=\dot m_r(h_2-h_1)`,
@@ -118,8 +118,8 @@
       read(1,'(c) Cross the throttle','Use s₃ ≈ s<sub>f</sub> at 28°C in A-11. For state 4 use the 0.32 MPa row in A-12.',
         valve, m`s_4=s_f+x_4(s_g-s_f)`),
       check(2,'(c) Balance entropy by device','Include both streams for the condenser. Use K in the air ratio. Each result must be nonnegative.',
-        m`\dot S_{c}=\dot m_r(s_2-s_1),\quad\dot S_{v}=\dot m_r(s_4-s_3)`,
-        m`\dot S_{\rm cond}=\dot m_r(s_3-s_2)+\dot m_a c_p\ln\frac{T_{a,o}}{T_{a,i}}`)
+        m`\dot S_{\rm gen,c}=\dot m_r(s_2-s_1)`, m`\dot S_{\rm gen,v}=\dot m_r(s_4-s_3)`,
+        m`\dot S_{\rm gen,cond}=\dot m_r(s_3-s_2)+\dot m_a c_{p,a}\ln\frac{T_{a,o}}{T_{a,i}}`)
     ],
     b3: [
       read(1,'(a) Read saturated vapour','At −10°C, interpolate between −12 and −8°C for h₁ and s₁. Take the vapour column.',
@@ -135,7 +135,7 @@
     ],
     a4: [
       read(0,'Read the air properties','Use one kilogram of air as the basis. The pressures are equal, so the pressure correction to entropy is zero.',
-        m`\Delta h_a=h_2-h_1,\qquad \Delta s_a=s_2-s_1`),
+        m`\Delta h_a=h_2-h_1,\qquad \Delta s_a=s_2^\circ-s_1^\circ`),
       flow(1,'(a) Find the steam-to-air ratio','Steam condenses from saturated vapour to saturated liquid. Divide air heat gain by steam heat release at 100 kPa.',
         m`r=\frac{\dot m_s}{\dot m_a}=\frac{\Delta h_a}{h_g-h_f}=\frac{\Delta h_a}{h_{fg}}`),
       check(1,'(b) Include both entropy changes','Steam loses entropy, so its contribution is negative. Keep the ratio unrounded.',

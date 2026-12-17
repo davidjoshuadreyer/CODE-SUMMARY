@@ -4,19 +4,22 @@
 \newcommand{\foottext}{Copy by hand for the exam.\quad \D{5523740}{Instructions}\quad \D{5506286}{Property tables}\quad \site{a1}{Practice final}}
 \newcommand{\pages}{4}
 \newcommand{\key}{\textcolor{blue}{\lab{Properties}}\quad\textcolor{teal}{\lab{Flow}}\quad\textcolor{amber}{\lab{Energy}}\quad\textcolor{plum}{\lab{Entropy and checks}}}
+\newcommand{\symbols}[1]{\par{\small\raggedright\textcolor{blue}{\lab{Symbol legend}}\enspace #1\par}}
 \newcommand{\walk}[1]{\vfill\ruleline{\small #1}\par}
 \begin{document}
-\fontsize{10.6pt}{13.25pt}\selectfont
-\setlength{\parskip}{5pt}
+\fontsize{10.3pt}{12.6pt}\selectfont
+\setlength{\parskip}{3.3pt}
 \banner{HINTS 1 AND 2 \quad / \quad CLOSED AND OPEN SYSTEMS}{Pistons, turbines and compressors}
 \key\hfill{\small Two handwritten sheets, four sides}
 \boxline{blue}{\textbf{Units first.} $T[\mathrm K]=t[\cent]+273.15$. Use absolute pressures, $\mathrm{kPa\,m^3=kJ}$ and $\mathrm{kW=kJ/s}$. Convert mm to m and MW to kW. $Q>0$ enters. $W>0$ leaves. Use the specific heats in the question.}
+
+\symbols{$p$ pressure, $T$ absolute temperature, $V$ volume, $v$ volume per kg, $m$ mass, $R$ gas constant, $c_p$ and $c_v$ specific heats, $k=c_p/c_v$, $x$ vapour quality. $h$ is enthalpy, $u$ internal energy and $s$ entropy, each per kg. $f$ denotes liquid and $g$ vapour at saturation. $Q$ is heat, $W_b$ boundary work and a dot denotes a rate.}
 
 \sect{1 \quad Piston and cylinder\hfill{\small\site{a1}{Air}\quad\site{b1}{Water}\quad\site{a1x}{Fixed volume}}}
 \piece{blue}{1}{Decide what moves.}{A free piston under a fixed load keeps $p$ constant. A pin or stop fixes $V$. If the problem restarts, use state 1 again. If the piston then locks, carry the end state forward.}
 \eq{m=\frac{p_1V_1}{RT_1}\ \text{(ideal gas)}\qquad v=V/m\qquad Q-W_b=m(u_2-u_1)}
 \piece{amber}{2}{Pick the matching row.}{Assume only boundary work. Temperature ratios use kelvin.}
-{\renewcommand{\arraystretch}{1.55}
+{\renewcommand{\arraystretch}{1.40}
 \begin{tabularx}{\linewidth}{@{}L{.19\linewidth}L{.41\linewidth}Y@{}}
 \toprule
 \lab{Constraint} &\lab{Air with fixed heat capacities}&\lab{Water or steam}\\\midrule
@@ -30,6 +33,7 @@ Constant $V$ & $T_2=T_1+Q/(mc_v)$,\quad $p_2=p_1T_2/T_1$ & $Q=m(u_2-u_1)$\\
 \piece{plum}{4}{For air entropy use the final constraint.}{$\Delta S=mc_p\ln(T_2/T_1)$ at fixed $p$, or $mc_v\ln(T_2/T_1)$ at fixed $V$. On a $p$--$v$ sketch a constant pressure path is horizontal and a constant volume path is vertical.}
 \ruleline
 \sect{2 \quad Turbine or compressor\hfill{\small\site{a2}{Compressor}\quad\site{a2x}{Motor given}\quad\site{b2}{Turbine}\quad\site{a2z}{Steam}}}
+{\small $A$ is pipe area, $D$ diameter, $C$ speed, $\m$ mass flow and $\W$ shaft power. $\eta_c$ and $\eta_t$ are compressor and turbine efficiencies.}
 \piece{blue}{1}{Find the ideal outlet if needed.}{For insulated reversible flow $s_{2s}=s_1$. Use the steam tables with $p_2,s_1$, or use the air relation below. For a measured state, read its actual properties directly.}
 \eq{T_{2s}=T_1(p_2/p_1)^{(k-1)/k}\quad\text{(air)}\qquad h_2-h_1\simeq c_p(T_2-T_1)}
 \piece{teal}{2}{Use one pipe section.}{Use $v,A,C$ at the same location. $C$ is flow speed in m/s.}
@@ -41,9 +45,12 @@ Constant $V$ & $T_2=T_1+Q/(mc_v)$,\quad $p_2=p_1T_2/T_1$ & $Q=m(u_2-u_1)$\\
 \walk{\textcolor{plum}{\lab{4\quad Entropy check}}\quad $\G=\m(s_2-s_1)-\Q/T_b\ge0$. For air $\Delta s=c_p\ln(T_2/T_1)-R\ln(p_2/p_1)$. Use the boundary temperature $T_b$ and the signed heat rate. For heat loss with $s_2<s_1$, the upper bound is $T_{b,\max}=|\Q|/[\m(s_1-s_2)]$.}
 
 \newpage
+\fontsize{10.6pt}{13.25pt}\selectfont
+\setlength{\parskip}{4pt}
 \banner{HINT 3 \quad / \quad R-134a}{Refrigeration and heat pumps}
 \key\hfill{\small \site{a3}{Heat pump}\quad\site{b3}{Ideal refrigerator}}
 \boxline{blue}{\textbf{Given $h_3=88.61\kj$.} A-11 lists this value for saturated liquid at $28\cent$. If the liquid is subcooled, keep its specified pressure. Only a saturated state implies $p_3=p_{\rm sat}(28\cent)=0.72675$ MPa.}
+\symbols{$h$ specific enthalpy, $s$ specific entropy, $x$ vapour quality. $\m_r$ and $\m_a$ are refrigerant and air mass flows in kg/s. $\dot V_a$ is air volume flow in m$^3$/s. $\W_c$ is compressor power. $\Q_L$ is cooling and $\Q_H$ is heating in kW. COP is the coefficient of performance. $i$ and $o$ mean inlet and outlet. $\G$ is entropy production in kW/K.}
 \piece{blue}{1}{Label the loop.}{Follow the arrow from the compressor inlet. Draw the two pressure levels.}
 {\renewcommand{\arraystretch}{1.34}
 \begin{tabularx}{\linewidth}{@{}L{.24\linewidth}L{.18\linewidth}Y@{}}
@@ -80,6 +87,7 @@ Constant $V$ & $T_2=T_1+Q/(mc_v)$,\quad $p_2=p_1T_2/T_1$ & $Q=m(u_2-u_1)$\\
 2\quad Outlet&325&52&325.31&1.78249\\\bottomrule
 \end{tabularx}}
 \eq{\Delta h_a=35.15\kj,\qquad\Delta s_a=0.11447\sk\quad(p_2=p_1)}
+\symbols{$\m_a$ and $\m_s$ are air and steam mass flows. $r$ is kg steam per kg air. $h$ is enthalpy per kg and $s^\circ$ is ideal-gas reference entropy. $f$ and $g$ mark saturated liquid and vapour. $h_{fg}=h_g-h_f$ and $s_{fg}=s_g-s_f$. $\G$ is entropy production in kW/K. Dividing by mass flow gives entropy produced per kg.}
 \boxline{teal}{\textbf{Count outlets.} Two streams that remain in separate pipes exchange energy. Each stream keeps its mass flow. Two inlets feeding one common outlet form a mixer. Their mass flows add.}
 \sect{A \quad Separate streams}
 \piece{teal}{1}{Choose one kg of air as the basis.}{With no external heat, work or speed change, the hot stream loses the energy the air gains. Call the hot inlet 3 and outlet 4.}
@@ -102,6 +110,7 @@ Constant $V$ & $T_2=T_1+Q/(mc_v)$,\quad $p_2=p_1T_2/T_1$ & $Q=m(u_2-u_1)$\\
 \banner{HINT 5 \quad / \quad SIMPLE RANKINE CYCLE}{Pump, boiler, turbine and condenser}
 \key\hfill{\small\site{a5}{Actual turbine}\quad\site{b5}{Ideal cycle}\quad\site{a5x}{Temperature given}}
 \boxline{blue}{\textbf{Given $v_1=v_f(T_1)$.} Read saturated-liquid specific volume at the pump inlet \emph{temperature}. If $T_1<T_{\rm sat}(p_1)$, the water is compressed liquid. Use $h_1\simeq h_f(T_1)$ when that approximation is allowed.}
+\symbols{$v$ specific volume, $h$ specific enthalpy, $s$ specific entropy, $x$ quality. $4s$ is the ideal turbine outlet. $w_p,w_t$ are pump and turbine work per kg. $\W_t$ is turbine power and $\W_{\rm net}$ is plant output after pump work. $\m_s$ is steam flow and $\m_{\rm cw}$ cooling water flow. $C$ is speed and $D$ pipe diameter.}
 \piece{blue}{1}{Label states by component.}{Mark the two pressures only if pressure losses are neglected. With separate boiler and turbine pressures, use the pump's own discharge pressure for pump work.}
 {\renewcommand{\arraystretch}{1.35}
 \begin{tabularx}{\linewidth}{@{}L{.25\linewidth}L{.23\linewidth}Y@{}}
