@@ -154,4 +154,7 @@ data.engr290.push(
  {id:'final-timetable',title:'Fall 2026 final exam timetable · ENGR 290 X01, page 8',group:'Course information',url:'https://camosun.ca/sites/default/files/2026-10/camosun-college-exam-schedule-fall-2026.pdf#page=8',access:'Public registrar resource'}
 );
 for(const item of data.engr290)item.checked='2026-12-06';
+add('engr290',347881,'December final exam',`5523740|Final exam instructions · December 2026
+5506286|Steam tables for the final exam · December 2026`);
+for(const item of data.engr290)if(item.group==='December final exam')item.checked='2026-12-17';
 module.exports=data;

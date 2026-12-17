@@ -54,8 +54,9 @@ if(physicsMidterm2)Object.assign(physicsMidterm2,{title:'Midterm 2 · Topic map 
 const thermoTopics = require('./engr290-thermodynamics.cjs');
 const thermoSources = [...new Set(thermoTopics.flatMap(t=>t.sources).concat('5506268'))];
 const thermoPages = {
+ 'final-practice':['Written final · Papers A and B','Practice exam',['5523740','5506286','5506268','5506269','5506259','5506261','5506264'],'Two five-question papers with diagrams, property tables and worked solutions, one question at a time.'],
  'final':['Thermodynamics final review','Study notes',[...thermoSources,'5506267','final-timetable'],'Equations, worked examples and readings for the second half.'],
- 'exam':['Thermodynamics final practice test','Practice exam',thermoSources,'Timed thermodynamics practice across six topics.'],
+ 'exam':['Thermodynamics · Multiple-choice review','Practice exam',thermoSources,'Timed thermodynamics practice across six topics.'],
  'thermodynamics-quiz':['Thermodynamics topic quiz','Quiz',thermoSources,'Choose a topic and check answers as you go.'],
  'assignment-3-solutions':['Assignment 3 · First and second laws','Worked solutions',['5506268','5350196','5350197'],'Seven calculations, with the formula sheet and printable solutions.'],
  'assignment-4-solutions':['Assignment 4 · Vapour cycles','Worked solutions',['5506269','5350197'],'Three worked power and refrigeration cycles, with state-property lookups.'],
@@ -67,7 +68,7 @@ const thermoPages = {
  'materials-exam':['First-half materials practice test','Practice exam',['5465527','5494675'],'Opening materials topics for midterm review.'],
  'review':['Materials and Thermodynamics · Course review','Study notes',[...thermoSources,'5465527','5494675'],'Start with the thermodynamics final or revisit the materials midterm.'],
  'assignments':['Assignments 1–4 and worked solutions','Study notes',['5465527','5494675','5506268','5506269'],'Handouts and solutions for both halves of the course.'],
- 'materials':['ENGR 290 · Course materials','Study notes',[],'Fall 2026 D2L sources checked December 6.']
+ 'materials':['ENGR 290 · Course materials','Study notes',[],'Fall 2026 D2L sources including the December final instructions and tables.']
 };
 for (const [slug,[title,kind,ids,description]] of Object.entries(thermoPages)) {
  const entry = resources.find(r=>r.url===`engr290/${slug}.html`);

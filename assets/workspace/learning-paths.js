@@ -352,12 +352,17 @@ window.TESSELATE_PATHS = {
     ],
     "practice": [
       {
+        "title": "Written final · Papers A and B",
+        "url": "engr290/final-practice.html",
+        "summary": "Five written questions per paper. Practise one at a time with diagrams, property tables and worked solutions."
+      },
+      {
         "title": "Thermodynamics final review",
         "url": "engr290/final.html",
         "summary": "Six core topics with equations and examples, plus supplemental psychrometrics."
       },
       {
-        "title": "Thermodynamics final practice test",
+        "title": "Thermodynamics · Multiple-choice review",
         "url": "engr290/exam.html",
         "summary": "A timed 12-question sample from six thermodynamics topics."
       },

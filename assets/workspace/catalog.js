@@ -1333,7 +1333,7 @@ window.TESSELATE_CATALOG = {
     {
       "id": "page-ZW5ncjI5MC9leGFtLmh0bWw",
       "courseId": "engr290",
-      "title": "Thermodynamics final practice test",
+      "title": "Thermodynamics · Multiple-choice review",
       "kind": "Practice exam",
       "url": "engr290/exam.html",
       "body": "",
@@ -1363,7 +1363,7 @@ window.TESSELATE_CATALOG = {
       "kind": "Study notes",
       "url": "engr290/materials.html",
       "body": "",
-      "description": "Fall 2026 D2L sources checked December 6.",
+      "description": "Fall 2026 D2L sources including the December final instructions and tables.",
       "referenceIds": [],
       "builtin": true
     },
@@ -2949,6 +2949,25 @@ window.TESSELATE_CATALOG = {
         "ref-d2l-engr290-5506269",
         "ref-d2l-engr290-5506266",
         "ref-d2l-engr290-5506268"
+      ],
+      "builtin": true
+    },
+    {
+      "id": "page-ZW5ncjI5MC9maW5hbC1wcmFjdGljZS5odG1s",
+      "courseId": "engr290",
+      "title": "Written final · Papers A and B",
+      "kind": "Practice exam",
+      "url": "engr290/final-practice.html",
+      "body": "",
+      "description": "Two five-question papers with diagrams, property tables and worked solutions, one question at a time.",
+      "referenceIds": [
+        "ref-d2l-engr290-5523740",
+        "ref-d2l-engr290-5506286",
+        "ref-d2l-engr290-5506268",
+        "ref-d2l-engr290-5506269",
+        "ref-d2l-engr290-5506259",
+        "ref-d2l-engr290-5506261",
+        "ref-d2l-engr290-5506264"
       ],
       "builtin": true
     }
@@ -7362,6 +7381,28 @@ window.TESSELATE_CATALOG = {
       "size": 0,
       "stage": "unreviewed",
       "notes": "Public registrar resource · Course information · Indexed 2026-12-06. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5523740",
+      "courseId": "engr290",
+      "name": "Final exam instructions · December 2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5523740/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · December final exam · Indexed 2026-12-17. Original remains at its source; this is not an offline copy.",
+      "builtin": true,
+      "createdAt": "2026-09-23T00:00:00.000Z"
+    },
+    {
+      "id": "ref-d2l-engr290-5506286",
+      "courseId": "engr290",
+      "name": "Steam tables for the final exam · December 2026",
+      "url": "https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View",
+      "size": 0,
+      "stage": "unreviewed",
+      "notes": "Camosun login · December final exam · Indexed 2026-12-17. Original remains at its source; this is not an offline copy.",
       "builtin": true,
       "createdAt": "2026-09-23T00:00:00.000Z"
     }

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Final practice · ENGR 290 · Tesselate</title>
+  <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="final-practice.css">
+  <script defer src="theme.js"></script>
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="final-questions.js"></script>
+  <script defer src="final-figures.js"></script>
+  <script defer src="final-practice.js"></script>
+</head>
+<body>
+<a href="#paper" class="skip">Skip to question</a>
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="../index.html#course/engr290">tesselate<span>.</span></a>
+    <span class="breadcrumb"><a href="../index.html#course/engr290">ENGR 290</a> <span aria-hidden="true">/</span> Final practice</span>
+    <a class="review" href="final.html">Final review</a>
+    <button type="button" id="info">Exam details</button>
+    <button type="button" id="theme" title="Toggle dark appearance" aria-label="Toggle dark appearance">◐</button>
+  </div>
+</header>
+<main class="wrap">
+  <h1 class="sr">ENGR 290 thermodynamics practice final</h1>
+  <noscript>Enable JavaScript to practise one question at a time.</noscript>
+  <section class="tools" aria-label="Practice controls">
+    <div class="toggle" role="group" aria-label="Practice paper">
+      <button data-set="a">Paper A</button><button data-set="b">Paper B</button>
+    </div>
+    <nav id="numbers" aria-label="Go to question"></nav>
+    <button id="clock" title="Start or pause the three-hour timer"><span id="play" aria-hidden="true">▷</span> <span id="time">3:00:00</span></button>
+  </section>
+  <div id="notice" role="status"></div>
+  <div id="attempt">
+    <div class="sheet">
+      <article id="paper" tabindex="-1" aria-labelledby="qtitle">
+        <div class="running"><strong>ENGR 290 Final Exam</strong><strong>Dec 2026</strong></div>
+        <h2 id="qtitle" class="sr"></h2>
+        <div id="question"></div>
+        <div class="folio"><span id="practiceLabel"></span><span id="page"></span></div>
+      </article>
+      <section class="actionbar" aria-label="Work on this question">
+        <button id="tables" aria-controls="data" aria-expanded="false">Property tables</button>
+        <button id="notes" aria-expanded="false" aria-controls="work">My work</button>
+        <button id="solve" aria-expanded="false" aria-controls="solution">Show solution</button>
+        <button id="print" aria-label="Print question" title="Print this question and any open tables">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>
+        </button>
+      </section>
+    </div>
+    <section class="panel" id="data" hidden aria-label="Property tables"></section>
+    <section class="panel" id="work" hidden>
+      <div class="split"><label for="scratch">My work</label><small id="saveStatus">Saved on this device</small></div>
+      <textarea rows="6" id="scratch" spellcheck="false" placeholder="Write your steps or record your answers here. You can also work on paper."></textarea>
+    </section>
+    <section class="panel" id="solution" hidden aria-label="Worked solution"></section>
+    <div class="bottom">
+      <button id="prev">← Previous</button>
+      <label class="mark"><input type="checkbox" id="done"> Mark complete</label>
+      <button class="primary" id="next">Next question →</button>
+    </div>
+    <div class="endnote"><span id="progress" role="status"></span><span>20 marks each · Show all work</span></div>
+    <p id="alternate" hidden><a href="#a2x">Try an extra compressor question →</a></p>
+  </div>
+  <section id="summary" class="panel" tabindex="-1" hidden></section>
+</main>
+<dialog id="details" aria-labelledby="about">
+  <div class="split"><h2 id="about">Exam details</h2><form method="dialog"><button aria-label="Close" class="close">×</button></form></div>
+  <p><strong>Friday, December 18, 2026</strong><br>1:30–4:30 p.m. · PISE 329B</p>
+  <p>The final covers thermodynamics. There are five written questions worth 20% each. Bring a basic non-programmable calculator and two handwritten sheets, four sides in total. Tables are supplied. Be ready to interpolate. Reheat and regeneration are excluded.</p>
+  <p><a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5523740/View" target="_blank" rel="noopener">D2L instructions ↗</a> · <a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View" target="_blank" rel="noopener">D2L exam tables ↗</a></p>
+  <h3>How to practise</h3>
+  <p>Start with Paper A. Paper B changes the devices or the unknowns. Each paper follows the announced topics in order. These are practice questions. The exact final questions are unknown.</p>
+  <p>Use paper or <strong>My work</strong>. Open <strong>Property tables</strong> for the rows needed here. The worked solution explains the source of each problem. Mark questions complete yourself. The optional three-hour timer pauses when you switch papers or reach the review page. Your work stays in this browser.</p>
+  <details><summary>How the questions were chosen</summary>
+    <p>The November midterm used both lecture examples with a different unknown and exercises neighbouring the homework. For example, the assigned oxide problem corresponds to 10-42 and the exam version to 10-43 in <a href="https://www.cittastudi.it/repository/4051/Capitolo%2010%20lingua%20originale.pdf#page=34" target="_blank" rel="noopener">Askeland, chapter 10</a>. The same section pairs 10-48 with 10-47.</p>
+    <p>The Week 3 gear example and its five-hour exam variation also appear side by side as examples 5.2 and 5.3 in <a href="https://studylib.net/doc/29017938/foundations-of-materials-science-and-engineering-7th-edition" target="_blank" rel="noopener">Smith &amp; Hashemi, 7th edition</a>. The extra question after A2 applies that pattern to a compressor.</p>
+    <p>Paper A uses the numbered clues on the first page of the final tables for questions 3–5. Paper B tests alternate interpretations and other worked examples from the course.</p>
+  </details>
+  <button id="reset">Restart current paper</button>
+</dialog>
+<dialog id="confirm" aria-labelledby="restartTitle">
+  <h2 id="restartTitle">Restart this paper?</h2>
+  <p id="warning"></p>
+  <form method="dialog" class="split"><button value="cancel" autofocus>Cancel</button><button class="primary" value="reset">Restart paper</button></form>
+</dialog>
+</body>
+</html>
