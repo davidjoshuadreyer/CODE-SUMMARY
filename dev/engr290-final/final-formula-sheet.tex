@@ -1,0 +1,128 @@
+\input{style.tex}
+\hypersetup{pdftitle={ENGR 290 | Final formula sheet by hint},pdfauthor={Tesselate}}
+\newcommand{\titlebar}{FINAL FORMULA SHEET\quad / \quad DEC 2026}
+\newcommand{\foottext}{Copy by hand for the exam.\quad \D{5523740}{Instructions}\quad \D{5506286}{Property tables}\quad \site{a1}{Practice final}}
+\newcommand{\pages}{4}
+\newcommand{\key}{\textcolor{blue}{\lab{Properties}}\quad\textcolor{teal}{\lab{Flow}}\quad\textcolor{amber}{\lab{Energy}}\quad\textcolor{plum}{\lab{Entropy and checks}}}
+\newcommand{\walk}[1]{\vfill\ruleline{\small #1}\par}
+\begin{document}
+\fontsize{10.6pt}{13.25pt}\selectfont
+\setlength{\parskip}{5pt}
+\banner{HINTS 1 AND 2 \quad / \quad CLOSED AND OPEN SYSTEMS}{Pistons, turbines and compressors}
+\key\hfill{\small Two handwritten sheets, four sides}
+\boxline{blue}{\textbf{Units first.} $T[\mathrm K]=t[\cent]+273.15$. Use absolute pressures, $\mathrm{kPa\,m^3=kJ}$ and $\mathrm{kW=kJ/s}$. Convert mm to m and MW to kW. $Q>0$ enters. $W>0$ leaves. Use the specific heats in the question.}
+
+\sect{1 \quad Piston and cylinder\hfill{\small\site{a1}{Air}\quad\site{b1}{Water}\quad\site{a1x}{Fixed volume}}}
+\piece{blue}{1}{Decide what moves.}{A free piston under a fixed load keeps $p$ constant. A pin or stop fixes $V$. If the problem restarts, use state 1 again. If the piston then locks, carry the end state forward.}
+\eq{m=\frac{p_1V_1}{RT_1}\ \text{(ideal gas)}\qquad v=V/m\qquad Q-W_b=m(u_2-u_1)}
+\piece{amber}{2}{Pick the matching row.}{Assume only boundary work. Temperature ratios use kelvin.}
+{\renewcommand{\arraystretch}{1.55}
+\begin{tabularx}{\linewidth}{@{}L{.19\linewidth}L{.41\linewidth}Y@{}}
+\toprule
+\lab{Constraint} &\lab{Air with fixed heat capacities}&\lab{Water or steam}\\\midrule
+Constant $p$ & $T_2=T_1+Q/(mc_p)$,\quad $V_2=V_1T_2/T_1$ & $Q=m(h_2-h_1)$ \\
+ & $W_b=p(V_2-V_1)$ & $W_b=mp(v_2-v_1)$\\
+Constant $V$ & $T_2=T_1+Q/(mc_v)$,\quad $p_2=p_1T_2/T_1$ & $Q=m(u_2-u_1)$\\
+ & $W_b=0$ & $v_2=v_1$,\quad $W_b=0$\\\bottomrule
+\end{tabularx}}
+\piece{blue}{3}{For steam, check the phase.}{At fixed $p$ use A-5. For $T>T_{\rm sat}$ use A-6. In the dome $v_f\le v\le v_g$. Use $y=v,u,h,s$ as needed. At fixed $V$, take the trapped $v$ to the new pressure row.}
+\eq{x=\frac{v-v_f}{v_g-v_f},\qquad y=y_f+x(y_g-y_f)=y_f+xy_{fg},\qquad 0\le x\le1}
+\piece{plum}{4}{For air entropy use the final constraint.}{$\Delta S=mc_p\ln(T_2/T_1)$ at fixed $p$, or $mc_v\ln(T_2/T_1)$ at fixed $V$. On a $p$--$v$ sketch a constant pressure path is horizontal and a constant volume path is vertical.}
+\ruleline
+\sect{2 \quad Turbine or compressor\hfill{\small\site{a2}{Compressor}\quad\site{a2x}{Motor given}\quad\site{b2}{Turbine}\quad\site{a2z}{Steam}}}
+\piece{blue}{1}{Find the ideal outlet if needed.}{For insulated reversible flow $s_{2s}=s_1$. Use the steam tables with $p_2,s_1$, or use the air relation below. For a measured state, read its actual properties directly.}
+\eq{T_{2s}=T_1(p_2/p_1)^{(k-1)/k}\quad\text{(air)}\qquad h_2-h_1\simeq c_p(T_2-T_1)}
+\piece{teal}{2}{Use one pipe section.}{Use $v,A,C$ at the same location. $C$ is flow speed in m/s.}
+\eq{A=\pi D^2/4,\qquad\m=AC/v=pAC/(RT)\ \text{for air},\qquad\Delta ke=\frac{C_2^2-C_1^2}{2000}\kj}
+\piece{amber}{3}{Correct the enthalpy change first.}{For a compressor divide the ideal rise by efficiency. For a turbine multiply the ideal drop by efficiency. Add speed changes separately.}
+\eq{h_2-h_1=\frac{h_{2s}-h_1}{\eta_c}\quad\text{or}\quad h_1-h_2=\eta_t(h_1-h_{2s})}
+\eq{\Q+\W_{\rm in}-\W_{\rm out}=\m(h_2-h_1+\Delta ke),\qquad\Q=0\ \text{if insulated}}
+{\small \site{a2y}{Given power?} For an ideal insulated air compressor with negligible speed change, $\m=\W_{\rm in}/[c_p(T_{2s}-T_1)]$.}
+\walk{\textcolor{plum}{\lab{4\quad Entropy check}}\quad $\G=\m(s_2-s_1)-\Q/T_b\ge0$. For air $\Delta s=c_p\ln(T_2/T_1)-R\ln(p_2/p_1)$. Use the boundary temperature $T_b$ and the signed heat rate. For heat loss with $s_2<s_1$, the upper bound is $T_{b,\max}=|\Q|/[\m(s_1-s_2)]$.}
+
+\newpage
+\banner{HINT 3 \quad / \quad R-134a}{Refrigeration and heat pumps}
+\key\hfill{\small \site{a3}{Heat pump}\quad\site{b3}{Ideal refrigerator}}
+\boxline{blue}{\textbf{Given $h_3=88.61\kj$.} A-11 lists this value for saturated liquid at $28\cent$. If the liquid is subcooled, keep its specified pressure. Only a saturated state implies $p_3=p_{\rm sat}(28\cent)=0.72675$ MPa.}
+\piece{blue}{1}{Label the loop.}{Follow the arrow from the compressor inlet. Draw the two pressure levels.}
+{\renewcommand{\arraystretch}{1.34}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}L{.18\linewidth}Y@{}}
+\toprule\lab{State} &\lab{Pressure} &\lab{Read or calculate}\\\midrule
+1\quad Compressor inlet & Low, $p_1=p_4$ & Saturated vapour uses $h_g,s_g$. Superheated vapour uses A-13 at $p_1,T_1$.\\
+2\quad Compressor exit & High, $p_2=p_3$ & Given $T_2$ uses A-13. Ideal compression uses $s_{2s}=s_1$ at $p_2$.\\
+3\quad Condenser exit & High & Use the supplied $h_3$. Liquid $s_3\simeq s_f(T_3)$.\\
+4\quad Valve exit & Low & $h_4=h_3$. Use A-12 at $p_4$ for the mixture.\\\bottomrule
+\end{tabularx}}
+\piece{blue}{2}{Interpolate once per pressure block.}{Choose a known $z$ bracketed by $z_L,z_H$. Use the same fraction for every property $y$ in that pair of rows.}
+\eq{f=\frac{z-z_L}{z_H-z_L},\qquad y=y_L+f(y_H-y_L),\qquad 0\le f\le1}
+\textbf{Paper A.} At 0.32 MPa bracket $6\cent$ by $2.48$ and $10\cent$. At 1.40 MPa bracket $75\cent$ by $70$ and $80\cent$. Read both $h$ and $s$.
+
+\textbf{Paper B.} At $-10\cent$ average the A-11 vapour rows at $-12$ and $-8\cent$. At 0.70 and 0.80 MPa, interpolate $h$ using $z=s_1$. Then interpolate between those two results to $p_2$.
+\piece{amber}{3}{Calculate the specific transfers.}{If a compressor efficiency is specified, $h_2=h_1+(h_{2s}-h_1)/\eta_c$. An ideal compressor uses $h_2=h_{2s}$. A measured outlet already includes actual losses.}
+\eq{q_L=h_1-h_4,\qquad w_c=h_2-h_1,\qquad q_H=h_2-h_3=q_L+w_c}
+\piece{teal}{4}{Choose the given flow or load.}{Convert kg/min to kg/s by dividing by 60. One ton of refrigeration is about 3.52 kW of \emph{cooling}. Use $T_{a,i}$ in K for inlet air density.}
+\eq{\m_a=\frac{p_a\dot V_a}{R_aT_{a,i}},\qquad\Q_H=\m_a c_{p,a}(T_{a,o}-T_{a,i}),\qquad\m_r=\frac{\Q_H}{q_H}=\frac{\Q_L}{q_L}}
+\piece{amber}{5}{Get the power and performance.}{The evaporator absorbs heat. The condenser delivers heat.}
+\eq{\W_c=\m_r w_c,\qquad\Q_L=\m_r q_L,\qquad\cop_R=\frac{q_L}{w_c},\qquad\cop_{HP}=\frac{q_H}{w_c}=1+\cop_R}
+\piece{plum}{6}{If asked for entropy, isolate each device.}{Read $s_4$ at the low pressure after using $h_4=h_3$. Include both the refrigerant and air in the condenser boundary. Assume no external heat leak and constant air pressure.}
+\eq{x_4=\frac{h_4-h_f}{h_{fg}},\quad s_4=s_f+x_4s_{fg},\quad \dot S_{\rm gen,c}=\m_r(s_2-s_1),\quad \dot S_{\rm gen,v}=\m_r(s_4-s_3)}
+\eq{\dot S_{\rm gen,cond}=\m_r(s_3-s_2)+\m_a c_{p,a}\ln(T_{a,o}/T_{a,i})}
+\walk{\textbf{Checks.} Every entropy production rate must be nonnegative in kW/K. Retain extra digits when adding opposite signs. The throttle preserves enthalpy. Only the ideal insulated compressor preserves entropy.}
+
+\newpage
+\banner{HINT 4 \quad / \quad TWO STREAMS}{Heat exchanger or mixing chamber}
+\key\hfill{\small\site{a4}{Air and steam}\quad\site{b4}{Mixing}}
+\boxline{blue}{\textbf{Read the four air values first.} They correspond to 290 and 325 K in A-17. The table supplies ideal-gas reference entropies. At equal pressures their difference gives the actual change in specific entropy.}
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule\lab{Air stream}& $T$ (K)&$t$ ($\cent$), approx.&$h$ (kJ/kg)&$s^\circ$ (kJ/(kg K))\\\midrule
+1\quad Inlet&290&17&290.16&1.66802\\
+2\quad Outlet&325&52&325.31&1.78249\\\bottomrule
+\end{tabularx}}
+\eq{\Delta h_a=35.15\kj,\qquad\Delta s_a=0.11447\sk\quad(p_2=p_1)}
+\boxline{teal}{\textbf{Count outlets.} Two streams that remain in separate pipes exchange energy. Each stream keeps its mass flow. Two inlets feeding one common outlet form a mixer. Their mass flows add.}
+\sect{A \quad Separate streams}
+\piece{teal}{1}{Choose one kg of air as the basis.}{With no external heat, work or speed change, the hot stream loses the energy the air gains. Call the hot inlet 3 and outlet 4.}
+\eq{\m_a(h_2-h_1)=\m_s(h_3-h_4),\qquad r=\frac{\m_s}{\m_a}=\frac{h_2-h_1}{h_3-h_4}}
+\piece{amber}{2}{Use the phase given for each state.}{For saturated vapour condensing fully at constant pressure, $h_3-h_4=h_g-h_f=h_{fg}$. If superheated, look up $h_3$ in A-6 instead.}
+\eq{\text{A-5 at 100 kPa}\qquad h_{fg}=2258.0\kj,\qquad s_{fg}=6.0568\sk}
+\piece{plum}{3}{Count entropy changes for both streams.}{The steam cools, so $s_4-s_3<0$. Divide the total rate by the air flow if asked per kilogram of air.}
+\eq{\frac{\G}{\m_a}=(s_2-s_1)+r(s_4-s_3)=\Delta s_a-rs_{fg}\quad\text{for full condensation}}
+\piece{amber}{4}{If a paddle wheel replaces the steam, draw a new boundary.}{For the insulated duct $w_{\rm in}=\Delta h_a$ and $s_{\rm gen}=\Delta s_a$ per kg air. Compare results on the same basis.}
+\ruleline
+\sect{B \quad Two inlets mixing into one outlet}
+\piece{blue}{1}{Read both inlets.}{Liquid at $45\cent$ uses $h_f,s_f$ in A-4. Steam at 600 kPa and $250\cent$ uses A-6.}
+\piece{teal}{2}{Conserve mass, then energy.}{For an insulated chamber with no shaft work,}
+\eq{\m_3=\m_1+\m_2,\qquad h_3=\frac{\m_1 h_1+\m_2 h_2}{\m_3},\qquad \frac{\m_2}{\m_1}=\frac{h_3-h_1}{h_2-h_3}}
+\piece{blue}{3}{Classify the outlet at $p_3$.}{If $h_3<h_f$, interpolate A-4 at $h_3$ to obtain $T_3$ and $s_3$. For $h_f\le h_3\le h_g$, use $T_{\rm sat}$ and $x_3=(h_3-h_f)/h_{fg}$. For $h_3>h_g$, interpolate A-6.}
+\eq{f=\frac{h_3-h_L}{h_H-h_L},\qquad T_3=T_L+f(T_H-T_L),\qquad s_3=s_L+f(s_H-s_L)}
+\walk{\textcolor{plum}{\lab{4\quad Check the mixer}}\quad $\G=\m_3s_3-\m_1s_1-\m_2s_2\ge0$. The mixed enthalpy must lie between the two inlet enthalpies. For ideal-gas air at unequal pressures use $\Delta s=s_2^\circ-s_1^\circ-R\ln(p_2/p_1)$.}
+
+\newpage
+\banner{HINT 5 \quad / \quad SIMPLE RANKINE CYCLE}{Pump, boiler, turbine and condenser}
+\key\hfill{\small\site{a5}{Actual turbine}\quad\site{b5}{Ideal cycle}\quad\site{a5x}{Temperature given}}
+\boxline{blue}{\textbf{Given $v_1=v_f(T_1)$.} Read saturated-liquid specific volume at the pump inlet \emph{temperature}. If $T_1<T_{\rm sat}(p_1)$, the water is compressed liquid. Use $h_1\simeq h_f(T_1)$ when that approximation is allowed.}
+\piece{blue}{1}{Label states by component.}{Mark the two pressures only if pressure losses are neglected. With separate boiler and turbine pressures, use the pump's own discharge pressure for pump work.}
+{\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}L{.25\linewidth}L{.23\linewidth}Y@{}}
+\toprule\lab{State}&\lab{Property table}&\lab{What to record}\\\midrule
+1\quad Pump inlet & A-4 at $T_1$ & $v_f,h_f$. Saturated at known $p_1$ also allows A-5.\\
+2\quad Pump outlet & Calculate & $h_2=h_1+w_p$ at $p_2$.\\
+3\quad Turbine inlet & A-6 at $p_3,T_3$ & $h_3,s_3,v_3$. Keep all digits for pipe sizing.\\
+$4s$ and 4\quad Turbine exit & A-5 at $p_4$ if wet & $h_f,h_{fg},s_f,s_{fg}$ for ideal and actual exits.\\\bottomrule
+\end{tabularx}}
+\piece{amber}{2}{Compute pump work.}{Use kPa throughout the pressure difference. For an ideal pump $\eta_p=1$.}
+\eq{w_p=\frac{v_1(p_2-p_1)}{\eta_p},\qquad h_2=h_1+w_p\qquad [\mathrm{kJ/kg}]}
+\piece{blue}{3}{Interpolate at the turbine inlet.}{At 5.70 MPa, $580\cent$, first interpolate by temperature in each block. The 5 MPa rows span $500$--$600\cent$, the 6 MPa rows span $550$--$600\cent$. Then blend by pressure.}
+\eq{y=y_L+\frac{z-z_L}{z_H-z_L}(y_H-y_L),\qquad y_3=y_{5\,{\rm MPa}}+0.70(y_{6\,{\rm MPa}}-y_{5\,{\rm MPa}})}
+\piece{blue}{4}{Find the ideal exhaust.}{Set $s_{4s}=s_3$. When $s_f\le s_3\le s_g$ use the wet region below. If $s_3>s_g$, find $h_{4s}$ in A-6 at $p_4$ by interpolating on entropy.}
+\eq{x_{4s}=\frac{s_3-s_f}{s_{fg}},\qquad h_{4s}=h_f+x_{4s}h_{fg}}
+\piece{amber}{5}{Apply turbine efficiency to the drop.}{Set $\eta_t=1$ for an ideal turbine. Only report actual quality if $h_f\le h_4\le h_g$. Use actual enthalpy in the condenser.}
+\eq{w_t=\eta_t(h_3-h_{4s}),\quad h_4=h_3-w_t,\quad x_4=\frac{h_4-h_f}{h_{fg}},\quad \eta_{\rm th}=\frac{w_t-w_p}{h_3-h_2}}
+\piece{teal}{6}{Read the power label.}{Use kW divided by kJ/kg. Use the specific volume at the section where the diameter is requested. A speed limit gives the minimum inside diameter.}
+\eq{\m_s=\begin{cases}\W_t/w_t&\text{turbine output}\\ \W_{\rm net}/(w_t-w_p)&\text{net output}\end{cases}\qquad D_{\min}=\sqrt{\frac{4\m_s v_3}{\pi C_{\max}}}}
+\piece{amber}{7}{Close the energy balance.}{Use $c_{p,w}\simeq4.18\sk$ for liquid cooling water unless given another value. If state 1 is subcooled, use its actual or approximated $h_1$.}
+\eq{\Q_{\rm in}=\m_s(h_3-h_2),\qquad\Q_{\rm out}=\m_s(h_4-h_1),\qquad\m_{\rm cw}=\frac{\Q_{\rm out}}{c_{p,w}(T_o-T_i)}}
+{\small \textbf{For comparison.} Negligible pump work gives $\eta_0=(h_3-h_4)/(h_3-h_1)$. The Carnot limit is $1-T_L/T_H$ in K.}
+\walk{\textcolor{plum}{\lab{Check}}\quad $\Q_{\rm in}-\Q_{\rm out}=\W_{\rm net}$,\quad $h_4\ge h_{4s}$,\quad $0<\eta_{\rm th}<1$. A real turbine extracts less work than its ideal counterpart at the same inlet state and exit pressure.}
+\end{document}

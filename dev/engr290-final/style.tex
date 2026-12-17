@@ -1,0 +1,47 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=.63in,right=.63in,top=.59in,bottom=.58in,headheight=13pt,headsep=11pt,footskip=20pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{19243A}
+\definecolor{dim}{HTML}{49576A}
+\definecolor{blue}{HTML}{2258A3}
+\definecolor{teal}{HTML}{006F66}
+\definecolor{amber}{HTML}{944306}
+\definecolor{plum}{HTML}{71378D}
+\definecolor{line}{HTML}{CCD4DD}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\linkto}[2]{\href{#1}{\textcolor{blue}{\underline{#2}}}}
+\newcommand{\D}[2]{\linkto{https://online.camosun.ca/d2l/le/content/347881/viewContent/#1/View}{#2}}
+\newcommand{\site}[2]{\linkto{https://tesselate.ca/engr290/final-practice.html\##1}{#2}}
+\newcommand{\lab}[1]{{\sffamily\bfseries #1}}
+\newcommand{\banner}[2]{\pdfbookmark[1]{#2}{p#1}{\sffamily\bfseries\small\color{blue}#1}\par\vspace{1pt}{\LARGE\bfseries #2}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\large\bfseries #1}\par}
+\newcommand{\ruleline}{\par\vspace{3pt}{\color{line}\hrule height .6pt}\vspace{4pt}}
+\newcommand{\boxline}[2]{\par\begingroup\setlength{\fboxsep}{7pt}\colorbox{#1!7}{\parbox{\dimexpr\linewidth-14pt}{\color{ink}#2}}\par\endgroup}
+\newcommand{\piece}[4]{\par\vspace{2pt}\noindent\textcolor{#1}{\sffamily\bfseries #2\quad #3}\enspace #4\par}
+\newcommand{\eq}[1]{\par\vspace{2pt}\noindent\hspace*{1.55em}$\displaystyle #1$\par\vspace{1pt}}
+\newcommand{\rowitem}[2]{\textbf{#1}& #2\\[4pt]}
+\newcommand{\cent}{^{\circ}\mathrm C}
+\newcommand{\kg}{\,\mathrm{kg}}
+\newcommand{\kj}{\,\mathrm{kJ/kg}}
+\newcommand{\sk}{\,\mathrm{kJ/(kg\,K)}}
+\newcommand{\m}{\dot m}
+\newcommand{\W}{\dot W}
+\newcommand{\Q}{\dot Q}
+\newcommand{\G}{\dot S_{\rm gen}}
+\newcommand{\cop}{\mathrm{COP}}
+\newcommand{\lt}{\textcolor{dim}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small ENGR 290\quad{\color{dim}THERMODYNAMICS}}
+\fancyhead[R]{\sffamily\small\color{dim}\titlebar}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}\foottext}
+\fancyfoot[R]{\sffamily\footnotesize\color{dim}\thepage\quad/\quad\pages}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\footrulewidth}{.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}

@@ -1,0 +1,103 @@
+\input{style.tex}
+\hypersetup{pdftitle={ENGR 290 | Textbook neighbours and final table clues},pdfauthor={Tesselate}}
+\newcommand{\titlebar}{TEXTBOOK MATCHES\quad / \quad DEC 2026}
+\newcommand{\foottext}{\site{a1}{Tesselate practice final}\quad \D{5523740}{Final instructions}\quad \D{5506286}{Table packet}\quad \D{5350197}{Full SI tables}}
+\newcommand{\pages}{3}
+\newcommand{\sch}[1]{\linkto{https://studylib.net/doc/26095417/-schaum-s-outlines--merle-c.-potter--craig-w.-somerton---...}{#1}}
+\newcommand{\td}[1]{\linkto{https://kchsz.sjf.stuba.sk/download/AFCH/AFCH_knihy/Thermodynamics_demystified.pdf\#page=108}{#1}}
+\newcommand{\ms}[1]{\linkto{https://pdfcoffee.com/fundamentals-of-engineering-thermodynamics-5th-edition-moran-amp-shapiropdf-pdf-free.html}{#1}}
+\newcommand{\ps}[1]{\linkto{https://link.springer.com/book/10.1007/978-3-031-63669-1}{#1}}
+\newcommand{\wa}[1]{\linkto{https://www.mhtlab.uwaterloo.ca/courses/me354/tutorials/pdffiles/Winter07_tut/ME354-Tut2_w07.pdf}{#1}}
+\newcommand{\sfu}[1]{\linkto{https://www.sfu.ca/~mbahrami/ENSC\%20388/Assignments/A6/Assignment6_problems.pdf}{#1}}
+\newcommand{\match}[3]{\par\vspace{5pt}{\large\bfseries #1}\hfill{\sffamily\bfseries\small\textcolor{teal}{#2}}\par #3\par}
+\newcommand{\matchrow}[4]{\textbf{#1} & #2 & #3 & #4\\[8pt]}
+\begin{document}
+\banner{01 \quad / \quad WHAT TO PRACTISE FIRST}{Which questions fit the final tables?}
+\fontsize{11pt}{14pt}\selectfont
+\setlength{\parskip}{6pt}
+\boxline{blue}{\textbf{Start with \site{a4}{Paper A Q4}, \site{b3}{B3}, \site{a3}{A3} and \site{a5}{A5}.} Q4 has four matching properties. Q3 fixes one enthalpy. Q5 gives a lookup rule. For Q1 and Q2 only the topics are announced. The assignment comparisons are on page 2 and the lecture examples on page 3.}
+\match{Q4\quad Air heated in a heat exchanger}{FOUR VALUES MATCH}{
+\D{5350197}{Table A-17} puts $h_1=290.16$, $s_1^\circ=1.66802$ at 290 K and $h_2=325.31$, $s_2^\circ=1.78249$ at 325 K. That gives an air stream heated from about $17\cent$ to $52\cent$. At unchanged pressure, $\Delta h=35.15\kj$ and $\Delta s=0.11447\sk$.}
+
+\wa{Waterloo's problem} and the \linkto{https://www.sfu.ca/~mbahrami/ENSC\%20461/Tutorials/T2/Week\%203\%2C\%20Tutorial\%202\%2C\%20Application\%20of\%20Second\%20Law.pdf}{SFU tutorial} use those temperatures and compare stirring with condensation of steam at 100 kPa. \textbf{Practise \site{a4}{Paper A Q4} first.} The four numbers leave the hot stream unspecified. \site{b4}{Paper B Q4} covers mixing, where two streams actually combine. No verified adjacent exercise reproduced all four properties.
+\ruleline
+\match{Q3\quad Liquid R-134a at the condenser exit}{ONE VALUE MATCHES}{
+$h_3=88.61\kj$ matches $h_f(28\cent)$ in the packet's A-11. \ms{Moran and Shapiro, 5th ed., 10.3} has an ideal refrigerator with inlet vapour at $-10\cent$, liquid at $28\cent$ and 5 kg/min. \linkto{https://resources.saylor.org/wwwresources/archived/site/wp-content/uploads/2013/01/ME103-6.3_Assesment_Answers.pdf\#page=11}{Saylor's solution, p.\ 11} explicitly uses 88.61. Try \site{b3}{Paper B Q3}. The exercise before it uses R-22. The next one specifies 9 bar at the condenser.}
+
+\textbf{Also try \site{a3}{Paper A Q3}.} \D{5506261}{Week 10A, Example 6.8} has liquid at $28\cent$ and 14 bar using R-22. \sfu{SFU problem 2} has an R-134a version at those same liquid conditions. The compressed-liquid approximation gives the same $h_3$. Only a saturated outlet fixes the pressure from temperature alone. Assignment 4 Q3 instead gives $115.76\kj$ from the class tables.
+\ruleline
+\match{Q5\quad The pump inlet matters}{METHOD MATCH}{
+The direction $v_1=v_f(T_1)$ makes \D{5506269}{Assignment 4 Q2} a strong model. At 10 kPa, $T_{\rm sat}=45.81\cent$, but the pump takes water at $40\cent$. A-4 gives $v_1=0.001008$ m$^3$/kg. The original pump discharges at 6 MPa. }
+\site{a5}{Paper A Q5} simplifies pressure losses. \site{a5x}{Extra 5x} adapts \sch{Schaum's 9.1}, immediately before the match to Assignment 4 Q1. It specifies an $80\cent$ condenser outlet. Both test temperature-based lookups. The hint alone leaves turbine efficiency and pressure losses open.
+\ruleline
+\match{Q1 and Q2\quad The strongest neighbours}{TOPIC MATCHES}{
+\site{a1}{A1} combines constant pressure with a locked piston, just like the switch from \sch{4.60 to 4.61}. Try \site{a1x}{1x} for the rigid case. The compressor pair \site{a2y}{4.92} and \site{a2z}{4.94} brackets 4.93. \site{a2x}{Problem 23} follows the same assignment compressor in a second book. Also practise \site{b2}{B2}, the steam turbine from Week 10A.}
+\ruleline
+\boxline{teal}{\textbf{What the adjacency pattern predicts.} In the clearest pairs, the method stays familiar and the unknown changes. After solving A2 for minimum power, cover the answer and solve \site{a2y}{2y} for mass flow, then \site{a2z}{2z} for heat lost. In Q3 and Q4 the supplied property values are more informative than exercise order.}
+\vfill
+{\small\lt{The links open individual practice questions. Extra questions have added parts. The comparisons identify published examples and plausible adaptations. The actual final questions remain unknown.}}
+
+\newpage
+\fontsize{10.45pt}{13pt}\selectfont
+\setlength{\parskip}{4pt}
+\banner{02 \quad / \quad THE ASSIGNMENTS}{One exercise before and one after}
+\boxline{blue}{\textbf{Read the two number systems separately.} P labels come from the \D{5506268}{Assignment 3} and \D{5506269}{Assignment 4} figures. The rows below give the matching exercise and its actual neighbours in \sch{Schaum's Thermodynamics for Engineers, 4th ed.} The course figures use different numbers. No constant offset converts them.}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{.152\linewidth}L{.239\linewidth}Y Y@{}}
+\toprule
+\lab{Handout} & \lab{Schaum's match} & \lab{Before} & \lab{After}\\\midrule
+\matchrow{3 Q1\newline P4.44}{\textbf{4.60} Air heated at 400 kPa, 50 kJ.}{4.59 Steam heated at fixed pressure.}{\site{a1x}{4.61} Fixed volume, two final pressures. Direct Q1 skill.}
+\matchrow{3 Q2\newline P4.72}{\textbf{4.82} Air entering at 2 MPa and 125 m/s, two exits.}{4.81 One air inlet and one outlet. Solve flow and exit speed.}{4.83 Steam split into two pipes. Continuity practice for Q2.}
+\matchrow{3 Q3\newline P4.86}{\textbf{4.93} Insulated compressor, 80 to 500 kPa.}{\site{a2y}{4.92} Use 5 kW to find flow, 50 to 400 kPa.}{\site{a2z}{4.94} Steam compressor with 6 kW input. Find heat lost.}
+\matchrow{3 Q4\newline P5.42}{\textbf{6.28} Rigid tank, four gases, 100 psia final pressure.}{6.27 A 2 kg gas sample at fixed volume, 120 to 600 kPa. Useful for Q1.}{6.29 Given entropy change and temperature, recover volume.}
+\matchrow{3 Q5\newline P5.66}{\textbf{6.46} Steam Carnot cycle with 300 kJ/kg output.}{6.45 Ice and water reach equilibrium. No matching air data.}{6.47 Steam Carnot compression and work. Lower priority.}
+\matchrow{3 Q6\newline No figure}{\textbf{6.52} Apply Clausius to problem 6.46.}{6.51 Another Clausius test, referencing 5.22.}{6.53 Air heated at fixed pressure. Find entropy changes.}
+\matchrow{3 Q7\newline P5.82}{\textbf{6.57} Feedwater heater, 60 psia, entropy production.}{6.56 Heat wet steam at fixed volume. Useful for Q1.}{6.58 Isentropic air nozzle. Neither neighbour has Q4's air pair.}
+\midrule
+\matchrow{4 Q1\newline P6.3}{\textbf{9.2} Ideal steam cycle. 20 MW turbine, 38.5\% ignoring pump work.}{\site{a5x}{9.1} Given $80\cent$ liquid, 2 MPa, $500\cent$. Compare Rankine and Carnot.}{9.3 Solar Rankine system, R-134a, pump inlet $100^\circ$F. Similar lookup, different fluid.}
+\matchrow{4 Q2\newline P6.36}{\textbf{9.38} 85\% turbine, pipe diameter and cooling flow. Speed limit differs.}{9.37 Revisit a geothermal R-134a cycle with turbine losses.}{9.39 Two turbine stages with reheat. Excluded by the instructions.}
+\matchrow{4 Q3\newline P6.46}{\textbf{10.11} 20 tons and minimum power. Course keeps R-134a and adds COP.}{10.10 Changes low pressure to 200 kPa. High side stays 1 MPa.}{10.12 A turbine drives a coupled refrigerator. No verified $28\cent$ liquid state.}\\[-5pt]
+\bottomrule
+\end{tabularx}
+\piece{teal}{}{A second sequence for the compressor.}{In \td{Thermodynamics Demystified, chapter 4}, 21 is a hydraulic turbine, 22 matches Assignment 3 Q3 and \site{a2x}{23} gives 400 kW to find the heat transfer. These are different neighbours from 4.92 and 4.94.}
+\piece{blue}{}{What remains unverified.}{The original figure numbers lead to P4.43/45, 4.71/73, 4.85/87, 5.41/43, 5.65/67, 5.81/83, 6.2/4, 6.35/37 and 6.45/47. I could not verify those pages of the course edition of \ps{Potter and Scott}. Q6 has no printed P label.}
+\vfill
+{\small\lt{The course version of 9.38 uses a 10 m/s pipe limit. Schaum's uses 100 m/s. Use the course inputs and tables when checking your answers against the \D{5506270}{Assignment 3 key} or \D{5506271}{Assignment 4 key}.}}
+
+\newpage
+\banner{03 \quad / \quad THE SLIDE SETS}{What sits beside the worked examples?}
+\boxline{blue}{\textbf{An example and an end-of-chapter problem can have the same number.} The slides also switch books. For example, Week 10A's Example 6.8 is a heat pump, while Week 11C's Example 6.8 is a Rankine turbine. For consecutive runs, each internal neighbour is already in the slides. The table gives the adjacent examples and gaps.}
+\sect{Potter and Scott lecture sequence}
+Lecture numbers appear at left. The middle column uses \sch{Potter and Somerton, 4th ed.} E means worked example. The two books sometimes use different numbers or input values.\par
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{.198\linewidth}L{.334\linewidth}Y@{}}
+\toprule\lab{Lecture examples}&\lab{Comparable sequence}&\lab{What to do with the neighbours}\\\midrule
+\D{5506259}{7B, 10--19}\newline 3.1--3.4 &
+E3.1 wet steam, E3.2 loaded piston, E3.3 constant $pV$, E3.4 drag. &
+E3.1 and E3.2 are already adjacent. E3.5 uses a falling mass. For Q1 start with the two piston examples.\\[6pt]
+\D{5506257}{9A, 16--22, 35--42}\newline 4.13--4.15, 4.17 &
+E4.16 valve, E4.17 turbine, E4.18 pump, E4.19 exchanger. &
+E4.15 is pipe flow and E4.20 is a nozzle. In \td{Demystified}, a nozzle sits \emph{between} the pump and exchanger. The skipped lecture number 4.16 remains unverified.\\[6pt]
+\D{5506260}{9B} and \D{5506262}{10B}\newline 5.1, 5.4--5.8 &
+E5.1 second law, E5.4--5.6 Carnot devices, E6.1--6.2 rigid air and expansion. &
+E5.2--5.3 cover Carnot efficiency. E6.3--6.4 repeat the air calculations using variable heat capacities. No R-134a liquid clue.\\[6pt]
+\D{5506262}{10B, 13--14, 24--25}\newline 5.11--5.12 &
+E6.5 rigid steam cooling, E6.6 power plant and Clausius test. &
+E6.4 is gas expansion. E6.7 is free expansion. Pair the rigid steam calculation with \site{b1}{B1} for Q1.\\[6pt]
+\D{5506261}{10A, 7--9, 15--19}\newline 5.15--5.17 &
+E6.9 steam and water mixer, E6.10 ideal turbine, E6.11 turbine at 80\% efficiency. &
+E6.8 just before the mixer cools steam at fixed pressure. E6.11 ends this run. The mixer fits \site{b4}{B4}. It has no air stream.\\[6pt]
+\D{5506264}{11B} and \D{5506265}{11C}\newline 6.1--6.8 &
+E9.1--9.4 simple cycles, E9.5--9.7 reheat and feedwater, E9.9 turbine loss. &
+The lecture already covers 6.1--6.4 and 6.8. The latter is between regeneration and refrigeration in the lecture sequence. Skip 6.5--6.7.\\[6pt]
+\D{5506264}{11B, 41--50}\newline 6.9--6.11 &
+E10.1 ideal refrigerator, E10.2 actual, E10.4 heat pump. E10.3 adds a second stage. &
+The slide values of $h_3$ are 105.3, 106.2 and 99.56 kJ/kg. None equals 88.61. The comparison book's E10.5 is a gas cycle.\\[4pt]
+\bottomrule
+\end{tabularx}
+\sect{Other textbook sequences in the same decks}
+\piece{blue}{}{\D{5506262}{10B} and \D{5506261}{10A} $\,\cdot\,$ \ms{Moran and Shapiro, chapter 6}.}{Examples 6.1--6.6 cover piston processes, minimum compression, a gearbox, quenching and the \site{b2}{steam turbine}. Example 6.7 splits one air stream into hot and cold outlets. It is a vortex tube. Example 6.8 is the $28\cent$ R-22 heat pump. Its next neighbour, 6.9, is isentropic air from 300 to 650 K. Neither neighbour reproduces Q4's 290 to 325 K pair.}
+\piece{blue}{}{\D{5506261}{10A, 43--44} $\,\cdot\,$ \linkto{https://www.arma.org.au/wp-content/uploads/2017/03/Fundamentals-of-thermodynamics.pdf\#page=330}{Borgnakke and Sonntag, 7th ed.}}{Example 8.8 condenses steam at $100\cent$ into a $25\cent$ environment. Its neighbours are 8.7, nitrogen compression, and 8.9, a resistance heater. Neither has the two air temperatures.}
+\vfill
+{\small\lt{\D{5506256}{7A} and \D{5506263}{11A} add no new numbered example sequence for these five topics. \D{5506266}{Gas cycles} and \D{5506267}{psychrometrics} have no separate question in the \D{5523740}{announced outline}.}}
+\end{document}

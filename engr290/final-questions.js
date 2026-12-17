@@ -40,10 +40,10 @@
           m`=1.02049(0.717)\ln\frac{341.49}{273.15}=\boxed{0.163\ \mathrm{kJ/K}}`]
       ],
       check:'The fixed piston gives the higher final temperature because it allows no work out. Do not carry the end state of part (a) into part (b).',
-      source:`${homework(3,1)} supplies the free-piston data. The pin and entropy calculation combine the second constraint in the final instructions with the rigid-container method in ${homework(3,4)}. See ${d2l(5506257,'Week 9A, slide 28')} for the rounded air properties.`
+      source:`${homework(3,1)} supplies the free-piston data. In Schaum’s Thermodynamics for Engineers, 4th edition, the matching problem 4.60 is followed by a fixed-volume air problem, 4.61. The pin and entropy calculation combine the second constraint in the final instructions with the rigid-container method in ${homework(3,4)}. See ${d2l(5506257,'Week 9A, slide 28')} for the rounded air properties.`
     },
     {
-      topic:'Air compressor',figure:'compressor',alternate:true,
+      topic:'Air compressor',figure:'compressor',
       stem:'An insulated air compressor takes in air at 80 kPa and 25°C. The air leaves at 500 kPa through a 100 mm diameter pipe at a speed of 100 m/s. Neglect the inlet velocity and the change in elevation.',
       parts:[
         'Determine the discharge temperature and mass flow rate for reversible operation.',
@@ -150,7 +150,7 @@
         'How much cooling water is required per second if it enters the condenser at 20°C and leaves at 30°C?'
       ],
       given:'Take v<sub>1</sub> = v<sub>f</sub> at T<sub>1</sub>. Use the saturated-liquid approximation for inlet enthalpy and c<sub>p</sub> = 4.18 kJ/(kg·K) for the cooling water.',
-      tables:[liquid,sat,hot],
+      tables:[liquid.slice(0,3),sat,hot],
       steps:[
         ['(a) Account for the pump','At 10 kPa water boils at 45.81°C. State 1 is a compressed liquid, so use the saturated-liquid row at 40°C. Convert 5.70 MPa to 5700 kPa.',
           m`w_p=v_1(p_2-p_1)=0.001008(5700-10)=5.7355\ \mathrm{kJ/kg}`,
@@ -274,7 +274,7 @@
           m`\mathrm{COP}_{HP}=1+\mathrm{COP}_R=\boxed{6.76}`]
       ],
       check:'The condenser rejects about 14.94 kW. Rounding the compressor discharge enthalpy to 267.9 kJ/kg can give a refrigeration COP of 5.75.',
-      source:`This ideal cycle also fits h₃ in ${packet}. Compare ${link('https://resources.saylor.org/wwwresources/archived/site/wp-content/uploads/2013/01/ME103-6.3_Assesment_Answers.pdf#page=11','Saylor, set 7, p. 11')} and the different pressures in ${homework(4,3)}. Only a specified saturated liquid fixes the high pressure from temperature alone.`
+      source:`Moran and Shapiro, 5th edition, problem 10.3 uses these two temperatures and this flow rate. This ideal cycle also fits h₃ in ${packet}. Compare ${link('https://resources.saylor.org/wwwresources/archived/site/wp-content/uploads/2013/01/ME103-6.3_Assesment_Answers.pdf#page=11','Saylor, set 7, p. 11')} and the different pressures in ${homework(4,3)}. Only a specified saturated liquid fixes the high pressure from temperature alone.`
     },
     {
       topic:'Mixing chamber',figure:'mixer',
@@ -314,7 +314,7 @@
         'Calculate the rates of heat addition in the boiler and heat rejection in the condenser.'
       ],
       given:'Assume steady flow. Include the pump work. Neglect kinetic and potential energy changes.',
-      tables:[sat,hot],
+      tables:[sat,[hot[0],hot[1],hot[4]]],
       steps:[
         ['(a) Expand the steam isentropically','Read h₃ and s₃ at 6 MPa and 500°C. The ideal turbine preserves entropy. At 10 kPa the outlet is in the two-phase region.',
           m`x_4=\frac{s_3-s_f}{s_{fg}}=\frac{6.8803-0.6493}{7.5009}=\boxed{0.8307}`,
@@ -361,5 +361,119 @@
     check:'The air gains about 166.8 kW and 233.2 kW leaves as heat. Together they account for all 400 kW supplied by the motor.',
     source:`${homework(3,3)} matches problem 22 in ${link('https://kchsz.sjf.stuba.sk/download/AFCH/AFCH_knihy/Thermodynamics_demystified.pdf#page=108','Thermodynamics Demystified, chapter 4')}. This variant uses the data from the very next problem, 23. It supplies power and asks for heat transfer. The entropy part is new practice based on ${d2l(5506261,'Week 10A')}.`
   };
-  window.writtenFinal = {a,b,extra};
+  // Short optional drills use the adjacent exercise data and original follow-up parts.
+  const book = (assignment, question, match, neighbour) =>
+    `${homework(assignment,question)} corresponds to problem ${match} in ${link('https://studylib.net/doc/26095417/-schaum-s-outlines--merle-c.-potter--craig-w.-somerton---...', 'Schaum’s Thermodynamics for Engineers, 4th edition')}. This practice adapts the adjacent problem ${neighbour}.`;
+  const neighbours = {
+    a1x: {
+      topic:'Rigid air cylinder', figure:'fixed',
+      stem:'A pin holds a piston in place. The air initially occupies 8000 cm³ at 800 kPa and 100°C. Consider two separate tests, each starting at this state. Treat air as an ideal gas with constant specific heats.',
+      parts:[
+        'For a final pressure of 200 kPa, find the final temperature in K and the heat transferred. State the direction of heat transfer.',
+        'Repeat for a final pressure of 3000 kPa.',
+        'Determine the boundary work and the entropy change of the air for each test.'
+      ],
+      given:'Use R = 0.287 and c<sub>v</sub> = 0.717 kJ/(kg·K).',
+      tables:[air],
+      steps:[
+        ['Find the fixed mass','One cubic metre contains a million cubic centimetres. Use the initial state for both tests.',
+          m`m=\frac{(800)(0.00800)}{(0.287)(373.15)}=0.0597606\ \mathrm{kg}`],
+        ['(a) Cool the air','The volume is fixed. Use the pressure ratio to find the absolute temperature.',
+          m`T_2=373.15(200/800)=\boxed{93.29\ \mathrm K}`,
+          m`Q=(0.0597606)(0.717)(93.2875-373.15)`,
+          m`=\boxed{-11.99\ \mathrm{kJ}}\quad\text{(heat out)}`],
+        ['(b) Heat the original sample','Return to the same initial state.',
+          m`T_2=373.15(3000/800)=\boxed{1399.31\ \mathrm K}`,
+          m`Q=(0.0597606)(0.717)(1399.31-373.15)`,
+          m`=\boxed{43.97\ \mathrm{kJ}}\quad\text{(heat in)}`],
+        ['(c) Compare the entropy changes','The boundary is stationary in both tests. The absolute temperature ratio equals the pressure ratio.',
+          m`\boxed{W_b=0}\qquad\Delta S=m c_v\ln(p_2/p_1)`,
+          m`\Delta S_a=\boxed{-0.0594\ \mathrm{kJ/K}}\quad\Delta S_b=\boxed{0.0566\ \mathrm{kJ/K}}`]
+      ],
+      check:'Heat leaves when the pressure drops. The air can lose entropy as it cools. A negative entropy change of the air is different from negative entropy production.',
+      source:book(3,1,'4.60','4.61')+' The pair switches from constant pressure to constant volume. The entropy comparison is additional practice.'
+    },
+    a2x:extra,
+    a2y:{
+      topic:'Compressor mass flow',figure:'massCompressor',
+      stem:'Air enters an insulated compressor at 50 kPa and 20°C. The discharge pressure is 400 kPa. A 5.00 kW motor drives the compressor. Assume ideal-gas behaviour and neglect changes in velocity and elevation.',
+      parts:[
+        'For reversible operation, calculate the exit temperature and the maximum mass flow rate.',
+        'Determine the inlet volume flow rate.',
+        'The same mass flow is required with a compressor of isentropic efficiency 80%. Determine the new outlet temperature and power required.'
+      ],
+      given:'Take k = 1.40, R = 0.287 kJ/(kg·K) and c<sub>p</sub> = 1.00 kJ/(kg·K).',
+      tables:[air],
+      steps:[
+        ['(a) Find the reversible outlet','Use kelvin. The ideal compression gives the smallest work per kilogram at the specified pressure.',
+          m`T_{2s}=293.15(400/50)^{0.4/1.4}=\boxed{531.03\ \mathrm K}`,
+          m`\dot m=\frac{5.00}{1.00(531.026-293.15)}=\boxed{0.02102\ \mathrm{kg/s}}`],
+        ['(b) Use the density at the inlet','Volume flow depends on the position in the compressor.',
+          m`\dot V_1=\frac{\dot m R T_1}{p_1}=\frac{0.0210194(0.287)(293.15)}{50}`,
+          m`=\boxed{0.03537\ \mathrm{m^3/s}}`],
+        ['(c) Hold the mass flow fixed','Divide the ideal rise by efficiency. The higher required power exceeds the original motor rating.',
+          m`T_2=293.15+\frac{531.026-293.15}{0.80}=\boxed{590.49\ \mathrm K}`,
+          m`\dot W_{\rm in}=\frac{5.00}{0.80}=\boxed{6.25\ \mathrm{kW}}`]
+      ],
+      check:'At fixed mass flow the 80% compressor needs 25% more power than the ideal compressor.',
+      source:book(3,3,'4.93','4.92')+' The volume flow and efficiency parts are extra practice.'
+    },
+    a2z:{
+      topic:'Steam compressor',figure:'steamCompressor',
+      stem:'Saturated water vapour at 50°C enters a compressor at 0.0100 kg/s. Steam leaves at 800 kPa and 200°C. The compressor receives 6.00 kW of shaft power. Neglect velocity and elevation changes.',
+      parts:[
+        'Determine the heat transfer rate and its direction.',
+        'If heat crosses the boundary at a uniform temperature of 270 K, find the entropy production rate.',
+        'For the same inlet, outlet and shaft power, find the highest uniform boundary temperature consistent with the second law.'
+      ],
+      tables:[
+        ['A-4 · Saturated water vapour',['T (°C)','p (kPa)','h<sub>g</sub>','s<sub>g</sub>'],['50','12.349','2592.1','8.0763']],
+        ['A-6 · Superheated water',['p (MPa)','T (°C)','h','s'],['0.80','200','2839.3','6.8158']]
+      ],
+      steps:[
+        ['(a) Read the two states','Use the vapour column in A-4 at 50°C. At 0.80 MPa the saturation temperature is 170.43°C, so use A-6 at 200°C.',
+          m`\dot Q=\dot m(h_2-h_1)-\dot W_{\rm in}`,
+          m`=0.0100(2839.3-2592.1)-6.00=\boxed{-3.528\ \mathrm{kW}}`],
+        ['(b) Retain the negative heat rate','Heat leaves the steam. Entropy leaves with that heat.',
+          m`\dot S_{\rm gen}=0.0100(6.8158-8.0763)-\frac{-3.528}{270}`,
+          m`=\boxed{0.000462\ \mathrm{kW/K}}`],
+        ['(c) Find the limiting temperature','At the upper bound the entropy carried out by heat exactly offsets the entropy decrease of the steam.',
+          m`0\le -0.012605+\frac{3.528}{T_b}`,
+          m`T_{b,\max}=\frac{3.528}{0.012605}=\boxed{279.89\ \mathrm K}`]
+      ],
+      check:'Heat leaves at 3.528 kW. At a higher boundary temperature it carries away less entropy per unit of heat.',
+      source:book(3,3,'4.93','4.94')+' The original asks for heat transfer. The two entropy parts extend the exercise using the Week 10A balance.'
+    },
+    a5x:{
+      topic:'Rankine efficiency',figure:'tempPlant',
+      stem:'An ideal Rankine cycle has saturated liquid water leaving the condenser at 80°C. The pump raises the pressure to 2.00 MPa. The boiler outlet temperature is 500°C. Neglect pressure drops and changes in kinetic and potential energy.',
+      parts:[
+        'Find the condenser pressure and the pump work per kilogram of water.',
+        'Determine the quality at the turbine outlet and the thermal efficiency of the cycle. Include the pump work.',
+        'Compare with the efficiency obtained by neglecting pump work and with the Carnot efficiency between the same temperature limits.'
+      ],
+      given:'Use v<sub>1</sub> = v<sub>f</sub> at T<sub>1</sub>.',
+      tables:[
+        ['A-4 · Saturated water',['T (°C)','p (kPa)','v<sub>f</sub>','h<sub>f</sub>','h<sub>fg</sub>','s<sub>f</sub>','s<sub>fg</sub>'],['80','47.39','0.001029','334.91','2308.8','1.0753','6.5369']],
+        ['A-6 · Superheated water',['p (MPa)','T (°C)','h','s'],['2.00','500','3467.6','7.4317']]
+      ],
+      steps:[
+        ['(a) Use the temperature row','All liquid properties at state 1 and both mixture limits at state 4 come from the 80°C row.',
+          m`p_1=p_4=\boxed{47.39\ \mathrm{kPa}}`,
+          m`w_p=0.001029(2000-47.39)=\boxed{2.009\ \mathrm{kJ/kg}}`,
+          m`h_2=334.91+2.009=336.919\ \mathrm{kJ/kg}`],
+        ['(b) Expand at constant entropy','Read the turbine inlet in A-6. The exit entropy lies inside the saturation dome.',
+          m`x_4=\frac{7.4317-1.0753}{6.5369}=\boxed{0.9724}`,
+          m`h_4=334.91+0.972388(2308.8)=2579.96\ \mathrm{kJ/kg}`],
+        ['Balance the full cycle','Subtract the pump input from the turbine work and use the pump outlet for boiler heat.',
+          m`\eta=\frac{3467.6-2579.96-2.009}{3467.6-336.919}=\boxed{28.29\%}`],
+        ['(c) Compare the approximations','Neglecting pump work sets h₂ equal to h₁. The Carnot limit uses absolute temperatures.',
+          m`\eta_{w_p=0}=\frac{3467.6-2579.96}{3467.6-334.91}=\boxed{28.33\%}`,
+          m`\eta_{\rm Carnot}=1-\frac{353.15}{773.15}=\boxed{54.32\%}`]
+      ],
+      check:'The pump correction changes the efficiency by about 0.05 percentage points. The Rankine efficiency is below the Carnot limit.',
+      source:book(4,1,'9.2','9.1')+' This version includes pump work so you can practise the specific-volume hint.'
+    }
+  };
+  window.writtenFinal = {a,b,extra,neighbours};
 })();

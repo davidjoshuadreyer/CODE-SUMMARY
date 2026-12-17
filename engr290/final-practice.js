@@ -11,9 +11,12 @@
     if (saved && saved.a && saved.b && ['a','b'].includes(saved.paper)) Object.assign(state, saved);
   } catch { canSave = false; }
   const current = () => state[state.paper];
-  const isExtra = () => state.paper === 'a' && current().page === 2 && current().extra;
-  const item = () => isExtra() ? window.writtenFinal.extra : window.writtenFinal[state.paper][current().page-1];
-  const noteKey = () => isExtra() ? '2x' : current().page;
+  const drills = window.writtenFinal.neighbours;
+  const suffix = () => current().extra === true ? 'x' : current().extra || '';
+  const extraId = () => state.paper + current().page + suffix();
+  const isExtra = () => Object.hasOwn(drills,extraId());
+  const item = () => isExtra() ? drills[extraId()] : window.writtenFinal[state.paper][current().page-1];
+  const noteKey = () => isExtra() ? current().page + suffix() : current().page;
   const paperName = () => 'Paper ' + state.paper.toUpperCase();
   const save = () => {
     try { localStorage.setItem(key, JSON.stringify(state)); }
@@ -59,14 +62,117 @@
     $('progress').textContent = paperName() + ' · ' + p.done.length + ' of 5 complete';
     $('done').checked = p.done.includes(p.page);
   }
-  function renderTables(q) {
-    $('data').innerHTML = `<h2>Property tables</h2><p>Selected data for this question. Interpolate between rows as needed.</p>
-      ${q.tables.length > 1 ? '<small>Use kJ/kg for h and u, kJ/(kg·K) for s and m³/kg for v.</small>' : ''}` +
-      q.tables.map(([title,head,...rows])=> `<div class="table-scroll" tabindex="0" role="region" aria-label="${title}">
-        <table><caption>${title}</caption><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead>
-        <tbody>${rows.map(row=>`<tr>${row.map(d=>`<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('') +
-      `<p class="source"><a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View" target="_blank" rel="noopener">Full D2L table packet ↗</a></p>`;
+  const {guides, hints, variants, blend} = window.finalGuide;
+  const idForQuestion = () => state.paper + noteKey();
+  const units = 'h, u in kJ/kg · s in kJ/(kg·K) · v in m³/kg';
+  const labels = t => t[0].split(' · ');
+  const tabName = t => labels(t)[0] + (labels(t)[0] === 'A-11' ? (t[1][1].startsWith('p ') ? ' liquid' : ' vapour') : '');
+  function tableHtml([title,head,...rows], compact=false) {
+    const heading = compact && title.startsWith('A-') ? labels([title]).at(-1) : title;
+    const col = h => compact ? h.replace(/ \((?:kJ\/kg(?:·K)?|m³\/kg)\)/g,'') : h;
+    const unitNote = title.includes('specific heats') ? 'R, cₚ and cᵥ in kJ/(kg·K) · k is dimensionless' : units;
+    return `<div class="property"><h3>${heading}</h3><div class="table-scroll" tabindex="0" role="region" aria-label="${title}">
+      <table aria-label="${title}"><thead><tr>${head.map(h=>`<th scope="col">${col(h)}</th>`).join('')}</tr></thead>
+      <tbody>${rows.map(row=>`<tr>${row.map(d=>`<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <small>${unitNote}</small></div>`;
   }
+  function selectTable(index) {
+    const tables = item().tables;
+    for (const tab of $('tableTabs').children) tab.setAttribute('aria-pressed', Number(tab.dataset.table) === index);
+    $('rows').innerHTML = tableHtml(tables[index], true);
+  }
+  function renderTables(q) {
+    const heading = paperName()+' · Question '+noteKey();
+    $('allHeading').textContent = heading + ' · Tables';
+    const html = q.tables.map(t=>tableHtml(t)).join('');
+    $('allRows').innerHTML = html;
+    $('printTables').innerHTML = `<div class="running"><strong>ENGR 290 Final Exam</strong><strong><i>Dec 2026</i></strong></div><h2>${heading} · Property tables</h2>`+html;
+    $('tableTabs').innerHTML = q.tables.map((t,i)=>`<button data-table="${i}" aria-controls="rows">${tabName(t)}</button>`).join('');
+    $('tableTabs').hidden = q.tables.length === 1;
+    $('interpolate').open = false;
+    $('linear').innerHTML = formula(blend);
+  }
+  function showTables() {
+    $('allData').showModal();
+    $('allData').scrollTop=0;
+  }
+  $('tables').onclick = $('enlarge').onclick = showTables;
+  $('closeRows').onclick = () => $('allData').close();
+  $('tableTabs').onclick = event => {
+    const tab=event.target.closest('[data-table]');
+    if (tab) selectTable(Number(tab.dataset.table));
+  };
+
+  let selected = 0, expanded = false;
+  function openStep(i,all=false) {
+    selected = i;
+    expanded = all;
+    [...$('flowSteps').children].forEach((section,j)=>{
+      const open = all || j===i;
+      section.classList.toggle('active', j===i);
+      section.firstElementChild.setAttribute('aria-expanded', open);
+      section.lastElementChild.hidden = !open;
+    });
+    $('expand').textContent = all ? 'One step' : 'Expand all';
+    $('expand').setAttribute('aria-expanded', all);
+    selectTable(guides[idForQuestion()][i].table);
+  }
+  function updateMode() {
+    const exam = !!state.exam;
+    $('exam').setAttribute('aria-pressed',exam);
+    $('guided').setAttribute('aria-pressed',!exam);
+    $('flowPanel').hidden = exam;
+    $('mobileGuide').hidden = exam;
+    $('alternate').hidden = exam || !$('alternate').querySelector('a');
+    $('reference').classList.toggle('tables-only',exam);
+    $('interpolate').hidden = exam || !['a3','a5','b3','b4'].includes(idForQuestion());
+    if (exam) {
+      $('rows').innerHTML = item().tables.map(t=>tableHtml(t,true)).join('');
+      [...$('rows').children].forEach((prop,i)=>prop.querySelector('h3').textContent = item().tables[i][0]);
+      $('tableTabs').hidden=true;
+    } else {
+      $('tableTabs').hidden=item().tables.length===1;
+      openStep(selected,expanded);
+    }
+    $('reference').scrollTop = 0;
+  }
+  for (const mode of ['exam','guided']) $(mode).onclick=()=>{ state.exam=mode==='exam'; updateMode(); save(); };
+  function renderGuide(q) {
+    const n = current().page, id=idForQuestion();
+    const clue = variants[id] || hints[n-1][1];
+    $('guideHeading').innerHTML = `<span>Hint ${n}</span> ${q.topic}`;
+    $('clue').innerHTML=clue;
+    $('flowSteps').innerHTML = guides[id].map(({title,note,math,kind,table},i)=>{
+      const t=q.tables[table], label=q.tables.length>1 ? labels(t)[0] : '';
+      return `<section class="guide-step ${kind}"><button data-step="${i}" aria-controls="step-${i}">
+        <span class="index">${i+1}</span><span>${title}</span><span class="tag">${label}</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg></button>
+        <div class="explain" id="step-${i}" hidden><p>${note}</p>${math.map(eq=>`<div class="math">${formula(eq)}</div>`).join('')}</div>
+        </section>`;
+    }).join('');
+    selected=0;
+    expanded=false;
+    renderTables(q);
+    updateMode();
+  }
+  $('flowSteps').onclick=e=>{
+    const button=e.target.closest('[data-step]');
+    if (!button) return;
+    const i = Number(button.dataset.step);
+    if (!expanded && selected === i) {
+      const content = $(button.getAttribute('aria-controls'));
+      content.hidden = !content.hidden;
+      button.setAttribute('aria-expanded', !content.hidden);
+      selectTable(guides[idForQuestion()][i].table);
+    } else openStep(i);
+    const rail=$('reference');
+    if (rail.clientHeight < rail.scrollHeight && button.getBoundingClientRect().bottom > rail.getBoundingClientRect().bottom - 90) button.scrollIntoView({block:'nearest'});
+    if (rail.scrollHeight>rail.clientHeight && button.getBoundingClientRect().top < rail.getBoundingClientRect().top) rail.scrollTop=0;
+  };
+  $('expand').onclick=()=>{ openStep(selected,!expanded); $('reference').scrollTop=0; };
+  $('mobileGuide').onclick=()=>{ $('flowPanel').scrollIntoView(); $('expand').focus({preventScroll:true}); };
+  $('returnPaper').onclick=()=>{ $('paper').focus({preventScroll:true}); window.scrollTo(0,0); };
+
   function renderSolution(q) {
     $('solution').innerHTML = `<h2>Worked solution</h2>
       ${q.steps.map(([title, text, ...eqs],i) => `<section class="step">
@@ -74,10 +180,11 @@
       ${eqs.map(eq => `<div class="math">${formula(eq)}</div>`).join('')}</section>`).join('')}
       ${q.sketch ? window.finalFigure(q.sketch) : ''}
       <aside><strong>Check</strong> &nbsp;${q.check}</aside>
-      <div class="source"><h3>Why this question?</h3><p>${q.source}</p></div>`;
+      <div class="source"><h3>Why this question?</h3><p>${q.source}</p><a href="final-textbook-matches.pdf" target="_blank" rel="noopener">Compare textbook exercises ↗</a></div>
+      <button id="backToPaper">↑ Back to question</button>`;
   }
+  $('solution').onclick = e => { if (e.target.id === 'backToPaper') $('solve').click(); };
   const panels = [
-    ['tables','data','Property tables','Hide tables'],
     ['notes','work','My work','Hide work'],
     ['solve','solution','Show solution','Hide solution']
   ];
@@ -115,6 +222,7 @@
     nav();
     $('summary').hidden = !end;
     $('attempt').hidden = end;
+    $('guideTools').hidden = $('printTables').hidden = end;
     panels.forEach(spec => panel(spec,false));
     $('solution').replaceChildren();
     $('question').replaceChildren();
@@ -122,20 +230,22 @@
     if (end) showSummary();
     else {
       const q = item();
-      $('qtitle').textContent = isExtra() ? 'Paper A · Extra question 2' : paperName() + ' · Question ' + n + ' of 5';
+      $('qtitle').textContent = isExtra() ? 'Paper A · Extra question ' + noteKey() : paperName() + ' · Question ' + n + ' of 5';
       $('question').innerHTML = `<div class="prompt"><span>${n}.</span><div><p>${q.stem}</p>
         <ol>${q.parts.map(part => `<li>${part}</li>`).join('')}</ol>
         ${q.given ? `<p class="givens">${q.given}</p>` : ''}</div></div>
         <strong class="marks">(20)</strong>${window.finalFigure(q.figure)}`;
-      $('practiceLabel').textContent = 'Practice · ' + paperName();
-      $('page').textContent = isExtra() ? 'Extra' : n + ' of 5';
-      $('alternate').hidden = !q.alternate;
+      $('page').textContent = isExtra() ? 'Extra ' + noteKey() : n + ' of 5';
+      const related = Object.keys(drills).filter(k=>k.startsWith(state.paper+n) && k !== idForQuestion());
+      $('alternate').hidden = state.exam || !related.length;
+      $('alternate').innerHTML = '<strong>Extra practice</strong>' + related.map(k=>
+        `<a href="#${k}">${drills[k].topic} →</a>`).join('');
       $('done').parentElement.hidden = !!isExtra();
       $('scratch').value = p.notes[noteKey()] || '';
-      $('prev').textContent = isExtra() ? '← Back to A2' : '← Previous';
-      $('prev').disabled = n === 1;
+      $('prev').textContent = isExtra() ? '← Back to A' + n : '← Previous';
+      $('prev').disabled = n === 1 && !isExtra();
       $('next').textContent = n === count ? 'Review paper →' : 'Next question →';
-      renderTables(q);
+      renderGuide(q);
     }
     document.title = (end ? 'Summary' : isExtra() ? 'Extra question' : 'Question '+n) + ' · ' + paperName() + ' · ENGR 290 practice';
     updateClock(); save();
@@ -148,18 +258,18 @@
     if (set !== state.paper) pause();
     state.paper = set;
     current().page = page;
-    current().extra = !!extra;
-    history[replace?'replaceState':'pushState'](null,'','#'+set+page+(isExtra()?'x':''));
+    current().extra = extra || false;
+    history[replace?'replaceState':'pushState'](null,'','#'+set+page+(isExtra()?suffix():''));
     draw(!replace);
   }
   function changePaper(set) {
     if (state.paper !== set) navigate(set,Math.min(state[set].page,count));
   }
   function locationState() {
-    const match = location.hash.match(/^#([ab])([1-6])x?$/);
+    const match = location.hash.match(/^#([ab])([1-6])([xyz]?)$/);
     if (match) {
       if (match[1] !== state.paper) pause();
-      state.paper = match[1]; current().page = Number(match[2]); current().extra = location.hash === '#a2x';
+      state.paper = match[1]; current().page = Number(match[2]); current().extra = match[3] || false;
     }
   }
   addEventListener('hashchange',()=>{locationState();draw(true);});
@@ -168,7 +278,7 @@
     if (link) navigate(state.paper,Number(link.dataset.page));
   });
   document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>changePaper(b.dataset.set));
-  $('prev').onclick = () => navigate(state.paper,isExtra() ? 2 : current().page-1);
+  $('prev').onclick = () => navigate(state.paper,isExtra() ? current().page : current().page-1);
   $('next').onclick = () => navigate(state.paper,current().page+1);
   $('scratch').oninput = () => { current().notes[noteKey()] = $('scratch').value; save(); };
   $('done').onchange = () => {
@@ -191,5 +301,5 @@
     state[state.paper] = fresh(); navigate(state.paper,1);
   };
   locationState();
-  navigate(state.paper,current().page,true,isExtra());
+  navigate(state.paper,current().page,true,suffix());
 })();

@@ -6,12 +6,13 @@
   <title>Final practice · ENGR 290 · Tesselate</title>
   <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
   <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="final-practice.css">
+  <link rel="stylesheet" href="final-practice.css?v=sheet-2">
   <script defer src="theme.js"></script>
   <script defer src="../assets/vendor/katex/katex.min.js"></script>
-  <script defer src="final-questions.js"></script>
-  <script defer src="final-figures.js"></script>
-  <script defer src="final-practice.js"></script>
+  <script defer src="final-questions.js?v=sheet-2"></script>
+  <script defer src="final-guide.js?v=sheet-2"></script>
+  <script defer src="final-figures.js?v=sheet-2"></script>
+  <script defer src="final-practice.js?v=sheet-2"></script>
 </head>
 <body>
 <a href="#paper" class="skip">Skip to question</a>
@@ -20,6 +21,7 @@
     <a class="brand" href="../index.html#course/engr290">tesselate<span>.</span></a>
     <span class="breadcrumb"><a href="../index.html#course/engr290">ENGR 290</a> <span aria-hidden="true">/</span> Final practice</span>
     <a class="review" href="final.html">Final review</a>
+    <a class="review" href="final-textbook-matches.pdf" target="_blank" rel="noopener">Textbook matches ↗</a>
     <button type="button" id="info">Exam details</button>
     <button type="button" id="theme" title="Toggle dark appearance" aria-label="Toggle dark appearance">◐</button>
   </div>
@@ -27,47 +29,88 @@
 <main class="wrap">
   <h1 class="sr">ENGR 290 thermodynamics practice final</h1>
   <noscript>Enable JavaScript to practise one question at a time.</noscript>
-  <section class="tools" aria-label="Practice controls">
-    <div class="toggle" role="group" aria-label="Practice paper">
-      <button data-set="a">Paper A</button><button data-set="b">Paper B</button>
+  <div class="desk-head">
+    <section class="tools" aria-label="Practice controls">
+      <div class="toggle" role="group" aria-label="Practice paper">
+        <button data-set="a">Paper A</button><button data-set="b">Paper B</button>
+      </div>
+      <nav id="numbers" aria-label="Go to question"></nav>
+      <button id="clock" title="Start or pause the three-hour timer"><span id="play" aria-hidden="true">▷</span> <span id="time">3:00:00</span></button>
+    </section>
+    <div id="guideTools" class="split">
+      <div class="toggle" role="group" aria-label="Study aids">
+        <button id="guided" aria-pressed="true">Guided</button><button id="exam" aria-pressed="false">Exam view</button>
+      </div>
+      <a class="pdf-link" href="final-formula-sheet.pdf" target="_blank" rel="noopener"><svg width="16" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v11M5 8l4 4 4-4M2 11v5h14v-5"/></svg> Formula sheet <small>PDF</small></a>
     </div>
-    <nav id="numbers" aria-label="Go to question"></nav>
-    <button id="clock" title="Start or pause the three-hour timer"><span id="play" aria-hidden="true">▷</span> <span id="time">3:00:00</span></button>
-  </section>
+  </div>
   <div id="notice" role="status"></div>
   <div id="attempt">
-    <div class="sheet">
-      <article id="paper" tabindex="-1" aria-labelledby="qtitle">
-        <div class="running"><strong>ENGR 290 Final Exam</strong><strong>Dec 2026</strong></div>
-        <h2 id="qtitle" class="sr"></h2>
-        <div id="question"></div>
-        <div class="folio"><span id="practiceLabel"></span><span id="page"></span></div>
-      </article>
-      <section class="actionbar" aria-label="Work on this question">
-        <button id="tables" aria-controls="data" aria-expanded="false">Property tables</button>
-        <button id="notes" aria-expanded="false" aria-controls="work">My work</button>
-        <button id="solve" aria-expanded="false" aria-controls="solution">Show solution</button>
-        <button id="print" aria-label="Print question" title="Print this question and any open tables">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>
-        </button>
+    <div class="exam-col">
+      <div class="sheet">
+        <article id="paper" tabindex="-1" aria-labelledby="qtitle">
+          <div class="running"><strong>ENGR 290 Final Exam</strong><strong><i>Dec 2026</i></strong></div>
+          <h2 id="qtitle" class="sr"></h2>
+          <div id="question"></div>
+          <section id="work" hidden>
+            <div class="split"><label for="scratch">My work</label><small id="saveStatus">Saved on this device</small></div>
+            <textarea rows="5" id="scratch" spellcheck="false" placeholder="Write your steps or answers here."></textarea>
+          </section>
+          <div class="folio" id="page"></div>
+        </article>
+        <section class="actionbar" aria-label="Work on this question">
+          <button id="mobileGuide" class="mobile-only">Formulas</button>
+          <button id="tables" aria-haspopup="dialog">All tables</button>
+          <button id="notes" aria-expanded="false" aria-controls="work">My work</button>
+          <button id="solve" aria-expanded="false" aria-controls="solution">Show solution</button>
+          <button id="print" aria-label="Print question" title="Print this question and the supporting tables">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM16 11h2"/></svg>
+          </button>
+        </section>
+      </div>
+      <section class="panel" id="solution" hidden aria-label="Worked solution"></section>
+      <div class="bottom">
+        <button id="prev">← Previous</button>
+        <label class="mark"><input type="checkbox" id="done"> Mark complete</label>
+        <button class="primary" id="next">Next question →</button>
+      </div>
+      <div class="endnote"><span id="progress" role="status"></span><span>20 marks each · Show all work</span></div>
+    </div>
+    <aside id="reference" aria-label="Formula sheet and property tables">
+      <section class="guide-block" id="flowPanel" aria-labelledby="guideHeading">
+        <div class="ref-heading split">
+          <h2 id="guideHeading">Formula sheet</h2>
+          <button id="expand" class="plain" aria-expanded="false" aria-controls="flowSteps">Expand all</button>
+        </div>
+        <div id="clue"></div>
+        <div id="flowSteps"></div>
       </section>
-    </div>
-    <section class="panel" id="data" hidden aria-label="Property tables"></section>
-    <section class="panel" id="work" hidden>
-      <div class="split"><label for="scratch">My work</label><small id="saveStatus">Saved on this device</small></div>
-      <textarea rows="6" id="scratch" spellcheck="false" placeholder="Write your steps or record your answers here. You can also work on paper."></textarea>
-    </section>
-    <section class="panel" id="solution" hidden aria-label="Worked solution"></section>
-    <div class="bottom">
-      <button id="prev">← Previous</button>
-      <label class="mark"><input type="checkbox" id="done"> Mark complete</label>
-      <button class="primary" id="next">Next question →</button>
-    </div>
-    <div class="endnote"><span id="progress" role="status"></span><span>20 marks each · Show all work</span></div>
-    <p id="alternate" hidden><a href="#a2x">Try an extra compressor question →</a></p>
+      <section id="data" aria-labelledby="dataHeading">
+        <div class="ref-heading split">
+          <h2 id="dataHeading">Property tables</h2>
+          <button id="enlarge" class="plain" aria-haspopup="dialog">View all ↗</button>
+        </div>
+        <div id="tableTabs" role="group" aria-label="Choose table"></div>
+        <div id="rows" aria-live="polite"></div>
+        <details id="interpolate">
+          <summary>How to interpolate</summary>
+          <div class="math" id="linear"></div>
+          <p>Choose the two rows around your known value <i>z</i>. L is the lower row and H the higher. Apply the same fraction to each property <i>y</i> in those rows.</p>
+        </details>
+      </section>
+      <nav id="alternate" hidden aria-label="Optional practice"></nav>
+      <div class="ref-links"><a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View" target="_blank" rel="noopener">D2L exam tables ↗</a><a href="final-textbook-matches.pdf" target="_blank" rel="noopener">Textbook matches ↗</a></div>
+      <button id="returnPaper" class="mobile-only">↑ Back to question</button>
+    </aside>
   </div>
+  <section id="printTables" aria-hidden="true"></section>
   <section id="summary" class="panel" tabindex="-1" hidden></section>
 </main>
+<dialog id="allData" aria-labelledby="allHeading">
+  <div class="split"><h2 id="allHeading">Property tables</h2><form method="dialog"><button aria-label="Close tables" class="close">×</button></form></div>
+  <div id="allRows"></div>
+  <p class="ref-links"><a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View" target="_blank" rel="noopener">Full D2L table packet ↗</a><button id="closeRows">Back to question</button></p>
+</dialog>
 <dialog id="details" aria-labelledby="about">
   <div class="split"><h2 id="about">Exam details</h2><form method="dialog"><button aria-label="Close" class="close">×</button></form></div>
   <p><strong>Friday, December 18, 2026</strong><br>1:30–4:30 p.m. · PISE 329B</p>
@@ -75,10 +118,11 @@
   <p><a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5523740/View" target="_blank" rel="noopener">D2L instructions ↗</a> · <a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View" target="_blank" rel="noopener">D2L exam tables ↗</a></p>
   <h3>How to practise</h3>
   <p>Start with Paper A. Paper B changes the devices or the unknowns. Each paper follows the announced topics in order. These are practice questions. The exact final questions are unknown.</p>
-  <p>Use paper or <strong>My work</strong>. Open <strong>Property tables</strong> for the rows needed here. The worked solution explains the source of each problem. Mark questions complete yourself. The optional three-hour timer pauses when you switch papers or reach the review page. Your work stays in this browser.</p>
+  <p>Use paper or <strong>My work</strong>. In <strong>Guided</strong> mode, select a formula step to see the corresponding table. <strong>Exam view</strong> hides the steps and shows just the data. Printing gives you the current question and a separate table page. The worked solution explains the source of each problem. Mark questions complete yourself. The optional three-hour timer pauses when you switch papers or reach the review page. Your work stays in this browser.</p>
+  <p><a href="final-formula-sheet.pdf" target="_blank" rel="noopener">Four-side formula guide ↗</a> · <a href="final-textbook-matches.pdf" target="_blank" rel="noopener">Textbook matches by question ↗</a></p>
   <details><summary>How the questions were chosen</summary>
     <p>The November midterm used both lecture examples with a different unknown and exercises neighbouring the homework. For example, the assigned oxide problem corresponds to 10-42 and the exam version to 10-43 in <a href="https://www.cittastudi.it/repository/4051/Capitolo%2010%20lingua%20originale.pdf#page=34" target="_blank" rel="noopener">Askeland, chapter 10</a>. The same section pairs 10-48 with 10-47.</p>
-    <p>The Week 3 gear example and its five-hour exam variation also appear side by side as examples 5.2 and 5.3 in <a href="https://studylib.net/doc/29017938/foundations-of-materials-science-and-engineering-7th-edition" target="_blank" rel="noopener">Smith &amp; Hashemi, 7th edition</a>. The extra question after A2 applies that pattern to a compressor.</p>
+    <p>The Week 3 gear example and its five-hour exam variation also appear side by side as examples 5.2 and 5.3 in <a href="https://studylib.net/doc/29017938/foundations-of-materials-science-and-engineering-7th-edition" target="_blank" rel="noopener">Smith &amp; Hashemi, 7th edition</a>. Optional problems on Paper A follow this pattern for the piston, compressors and Rankine cycle. They share the timer and have separate notes. They do not change your five completion marks.</p>
     <p>Paper A uses the numbered clues on the first page of the final tables for questions 3–5. Paper B tests alternate interpretations and other worked examples from the course.</p>
   </details>
   <button id="reset">Restart current paper</button>

@@ -65,7 +65,7 @@
       label(79,45,'4 kg/s, 45°C')+label(79,120,'0.5 kg/s, 250°C')+
       state(152,48,1)+state(152,122,2)+state(319,86,3)+label(393,83,'Outlet')+label(235,183,'600 kPa'));
   }
-  function plant(ideal) {
+  function plant(ideal, temperature=false) {
     return frame('Simple Rankine cycle with pump from 1 to 2, boiler to 3, turbine to 4, and condenser to 1.',242,
       box(157,27,156,41,'Boiler')+box(157,176,156,41,'Condenser')+
       '<circle class="device" cx="87" cy="122" r="31"/>'+label(87,128,'Pump')+
@@ -74,9 +74,9 @@
       arrow('M313 47H391V87')+arrow('M391 157V196H314')+
       arrow('M10 122H55')+arrow('M427 122H464')+
       state(73,202,1)+state(73,52,2)+state(405,52,3)+state(405,202,4)+
-      label(235,113,ideal?'6 MPa, 500°C':'5.70 MPa, 580°C')+
-      label(235,138,ideal?'Ideal turbine':'ηₜ = 85%')+label(235,237,'10 kPa')+
-      label(235,18,ideal?'20 MW net':'40 MW at turbine','small'));
+      label(235,113,temperature?'2 MPa, 500°C':ideal?'6 MPa, 500°C':'5.70 MPa, 580°C')+
+      label(235,138,ideal?'Ideal turbine':'ηₜ = 85%')+label(235,237,temperature?'80°C at pump inlet':'10 kPa')+
+      label(235,18,temperature?'Heat in':ideal?'20 MW net':'40 MW at turbine','small'));
   }
   function pv() {
     return frame('Pressure stays at 200 kPa as volume rises from 0.178 to 1.549 cubic metres per kilogram. At fixed volume pressure then falls to 100 kPa.',236,
@@ -88,7 +88,22 @@
       '<g fill="currentColor"><circle cx="97" cy="50" r="3"/><circle cx="357" cy="50" r="3"/><circle cx="357" cy="117" r="3"/></g>' +
       state(97,39,1) + state(357,39,2) + state(371,122,3) + label(97,206,'0.178') + label(357,206,'1.549'));
   }
-  const drawings = {pv,air:()=>piston(false),steam:()=>piston(true),compressor:()=>machine(false),turbine:()=>machine(true),extra:()=>machine(false,true),
+  function adjacentCompressor(steam) {
+    return frame(steam?'Steam compressor with motor input and heat transfer.':'Insulated air compressor with specified motor input.',206,
+      path('M165 23L305 56V136L165 169Z','device')+path('M20 84H165 M20 108H165 M305 84H450 M305 108H450','fine')+
+      arrow('M26 96H145')+arrow('M325 96H444')+arrow('M235 200V154')+
+      state(150,75,1)+state(322,75,2)+label(235,102,'Compressor')+
+      label(81,48,steam?'50°C':'50 kPa')+label(81,70,steam?'Sat. vapour':'20°C')+
+      label(81,135,steam?'0.0100 kg/s':'Air')+label(392,70,steam?'800 kPa':'400 kPa')+
+      label(392,135,steam?'200°C':'')+label(248,193,steam?'6.00 kW':'5.00 kW','small','start'));
+  }
+  function lockedCylinder(){
+    return frame('Fixed air volume under a pinned piston. Both trials start at 800 kPa.',214,
+      path('M149 34V180H317V34','thick')+'<path d="M150 62H316V80H150Z" fill="url(#hatch)"/>'+
+      path('M295 66H351V76H295Z','device')+label(373,62,'Pin')+path('M365 62L349 69','fine')+
+      label(233,107,'Air at 100°C')+label(233,132,'800 kPa')+label(233,156,'8000 cm³')+label(233,205,'Initial state','small'));
+  }
+  const drawings = {pv,fixed:lockedCylinder,tempPlant:()=>plant(true,true),massCompressor:()=>adjacentCompressor(false),steamCompressor:()=>adjacentCompressor(true),air:()=>piston(false),steam:()=>piston(true),compressor:()=>machine(false),turbine:()=>machine(true),extra:()=>machine(false,true),
     heatPump:()=>cooling(true),fridge:()=>cooling(false), exchanger, mixer, plant:()=>plant(false), ideal:()=>plant(true)};
   window.finalFigure = name => drawings[name]();
 })();
