@@ -1,0 +1,84 @@
+\input{style.tex}
+\hypersetup{pdftitle={ENGR 290 | Given values to formulas},pdfauthor={Tesselate}}
+\newcommand{\titlebar}{FINAL\qquad FORMULA SHEET}
+\newcommand{\pages}{2}
+\newcommand{\foottext}{\textcolor{blue}{\lab{Look up}}\qquad\textcolor{teal}{\lab{Flow}}\qquad\textcolor{amber}{\lab{Energy}}\qquad\textcolor{plum}{\lab{Entropy}}\hspace{2em}\lt{$h$ enthalpy\quad $u$ internal energy\quad $s$ entropy\quad $\dot m$ mass flow}}
+\newcommand{\toS}{\;\textcolor{dim}{\longrightarrow}\;}
+\newcommand{\tto}{\;\textcolor{dim}{\rightarrow}\;}
+\newcommand{\A}[1]{\text{\sffamily\bfseries\color{blue}A-#1}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\kw}{\unit{kW}}
+\newcommand{\kp}{\unit{kPa}}
+\newcommand{\mpa}{\unit{MPa}}
+\newcommand{\gen}{s_{\rm gen}}
+\newcommand{\net}{w_{\rm net}}
+\newcommand{\ft}[2]{\href{https://tesselate.ca/engr290/final-practice.html\##1}{\textcolor{dim}{#2}}}
+\newlength{\cue}\setlength{\cue}{133pt}
+\newcommand{\colhead}{%
+\noindent\makebox[\cue][l]{\color{blue}\sffamily\bfseries GIVEN}%
+{\sffamily\bfseries STEPS\enspace $\longrightarrow$\enspace RESULT}\par\vspace{1pt}}
+\newcommand{\titleline}[2]{\par\nointerlineskip\vspace{4pt}\textcolor{line}{\hrule height .65pt}\vspace{5pt}%
+{\sffamily\bfseries\large #1}\hfill{\sffamily\small\color{dim}#2}\par\vspace{1pt}}
+\newcommand{\rx}[4]{\par\vspace{1pt plus 1fill}\noindent
+\begin{minipage}[c]{\dimexpr\cue-7pt}\raggedright
+{\sffamily\bfseries\fontsize{10.95pt}{12pt}\selectfont\textcolor{#1}{#2}\par}%
+\if\relax\detokenize{#3}\relax\else\vspace{.7pt}{\color{dim}\fontsize{9pt}{10.5pt}\selectfont #3\par}\fi
+\end{minipage}\hspace{7pt}%
+\begin{minipage}[c]{\dimexpr\linewidth-\cue}\raggedright #4\end{minipage}%
+\par\vspace{2pt plus 1fill}}
+\newcommand{\rmath}[4]{\rx{#1}{#2}{#3}{$\displaystyle #4$}}
+\newcommand{\readrow}[3]{\rmath{blue}{#1}{#2}{#3}}
+\newcommand{\workrow}[3]{\rmath{amber}{#1}{#2}{#3}}
+\newcommand{\flowrow}[3]{\rmath{teal}{#1}{#2}{#3}}
+\newcommand{\entrow}[3]{\rmath{plum}{#1}{#2}{#3}}
+\newcommand{\beginpage}[2]{\pdfbookmark[1]{#1}{#2}\colhead}
+\begin{document}
+\fontsize{12pt}{14pt}\selectfont
+\setlength{\parskip}{0pt}
+\flushbottom
+\beginpage{Pistons, compressors and turbines}{front}
+\titleline{Tables and units}{kPa, m, kg/s, kJ, kW\qquad $1\unit{MW}=1000\kw$\qquad $T[\mathrm K]=t[\cent]+273.15$}
+\readrow{Water / R-134a}{Saturation or superheat}{T_{\rm sat}\tto\A4/\A{11}\qquad p_{\rm sat}\tto\A5/\A{12}\qquad T>T_{\rm sat}\tto\A6/\A{13}}
+\readrow{Wet \quad $0\le x\le1$}{$f$ liquid,\enspace $g$ vapour}{y_{fg}=y_g-y_f\qquad y=y_f+xy_{fg}\quad\Leftrightarrow\quad x=\frac{y-y_f}{y_{fg}}\quad(y=v,u,h,s)}
+\readrow{Between rows}{$z$ known,\enspace $y$ wanted}{y=y_L+\frac{z-z_L}{z_H-z_L}(y_H-y_L)\qquad\text{At two pressures}\tto z\text{ first, then }p}
+\titleline{1\quad Piston and cylinder}{\ft{a1}{A1}\quad\ft{a1x}{1x}\quad\ft{b1}{B1}\qquad $V$ volume,\quad $v=V/m$}
+\readrow{Air \quad $p_1,V_1,T_1$}{$400\kp,\ 0.2\unit{m^3},\ 0\cent$}{m=\frac{p_1V_1}{RT_1}\qquad R=0.287\qquad c_p\simeq1.00\qquad c_v\simeq0.717}
+\workrow{Free \quad $p$ fixed}{$Q=50\unit{kJ}$}{T_2=T_1+\frac{Q}{mc_p}\toS V_2=V_1\frac{T_2}{T_1}\toS W_b=p(V_2-V_1)}
+\workrow{Pin \quad $V$ fixed}{$Q$ or $p_2$ given}{W_b=0\quad T_2=T_1+\frac{Q}{mc_v}\tto p_2=p_1\frac{T_2}{T_1}\quad p_2\text{ given}\tto T_2=T_1\frac{p_2}{p_1}}
+\entrow{Air \quad $T_2$ known}{$p$ fixed $\to c_p$\quad $V$ fixed $\to c_v$}{Q=mc(T_2-T_1)\qquad \Delta S=mc\ln\frac{T_2}{T_1}}
+\workrow{Water \quad $p_1,x_1\to T_2$}{$200\kp,\ 20\%\to400\cent$}{\A5\tto v_1,h_1\quad\A6\tto v_2,h_2,u_2\quad W_{12}=mp_1(v_2-v_1)\quad Q_{12}=m(h_2-h_1)}
+\workrow{Then pin \quad $p_3$ given}{$100\kp,\quad W_{23}=0$}{v_3=v_2\toS \A5(p_3)\tto x_3=\frac{v_3-v_f}{v_{fg}}\tto u_3\toS Q_{23}=m(u_3-u_2)}
+\titleline{2\quad Compressor or turbine}{\ft{a2}{A2}\quad\ft{b2}{B2}\quad\ft{a2x}{2x}\quad\ft{a2y}{2y}\quad\ft{a2z}{2z}\qquad Ideal $\eta=1$}
+\readrow{Air \quad $p_1,T_1,p_2$}{$80\to500\kp,\ 25\cent$}{T_{2s}=T_1\left(\frac{p_2}{p_1}\right)^{(k-1)/k}\quad(k=1.4)\qquad \text{compressor}\tto T_2=T_1+\frac{T_{2s}-T_1}{\eta_c}}
+\readrow{Actual steam states}{$3\mpa,400\cent\to100\cent$ sat.}{T>T_{\rm sat}\tto\A6(p,T)\tto h,s\qquad x=1\tto\A4(T)\tto h_g,s_g}
+\readrow{Turbine \quad $p_2,\eta_t$}{Unknown outlet}{s_{2s}=s_1\toS (p_2,s_1)\tto h_{2s}\toS h_2=h_1-\eta_t(h_1-h_{2s})}
+\flowrow{Diameter $D$, speed $C$}{$100\unit{mm}=0.10\unit m$}{\dot V=\frac{\pi D^2 C}{4}\toS \m=\frac{\dot V}{v}\quad\left(v_{\rm air}=\frac{RT}{p}\right)\qquad\Delta ke=\frac{C_2^2-C_1^2}{2000}}
+\workrow{Energy per kg}{$q>0$ in,\enspace $q<0$ out}{\Delta h=h_2-h_1\quad(\Delta h_{\rm air}=c_p\Delta T)\qquad q=\Delta h+\Delta ke-w_{\rm in}+w_{\rm out}}
+\workrow{Insulated \quad $q=0$}{Minimum power $\to\eta_c=1$}{\text{Compressor }w_{\rm in}=\Delta h+\Delta ke\qquad \text{turbine }w_{\rm out}=-\Delta h-\Delta ke}
+\flowrow{Motor or shaft power}{$400\kw$ in or $2700\kw$ out}{\W=\m w\quad\m=\frac{\W}{w}\qquad\Q=\m q=\m(\Delta h+\Delta ke)-\W_{\rm in}+\W_{\rm out}}
+\entrow{Boundary $T_b$}{$350\unit K$}{\Delta s_{\rm air}=c_p\ln\frac{T_2}{T_1}-R\ln\frac{p_2}{p_1}\qquad \gen=\Delta s-\frac{q}{T_b}\quad\G=\m\gen\ge0}
+\entrow{Heat loss,\enspace $s_2<s_1$}{Maximum $T_b$}{\G=0\toS T_{b,\max}=\frac{|\Q|}{\m(s_1-s_2)}}
+\newpage
+\beginpage{Refrigeration, heat exchangers and Rankine}{back}
+\titleline{3\quad R-134a \quad $h_3=88.61\kj$}{\ft{a3}{A3}\quad\ft{b3}{B3}\quad $1\,\mathrm{TR}=3.52\kw$\quad $1\xrightarrow{\rm comp}2\xrightarrow{\rm cond}3\xrightarrow{\rm valve}4\xrightarrow{\rm evap}1$}
+\readrow{Both $p,T$ pairs}{$(0.32,6),(1.4,75)$\enspace MPa, $^{\circ}$C}{\A{13}(p_1,T_1)\tto h_1,s_1\qquad\A{13}(p_2,T_2)\tto h_2,s_2}
+\readrow{Ideal, sat.\ 1 and 3}{$-10\cent$ vapour,\enspace $28\cent$ liquid}{\A{11}\tto h_1=h_g,\ s_1=s_g\quad p_2=p_{\rm sat}(T_3)\toS\A{13}(p_2,s_1)\tto h_2}
+\workrow{Valve \quad $h_4=h_3$}{$p_4=p_1,\quad p_2=p_3$}{q_L=h_1-h_4\quad w_c=h_2-h_1\quad q_H=h_2-h_3\quad x_4=\frac{h_4-h_f}{h_{fg}}\bigg|_{p_1}}
+\flowrow{Air \quad $p_a,\dot V_a,T_i,T_o$}{$0.42\unit{m^3/s},\ 20\to50\cent$}{\m_a=\frac{p_a\dot V_a}{R_aT_i}\toS \Q_H=\m_a c_{p,a}(T_o-T_i)\toS \m_r=\frac{\Q_H}{q_H}=\frac{\Q_L}{q_L}}
+\workrow{Refrigerant flow $\m_r$}{$5\unit{kg/min}\to5/60\unit{kg/s}$}{\W_c=\m_r w_c\quad\Q_L=\m_r q_L\quad\cop_R=\frac{q_L}{w_c}\quad\cop_{HP}=1+\cop_R}
+\entrow{Entropy by device}{$s_3\simeq s_f(T_3),\ \A{12}(p_1)\to s_4$}{\G=\m_r(s_{\rm out}-s_{\rm in})\quad\text{condenser add }\m_a c_{p,a}\ln\frac{T_o}{T_i}}
+\titleline{4\quad Heat exchanger or mixer}{\ft{a4}{A4}\quad\ft{b4}{B4}\qquad Insulated\quad $\Delta h$ in kJ/kg,\quad $\Delta s$ in kJ/(kg K)}
+\readrow{Air \quad $17\to52\cent$}{$p_1=p_2$}{\Delta h_a=325.31-290.16=35.15\qquad\Delta s_a=1.78249-1.66802=0.11447}
+\flowrow{Two outlets}{$3\to4$ hot,\enspace $1\to2$ air}{r=\frac{\m_s}{\m_a}=\frac{\Delta h_a}{h_3-h_4}\toS \frac{\G}{\m_a}=\Delta s_a+r(s_4-s_3)}
+\entrow{Steam \quad $g\to f$}{$100\kp,\quad\gen=\G/\m_a$}{r=\frac{35.15}{2258}\toS \gen=0.11447-6.0568r\quad \text{paddle}\tto w_{\rm in}=\Delta h_a,\ \gen=\Delta s_a}
+\flowrow{One outlet \quad $\m_1,\m_2$}{$4+0.5\unit{kg/s},\ 600\kp$}{\m_3=\m_1+\m_2\tto h_3=\frac{\m_1h_1+\m_2h_2}{\m_3}\tto (p_3,h_3)\tto T_3,s_3}
+\entrow{Mixer \quad $\dot S_{\rm gen}$}{$h_3<h_f\tto\A4$ at $h_f\simeq h_3$}{\G=\m_3s_3-\m_1s_1-\m_2s_2}
+\titleline{5\quad Simple Rankine \quad $v_1=v_f(T_1)$}{\ft{a5}{A5}\quad\ft{b5}{B5}\quad\ft{a5x}{5x}\quad $p_4=p_1,\ p_2=p_3$\quad $1\xrightarrow{\rm pump}2\xrightarrow{\rm boiler}3\xrightarrow{\rm turb}4\xrightarrow{\rm cond}1$}
+\workrow{Ideal pump \quad $T_1,p_1,p_2$}{$40\cent,\ 10\to5700\kp$}{\A4(T_1)\tto v_1=v_f,\ h_1\simeq h_f\tto w_p=v_1(p_2-p_1)\tto h_2=h_1+w_p}
+\readrow{Turbine \quad $p_3,T_3$}{$5.70\mpa,\ 580\cent$}{\A6\tto h_3,s_3,v_3\qquad \A5(p_4)\tto h_f,h_{fg},s_f,s_{fg}}
+\readrow{Wet exit \quad $s_{4s}=s_3$}{$p_4=10\kp,\ s_f\le s_3\le s_g$}{x_{4s}=\frac{s_3-s_f}{s_{fg}}\toS h_{4s}=h_f+x_{4s}h_{fg}}
+\workrow{Turbine efficiency}{$\eta_t=0.85$\enspace or ideal $1$}{w_t=\eta_t(h_3-h_{4s})\tto h_4=h_3-w_t\quad\text{wet}\tto x_4=\frac{h_4-h_f}{h_{fg}}}
+\workrow{Cycle efficiency}{Use K for Carnot}{\net=w_t-w_p\qquad \eta_{\rm th}=\frac{\net}{h_3-h_2}\qquad \eta_{\rm Carnot}=1-\frac{T_L}{T_H}}
+\flowrow{Turbine or net power}{$40\unit{MW}$ turbine,\enspace $20\unit{MW}$ net}{\m_s=\frac{\W_t}{w_t}\quad\text{or}\quad\frac{\W_{\rm net}}{\net}\qquad C_{\max}\tto D_{\min}=\sqrt{\frac{4\m_s v_3}{\pi C_{\max}}}}
+\workrow{Cooling water}{$20\to30\cent$}{\Q_{\rm in}=\m_s(h_3-h_2)\quad\Q_{\rm out}=\m_s(h_4-h_1)\quad\m_{\rm cw}=\frac{\Q_{\rm out}}{4.18(T_o-T_i)}}
+\par\vspace*{4pt}\end{document}

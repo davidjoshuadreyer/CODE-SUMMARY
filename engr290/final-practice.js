@@ -191,6 +191,7 @@
     const notation=renderNotation(q,id);
     const clue = variants[id] || hints[n-1][1];
     $('guideHeading').innerHTML = `<span>Hint ${n}</span> ${q.topic}`;
+    $('shortSheet').href = 'final-handcopy.pdf#page=' + (n <= 2 ? 1 : 2);
     $('clueText').innerHTML=clue;
     $('chance').textContent=estimates[n-1].cases[id][0]+'%';
     $('flowSteps').innerHTML = guides[id].map(({title,note,math,kind,table},i)=>{
