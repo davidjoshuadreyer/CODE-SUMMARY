@@ -22,6 +22,7 @@ const root = pathToFileURL(path.resolve(__dirname,'..') + '/').href;
     await page.goto(root+'index.html#course/engr290');
     const link = 'a[href="engr290/final-practice.html"]';
     await $(link).first().waitFor();
+    await $('a[href="engr290/final-practice.html#c1"]').first().waitFor();
     assert(await page.evaluate(()=>window.TESSELATE_CATALOG.resources.some(r=>r.url==='engr290/final-practice.html' && r.referenceIds.every(id=>window.TESSELATE_CATALOG.references.some(x=>x.id===id)))));
     await click(link);
     await $('#paper svg').waitFor();
@@ -51,14 +52,17 @@ const root = pathToFileURL(path.resolve(__dirname,'..') + '/').href;
     assert.equal(await $('#scratch').inputValue(),'');
     await click('#prev');
     assert.match(await $('#scratch').inputValue(),/45 kJ$/);
-    for (const paper of ['a','b']) {
+    for (const paper of ['a','b','c']) {
       await click('[data-set="'+paper+'"]');
-      if(paper==='b')assert.equal(await $('#scratch').inputValue(),'');
-      for(let n=1;n<=5;n++){
+      if(paper!=='a')assert.equal(await $('#scratch').inputValue(),'');
+      const size=paper==='c'?2:5;
+      assert.equal(await $('#numbers button').count(),size);
+      if(paper==='c')assert.equal(await $('#time').innerText(),'1:12:00');
+      for(let n=1;n<=size;n++){
         const id = paper+n;
         assert.equal(await $('#paper .prompt').count(),1);
         assert.equal(await $('#paper .marks').innerText(),'(20)');
-        assert.equal(await $('#paper .prompt li').count(),3);
+        assert.equal(await $('#paper .prompt li').count(),({c1:4,c2:2})[id]||3);
         assert.equal(await $('#paper figure svg').count(),1);
         assert.equal(await $('#solution').innerText(),'');
         assert(await $('#solution').isHidden());
@@ -66,7 +70,34 @@ const root = pathToFileURL(path.resolve(__dirname,'..') + '/').href;
         await capture('paper-'+id);
         if(process.env.SCREEN_DIR)await page.pdf({path:path.join(process.env.SCREEN_DIR,id+'.pdf'),preferCSSPageSize:true});
         await click('#tables');
-        assert(await $('#data table').first().isVisible());
+        assert(await $('#allData table').first().isVisible());
+        await click('#closeRows');
+        if(paper==='c'){
+          assert.match(await $('#guideHeading').innerText(),/hint 5/i);
+          assert.equal(await $('#shortSheet').getAttribute('href'),'final-paper-c.pdf');
+          assert.equal(await $('#question .station').count(),n===1?6:4);
+          await click('#openHint');
+          assert.equal(await $('.hint-case a').first().getAttribute('href'),'#'+id);
+          await click('#toggleChecks');
+          assert.match(await $('.hint-case').first().innerText(),n===1?/0.551 m/:/54.32%/);
+          await page.keyboard.press('Escape');
+          await click('#showEstimates');
+          assert.match(await $('#estimateGroups h3').first().innerText(),/^Q5/);
+          assert.equal(await $('#estimateGroups [aria-current]').getAttribute('href'),'#'+id);
+          await page.keyboard.press('Escape');
+          await click('#givenBlock [data-symbols]');
+          assert.match(await $('#symbolContent').innerText(),n===1?/ideal exhaust/i:/Carnot/);
+          await page.keyboard.press('Escape');
+          await click('#exam');
+          assert(await $('#givenBlock').isHidden());
+          assert.equal(await $('#rows table').count(),n===1?3:2);
+          await click('#guided');
+          await click('#notes');
+          assert.equal(await $('#scratch').inputValue(),'');
+          await $('#scratch').fill('Rankine '+n);
+          await page.reload();
+          assert.equal(await $('#scratch').inputValue(),'Rankine '+n);
+        }
         await click('#solve');
         assert(await $('#solution .katex').count()>=6);
         assert.equal(await $('.katex-error').count(),0);
@@ -77,14 +108,13 @@ const root = pathToFileURL(path.resolve(__dirname,'..') + '/').href;
           if(width===390 && id==='a1')await capture('small-solution');
         }
         await click('#solve');
-        await click('#tables');
         await page.setViewportSize({width:390,height:844});
         if(id==='a1'||id==='a5')await capture('mobile-'+id);
         await $('#done').check();
         await click('#next');
         await page.setViewportSize({width:1240,height:960});
       }
-      assert.match(await $('#summary h2').innerText(),/5 of 5 complete/);
+      assert.match(await $('#summary h2').innerText(),new RegExp(size+' of '+size+' complete'));
       assert(await $('#attempt').isHidden());
     }
     await click('#again');
@@ -111,6 +141,6 @@ const root = pathToFileURL(path.resolve(__dirname,'..') + '/').href;
     await page.reload();
     assert.match(await $('#notice').innerText(),/Time is up/);
     assert.deepEqual(errors,[]);
-    console.log('PASS ENGR 290 dashboard, 10 single-question pages and extra compressor, solutions, diagrams, tables, mobile widths, timing, saved work and reset.');
+    console.log('PASS ENGR 290 dashboard, 12 single-question pages and extra compressor, solutions, diagrams, tables, mobile widths, timing, saved work and reset.');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -91,12 +91,22 @@
       ['T_3','Turbine inlet temperature','500°C'], ['x_1','Saturated liquid at pump','0'],
       [m`\dot W_{\rm net}`,'Net plant power','20.0 MW','20 000 kW']
     ]],
+    c1: ['Pump 1 → 2 · Boiler 3 → 4 · Turbine 5 → 6 · Condenser 6 → 1. State 6s is the ideal exhaust.',
+      'Use saturated-liquid enthalpies at 40°C and 35°C. Neglect pump work for the assignment. Interpolate at 580°C for the turbine inlet.', [
+      ['p_1','Pump inlet','10 kPa'],['T_1','Pump inlet','40°C'],['p_2','Pump outlet','6 MPa','6000 kPa'],
+      ['p_3','Boiler inlet','5.9 MPa'],['T_3','Boiler inlet','35°C'],['p_4','Boiler outlet','5.8 MPa'],
+      ['T_4','Boiler outlet','600°C'],['p_5','Turbine inlet','5.7 MPa'],['T_5','Turbine inlet','580°C'],
+      ['p_6','Turbine exhaust','12 kPa'],[m`\dot W_t`,'Turbine power','40 MW','40 000 kW'],[m`\eta_t`,'Turbine efficiency','85%','0.85'],
+      [m`C_{\max}`,'Pipe speed limit','10 m/s'],[m`T_{\rm in}`,'Cooling water in','20°C'],[m`T_{\rm out}`,'Cooling water out','30°C'],
+      ['c_{p,w}','Water specific heat','4.18 kJ/(kg·K)']
+    ]],
     a5x: [rankine, 'Ideal pump and turbine. Use v₁ = v<sub>f</sub>(T₁). Ignore pressure drops and changes in speed and elevation.', [
       ['T_1','Pump inlet temperature','80°C','353.15 K'], ['x_1','Saturated liquid at pump','0'],
       ['p_2=p_3','High pressure','2.00 MPa','2000 kPa'], ['T_3','Turbine inlet temperature','500°C','773.15 K']
     ]]
   };
 
+  inputs.c2=inputs.a5x;
   // Reuse the same definitions in the short step keys, the full legend and print.
   const heat = 'kJ/(kg·K)', energy = 'kJ/kg', rate = 'kg/s', entropy = 'kW/K';
   const terms = {
@@ -135,6 +145,8 @@
     wi:[m`w_{\rm in}`,'Work input per kg',energy],
     wp:['w_p','Pump work in per kg',energy], wt:['w_t','Turbine work out per kg',energy], wn:[m`w_{\rm net}`,'Net work per kg',energy],
     x4s:['x_{4s}','Ideal exhaust quality','0–1'], h4s:['h_{4s}','Ideal exhaust enthalpy',energy],
+    x6s:['x_{6s}','Ideal exhaust quality','0–1'], h6s:['h_{6s}','Ideal exhaust enthalpy',energy],
+    qB:['q_B','Boiler heat added per kg',energy],
     et:[m`\eta_t`,'Turbine isentropic efficiency','0–1'], eth:[m`\eta_{\rm th}`,'Thermal efficiency','0–1'],
     e0:[m`\eta_0`,'Efficiency ignoring pump work','0–1'], eC:[m`\eta_{\rm Carnot}`,'Carnot efficiency limit','0–1'],
     Wt:[m`\dot W_t`,'Turbine power','kW or MW'], Wn:[m`\dot W_{\rm net}`,'Net plant power','kW or MW'],
@@ -161,6 +173,8 @@
     b4:['h s f T p','md h','Ts h f g',lookup+' T s h','Sg md s'],
     a5:[pump,lookup+' h v s T p',exit,'et eth wt wp h4s h x f fg','ms Wt Dmin Cmax v wt','mw ms cpw Tw h'],
     a5x:[pump,'s p h T','x eth wp h s f g fg','e0 eC T h'],
+    c1:['h T f p','qB h p',lookup+' h s v T','x6s h6s s h f g fg','et wt eth h6s h qB','ms Dmin Cmax Wt v wt','mw ms cpw Tw h','wp v eth p f T qB'],
+    c2:[pump,'s h p T','x eth wn qB wp h s f g fg','eC T eth'],
     b5:['s p h T',exit+' x wt',pump,'wn eth Wn ms wt wp h','Qin Qout ms h']
   };
   const inline = tex => katex.renderToString(tex,{displayMode:false,throwOnError:true});

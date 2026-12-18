@@ -54,7 +54,7 @@ if(physicsMidterm2)Object.assign(physicsMidterm2,{title:'Midterm 2 · Topic map 
 const thermoTopics = require('./engr290-thermodynamics.cjs');
 const thermoSources = [...new Set(thermoTopics.flatMap(t=>t.sources).concat('5506268'))];
 const thermoPages = {
- 'final-practice':['Written final · Papers A and B','Practice exam',['5523740','5506286','5506268','5506269','5506259','5506261','5506264'],'Two five-question papers with diagrams, property tables and worked solutions, one question at a time.'],
+ 'final-practice':['Written final · Papers A, B and C','Practice exam',['5523740','5506286','5506268','5506269','5506259','5506261','5506264'],'Papers A and B each have five exam questions. Paper C pairs two Rankine cycles with diagrams, property tables and worked solutions.'],
  'final':['Thermodynamics final review','Study notes',[...thermoSources,'5506267','final-timetable'],'Equations, worked examples and readings for the second half.'],
  'exam':['Thermodynamics · Multiple-choice review','Practice exam',thermoSources,'Timed thermodynamics practice across six topics.'],
  'thermodynamics-quiz':['Thermodynamics topic quiz','Quiz',thermoSources,'Choose a topic and check answers as you go.'],

@@ -1,14 +1,15 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const count = 5, maxTime = 3 * 3600 * 1000;
+  const papers = ['a','b','c'];
+  const count = paper => window.writtenFinal[paper].length;
   const key = 'tesselate.engr290.written-final.v1';
-  const fresh = () => ({ page: 1, done: [], notes: {}, remaining: maxTime, started: null });
-  const state = {a: fresh(), b: fresh(), paper: 'a'};
+  const fresh = paper => ({ page: 1, done: [], notes: {}, remaining: count(paper)*36*60*1000, started: null });
+  const state = {a: fresh('a'), b: fresh('b'), c: fresh('c'), paper: 'a'};
   let canSave = true;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && saved.a && saved.b && ['a','b'].includes(saved.paper)) Object.assign(state, saved);
+    if (saved && saved.a && saved.b && papers.includes(saved.paper)) Object.assign(state, saved);
   } catch { canSave = false; }
   const current = () => state[state.paper];
   const drills = window.writtenFinal.neighbours;
@@ -18,6 +19,12 @@
   const item = () => isExtra() ? drills[extraId()] : window.writtenFinal[state.paper][current().page-1];
   const noteKey = () => isExtra() ? current().page + suffix() : current().page;
   const paperName = () => 'Paper ' + state.paper.toUpperCase();
+  const total = () => count(state.paper);
+  const progress = () => paperName() + ' · ' + current().done.length + ' of ' + total() + ' complete';
+  // Both Paper C pages use the Q5 clue regardless of their position in the paper.
+  const hintNumber = () => item().hint || current().page;
+  const idForQuestion = () => state.paper + noteKey();
+  const setupId = () => item().setup || idForQuestion();
   const save = () => {
     try { localStorage.setItem(key, JSON.stringify(state)); }
     catch { canSave = false; }
@@ -35,7 +42,8 @@
     const time = Math.floor(secs/3600) + ':' + mmss(Math.floor(secs/60)) + ':' + mmss(secs);
     $('time').textContent = time;
     $('play').textContent = p.started ? 'Ⅱ' : '▷';
-    $('clock').disabled = !ms || p.page > count;
+    $('clock').disabled = !ms || p.page > total();
+    $('clock').title = 'Start or pause the ' + total()*36 + '-minute timer';
     $('clock').setAttribute('aria-label', (p.started ? 'Pause' : 'Start') + ' timer, ' + time + ' remaining');
     $('clock').classList.toggle('running-clock', !!p.started);
     const notice = !ms ? 'Time is up. Your work is still here for review.' : '';
@@ -55,23 +63,25 @@
   function nav() {
     const p = current();
     document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === state.paper));
-    $('numbers').innerHTML = Array.from({length: count}, (_,i) => {
+    $('numbers').innerHTML = Array.from({length: total()}, (_,i) => {
       const n = i + 1, done = p.done.includes(n);
-      return `<button data-page="${n}" aria-label="Question ${n}${done?', complete':''}" ${p.page === n ? 'aria-current="step"' : ''} class="${done?'done':''}">${n}</button>`;
+      const origin = window.writtenFinal[state.paper][i].origin;
+      return `<button data-page="${n}" ${origin?`title="${origin}"`:''} aria-label="Question ${n}${origin?', '+origin:''}${done?', complete':''}" ${p.page === n ? 'aria-current="step"' : ''} class="${done?'done':''}">${n}</button>`;
     }).join('');
-    $('progress').textContent = paperName() + ' · ' + p.done.length + ' of 5 complete';
+    $('progress').textContent = progress();
     $('done').checked = p.done.includes(p.page);
   }
   const {guides, hints, variants, blend, estimates} = window.finalGuide;
-  const idForQuestion = () => state.paper + noteKey();
   $('showEstimates').onclick = () => {
-    const here = idForQuestion();
+    const here = setupId();
     const groups = estimates.map(({cases,why},i)=>{
       let other = 100;
       const links = Object.entries(cases).map(([key,[chance,label]])=>{
         other -= chance;
-        const code = key.length > 2 ? key.slice(1) : key.toUpperCase();
-        return `<a href="#${key}" ${key===here?'aria-current="page"':''}>
+        const match = state.paper==='c' ? window.writtenFinal.c.findIndex(q=>q.setup===key) : -1;
+        const target = match<0 ? key : 'c'+(match+1);
+        const code = target.length > 2 ? target.slice(1) : target.toUpperCase();
+        return `<a href="#${target}" ${key===here?'aria-current="page"':''}>
           <strong>${code}</strong><span>${label}</span><b>${chance}%</b>
         </a>`;
       }).join('');
@@ -81,7 +91,7 @@
       </section>`;
     });
     // Put this question's alternatives and evidence first on narrow screens too.
-    const [active] = groups.splice(current().page-1,1);
+    const [active] = groups.splice(hintNumber()-1,1);
     $('estimateGroups').innerHTML = active + groups.join('');
     $('estimates').showModal();
     $('estimates').scrollTop = 0;
@@ -154,7 +164,7 @@
     $('mobileGuide').hidden = exam;
     $('alternate').hidden = exam || !$('alternate').querySelector('a');
     $('reference').classList.toggle('tables-only',exam);
-    $('interpolate').hidden = exam || !['a3','a5','b3','b4'].includes(idForQuestion());
+    $('interpolate').hidden = exam || !['a3','a5','b3','b4','c1'].includes(idForQuestion());
     if (exam) {
       $('rows').innerHTML = item().tables.map(t=>tableHtml(t,true)).join('');
       [...$('rows').children].forEach((prop,i)=>prop.querySelector('h3').textContent = item().tables[i][0]);
@@ -192,14 +202,20 @@
     $('toggleChecks').textContent=show?'Hide checks':'Show checks';
   }
   function showHint(twistsOnly) {
-    const n = current().page;
+    const n = hintNumber();
     $('hintTitle').textContent=twistsOnly?'If the unknown changes':'Steps to copy';
     $('hintIntro').hidden=$('allHints').hidden=twistsOnly;
     $('twistIntro').hidden=$('twistPdf').hidden=!twistsOnly;
     if (twistsOnly) {
       $('hintBody').innerHTML=window.finalByHint.renderTwists(n);
     } else {
-      $('hintBody').innerHTML=window.finalByHint.render(n,true);
+      const paperC = state.paper === 'c';
+      $('hintIntro').textContent = paperC
+        ? 'C1 follows all six assignment states. C2 uses the four states of an ideal cycle. Copy the row that matches your givens.'
+        : 'Blue marks the D2L clue. A and B are practice examples. Choose the matching setup and substitute your numbers.';
+      $('allHints').href = paperC ? 'final-paper-c.pdf' : 'final-by-hint.pdf?v=twists-1';
+      $('allHints').textContent = paperC ? 'Paper C hints · PDF ↗' : 'All five hints · PDF ↗';
+      $('hintBody').innerHTML=window.finalByHint.render(n,true,paperC);
       // Keep practice links in this tab and show the current example first.
       for (const a of $('hintBody').querySelectorAll('a')) a.href=a.hash;
       const match = $('hintBody').querySelector(`a[href="#${idForQuestion()}"]`);
@@ -214,14 +230,15 @@
   $('toggleChecks').onclick=()=>setChecks($('hintSheet').classList.contains('hide-checks'));
   $('hintBody').onclick=e=>{ if(e.target.closest('a')) $('hintSheet').close(); };
   function renderGuide(q) {
-    const n = current().page, id=idForQuestion();
+    const n = hintNumber(), id=idForQuestion();
     const notation=renderNotation(q,id);
     const clue = variants[id] || hints[n-1][1];
     $('guideHeading').innerHTML = `<span>Hint ${n}</span> ${q.topic}`;
     $('openTwists').hidden = state.paper !== 'a' || isExtra();
-    $('shortSheet').href = 'final-by-hint.pdf?v=twists-1#page=' + (n <= 2 ? 1 : 2);
+    $('shortSheet').href = state.paper === 'c' ? 'final-paper-c.pdf' : 'final-by-hint.pdf?v=twists-1#page=' + (n <= 2 ? 1 : 2);
+    $('shortSheet').title = state.paper === 'c' ? 'Paper C · Two worked Rankine cycles' : 'Five worked hints plus Paper A twists on page 3';
     $('clueText').innerHTML=clue;
-    $('chance').textContent=estimates[n-1].cases[id][0]+'%';
+    $('chance').textContent=estimates[n-1].cases[setupId()][0]+'%';
     $('flowSteps').innerHTML = guides[id].map(({title,note,math,kind,table},i)=>{
       const t=q.tables[table], label=q.tables.length>1 ? labels(t)[0] : '';
       return `<section class="guide-step ${kind}"><button data-step="${i}" aria-controls="step-${i}">
@@ -292,9 +309,9 @@
     const p = current();
     pause();
     const done = p.done.length;
-    const other = state.paper === 'a' ? 'b' : 'a';
-    $('summary').innerHTML = `<h2>${paperName()} · ${done} of 5 complete</h2>
-      <p>${done===count ? 'Every question is marked complete. Select one to check your work.' : 'Select a question to revisit it. Your work is saved here on this device.'}</p>
+    const other = papers[(papers.indexOf(state.paper)+1)%papers.length];
+    $('summary').innerHTML = `<h2>${progress()}</h2>
+      <p>${done===total() ? 'Every question is marked complete. Select one to check your work.' : 'Select a question to revisit it. Your work is saved here on this device.'}</p>
       <ul>${window.writtenFinal[state.paper].map((q,i)=> `<li><button data-page="${i+1}">${i+1}. ${q.topic}</button><span>${p.done.includes(i+1)?'✓ Complete':'Open'}</span></li>`).join('')}</ul>
       <div class="split"><button id="again">Restart ${paperName()}</button><button id="other" class="primary">Open Paper ${other.toUpperCase()} →</button></div>`;
     $('again').onclick = confirmReset;
@@ -302,7 +319,7 @@
   }
   function draw(focus) {
     const p = current(), n = p.page;
-    const end = n > count;
+    const end = n > total();
     if ($('symbols').open) $('symbols').close();
     if ($('hintSheet').open) $('hintSheet').close();
     if ($('estimates').open) $('estimates').close();
@@ -317,23 +334,31 @@
     if (end) showSummary();
     else {
       const q = item();
-      $('qtitle').textContent = isExtra() ? 'Paper A · Extra question ' + noteKey() : paperName() + ' · Question ' + n + ' of 5';
-      $('question').innerHTML = `<div class="prompt"><span>${n}.</span><div><p>${q.stem}</p>
+      $('qtitle').textContent = isExtra() ? 'Paper A · Extra question ' + noteKey() : paperName() + ' · Question ' + n + ' of ' + total();
+      const caption = q.origin ? `<div class="paper-origin"><strong>Paper C · Rankine cycle</strong><span>${q.origin}</span></div>` : '';
+      const figure = window.finalFigure(q.figure);
+      $('question').innerHTML = caption + `<div class="prompt"><span>${n}.</span><div><p>${q.stem}</p>
         <ol>${q.parts.map(part => `<li>${part}</li>`).join('')}</ol>
         ${q.given ? `<p class="givens">${q.given}</p>` : ''}</div></div>
         <strong class="marks">(20)</strong>
-        <section id="givenBlock" aria-labelledby="givenHeading" hidden></section>
-        ${window.finalFigure(q.figure)}`;
-      $('page').textContent = isExtra() ? 'Extra ' + noteKey() : n + ' of 5';
+        ${q.origin?figure:''}<section id="givenBlock" aria-labelledby="givenHeading" hidden></section>
+        ${q.origin?'':figure}`;
+      $('page').textContent = isExtra() ? 'Extra ' + noteKey() : n + ' of ' + total();
       const related = Object.keys(drills).filter(k=>k.startsWith(state.paper+n) && k !== idForQuestion());
       $('alternate').hidden = state.exam || !related.length;
       $('alternate').innerHTML = '<strong>Extra practice</strong>' + related.map(k=>
         `<a href="#${k}">${drills[k].topic} →</a>`).join('');
+      if (hintNumber() === 5) {
+        const links = state.paper === 'c'
+          ? [['a5','Paper A · simplified cycle'],['a5x','Extra 5x · pump comparison'],['b5','Paper B · net power']]
+          : [['c1','Paper C · Assignment 4 Q2'],['c2','Paper C · Potter & Scott 6.2']];
+        $('alternate').innerHTML += links.map(([k,title])=>`<a href="#${k}">${title} →</a>`).join('');
+      }
       $('done').parentElement.hidden = !!isExtra();
       $('scratch').value = p.notes[noteKey()] || '';
       $('prev').textContent = isExtra() ? '← Back to A' + n : '← Previous';
       $('prev').disabled = n === 1 && !isExtra();
-      $('next').textContent = n === count ? 'Review paper →' : 'Next question →';
+      $('next').textContent = n === total() ? 'Review paper →' : 'Next question →';
       renderGuide(q);
     }
     document.title = (end ? 'Summary' : isExtra() ? 'Extra question' : 'Question '+n) + ' · ' + paperName() + ' · ENGR 290 practice';
@@ -352,11 +377,11 @@
     draw(!replace);
   }
   function changePaper(set) {
-    if (state.paper !== set) navigate(set,Math.min(state[set].page,count));
+    if (state.paper !== set) navigate(set,Math.min(state[set].page,count(set)), false, state[set].extra);
   }
   function locationState() {
-    const match = location.hash.match(/^#([ab])([1-6])([xyz]?)$/);
-    if (match) {
+    const match = location.hash.match(/^#([abc])([1-9])([xyz]?)$/);
+    if (match && Number(match[2]) <= count(match[1])+1 && (!match[3] || Object.hasOwn(drills,match[0].slice(1)))) {
       if (match[1] !== state.paper) pause();
       state.paper = match[1]; current().page = Number(match[2]); current().extra = match[3] || false;
     }
@@ -387,7 +412,7 @@
   $('reset').onclick = confirmReset;
   $('confirm').onclose = () => {
     if ($('confirm').returnValue !== 'reset') return;
-    state[state.paper] = fresh(); navigate(state.paper,1);
+    state[state.paper] = fresh(state.paper); navigate(state.paper,1);
   };
   locationState();
   navigate(state.paper,current().page,true,suffix());

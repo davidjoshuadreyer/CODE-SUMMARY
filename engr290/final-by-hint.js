@@ -87,6 +87,30 @@
       ]
     }
   ];
+  // These Q5 exercises use distinct state numbering. Keep them on their own
+  // sheet so the six-state boiler and turbine do not get mixed up with A5.
+  const rankineCases = [
+    ['c1','Assignment 4 Q2 · six states',t`\dot W_t=40\ \mathrm{MW}\quad \eta_t=0.85\quad C_{\max}=10\ \mathrm{m/s}`,[
+      ['A-4 · liquid',t`h_1\simeq h_f(40^\circ\mathrm C),\quad h_3\simeq h_f(35^\circ\mathrm C)`,'167.57 · 146.68 kJ/kg'],
+      ['A-6 · boiler',t`h_4=3666.5+0.8(3658.4-3666.5),\quad q_B=h_4-h_3`,'3660.02 · 3513.34 kJ/kg'],
+      ['A-6 · 580°C',t`\begin{aligned}f_{5\,\rm MPa}&=\tfrac{580-500}{600-500},\quad f_{6\,\rm MPa}=\tfrac{580-550}{600-550}\\y_5&=0.3y_{5\,\rm MPa}+0.7y_{6\,\rm MPa}\quad (h,s,v)\end{aligned}`,'h₅ = 3613.884\ns₅ = 7.139188\nv₅ = 0.0674876'],
+      ['A-5 · 12 kPa',t`y_{12}=y_{10}+0.4(y_{15}-y_{10})\quad (s_f,s_{fg},h_f,h_{fg})`,'0.69154 · 7.40198\n205.474 · 2384.92'],
+      ['Ideal exhaust',t`x_{6s}=\frac{s_5-0.69154}{7.40198},\quad h_{6s}=205.474+2384.92x_{6s}`,'0.87107 · 2282.91 kJ/kg'],
+      ['Actual exhaust',t`w_t=0.85(h_5-h_{6s}),\quad h_6=h_5-w_t`,'1131.33 · 2482.55 kJ/kg'],
+      ['(a) Efficiency',t`\eta_{\rm th}\simeq w_t/q_B\quad (w_p\simeq0)`,'32.20%'],
+      ['(b–c) Pipe',t`\dot m_s=\frac{40\,000}{w_t},\qquad D_{\min}=\sqrt{\frac{4\dot m_s v_5}{\pi(10)}}`,'35.36 kg/s · 0.551 m'],
+      ['(d) Cooling',t`\dot m_{\rm cw}=\frac{\dot m_s(h_6-h_1)}{4.18(30-20)}`,'1958 kg/s'],
+      ['If pump counts',t`w_p=0.001008(6000-10),\quad\eta_{\rm th}=\frac{w_t-w_p}{q_B}`,'6.038 kJ/kg · 32.03%']
+    ]],
+    ['c2','Potter & Scott 6.2 · four states',t`80^\circ\mathrm C\quad\to\quad 2\ \mathrm{MPa},\,500^\circ\mathrm C`,[
+      ['A-4 · 80°C',t`p_1=p_4=p_{\rm sat},\quad h_1=h_f,\quad v_1=v_f`,'47.39 kPa · 334.91 kJ/kg\n0.001029 m³/kg'],
+      ['Pump',t`w_p=0.001029(2000-47.39),\quad h_2=334.91+w_p`,'2.009 · 336.919 kJ/kg'],
+      ['A-6 · inlet',t`2\ \mathrm{MPa},\,500^\circ\mathrm C\to h_3,\,s_3,\quad s_4=s_3`,'h₃ = 3467.6 · s₃ = 7.4317'],
+      ['A-4 · exhaust',t`x_4=\frac{s_3-1.0753}{6.5369},\quad h_4=334.91+2308.8x_4`,'0.97239 · 2579.96 kJ/kg'],
+      ['(a) Rankine',t`\eta_{\rm th}=\frac{h_3-h_4-w_p}{h_3-h_2}`,'28.29%'],
+      ['(b) Carnot',t`\eta_{\rm Carnot}=1-\frac{80+273.15}{500+273.15}`,'54.32% · 26.03 points higher']
+    ]]
+  ];
   const math = tex => katex.renderToString('\\displaystyle '+tex,{throwOnError:true});
   // New givens are independent examples. Keep the other Paper A conditions
   // unless a row explicitly changes one (e.g. removing the insulation).
@@ -160,8 +184,9 @@
     </section>`;
   }
 
-  function render(n, includeTwists = false) {
-    const {name,clue,start,cases}=hints[n-1];
+  function render(n, includeTwists = false, paperC = false) {
+    const {name,clue,start}=hints[n-1];
+    const cases=paperC ? rankineCases : hints[n-1].cases;
     return `<section class="hint-copy" aria-label="Hint ${n}">
       <div class="hint-top">
         <h3><span>Hint ${n}</span>${name}</h3>

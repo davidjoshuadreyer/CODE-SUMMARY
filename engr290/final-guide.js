@@ -184,6 +184,37 @@
         m`\dot Q_{\rm in}=\dot m_s(h_3-h_2),\quad\dot Q_{\rm out}=\dot m_s(h_4-h_1)`)
     ]
   };
+  guides.c1 = [
+    read(0,'(a) Look up the liquid states','Use 40°C at the pump and 35°C at the boiler. The assignment neglects pump work. Keep the 6 MPa pump discharge for the exam variation.',
+      m`h_1\simeq h_f(40^\circ\mathrm C),\quad h_3\simeq h_f(35^\circ\mathrm C)`),
+    read(2,'(a) Calculate boiler heat','At 600°C, interpolate h between 5 and 6 MPa for the 5.8 MPa boiler outlet. The turbine inlet is a different state.',
+      m`h_4=h_{5\,\rm MPa}+0.8(h_{6\,\rm MPa}-h_{5\,\rm MPa})`,
+      m`q_B=h_4-h_3`),
+    read(2,'(a) Interpolate at the turbine inlet','Find h, s and v at 580°C for each pressure. Then move 70% of the way from 5 to 6 MPa.',
+      m`f_{5\,\rm MPa}=\frac{580-500}{600-500},\quad f_{6\,\rm MPa}=\frac{580-550}{600-550}`,
+      m`y_5=y_{5\,\rm MPa}+0.7(y_{6\,\rm MPa}-y_{5\,\rm MPa})`),
+    energy(1,'(a) Find the ideal exhaust','At 12 kPa, interpolate 40% of the way from 10 to 15 kPa for each saturation property. Use s₆ₛ = s₅.',
+      m`x_{6s}=\frac{s_5-s_f}{s_{fg}},\quad h_{6s}=h_f+x_{6s}h_{fg}`),
+    energy(1,'(a) Apply the 85% efficiency','Multiply the ideal drop by the turbine efficiency. Keep the actual exit enthalpy for part (d).',
+      m`w_t=0.85(h_5-h_{6s}),\quad h_6=h_5-w_t`,
+      m`\eta_{\rm th}\simeq w_t/q_B`),
+    flow(2,'(b–c) Find steam flow and diameter','Use the turbine power in kW. Match the inlet specific volume to the 10 m/s limit.',
+      m`\dot m_s=\frac{40\,000}{w_t},\qquad D_{\min}=\sqrt{\frac{4\dot m_s v_5}{\pi C_{\max}}}`),
+    check(0,'(d) Balance the condenser','The steam stream runs from 6 to 1. Use the cooling water temperature rise of 10°C.',
+      m`\dot m_{\rm cw}=\frac{\dot m_s(h_6-h_1)}{4.18(30-20)}`),
+    check(0,'If the exam includes pump work','Read v₁ at 40°C. Use the pressure just after the pump and the same boiler heat.',
+      m`w_p=v_1(6000-10),\quad \eta_{\rm th}=\frac{w_t-w_p}{q_B}`)
+  ];
+  guides.c2 = [
+    read(0,'(a) Use the 80°C row','Read p₁, v₁ and h₁ from A-4. The ideal pump raises the pressure to 2000 kPa.',pump),
+    read(1,'(a) Locate the turbine inlet','Read h₃ and s₃ at 2 MPa and 500°C. The ideal turbine maintains constant entropy.',
+      m`s_4=s_3,\qquad p_4=p_1`),
+    energy(0,'(a) Find the exhaust and efficiency','Return to the 80°C row. Use the mixture quality to get h₄ and subtract the pump work.',
+      m`x_4=\frac{s_3-s_f}{s_{fg}},\quad h_4=h_f+x_4h_{fg}`,
+      m`w_{\rm net}=h_3-h_4-w_p,\quad \eta_{\rm th}=\frac{w_{\rm net}}{h_3-h_2}`),
+    check(0,'(b) Compare with Carnot','Use kelvin. Subtract the Rankine percentage from the Carnot percentage to compare.',
+      m`\eta_{\rm Carnot}=1-\frac{80+273.15}{500+273.15}`)
+  ];
   window.finalGuide = {
     guides, blend,
     hints: [
@@ -213,11 +244,13 @@
         why:'All four air properties match 290 K and 325 K. A published steam-to-air problem uses both temperatures. B4 has no air stream. The heat source and the paddle-wheel comparison are still guesses.'
       },
       {
-        cases: {a5:[50,'Subcooled pump inlet'], a5x:[15,'Ideal cycle, 80°C inlet'], b5:[10,'Ideal cycle, net power']},
-        why:'The instruction to use v₁ = v<sub>f</sub> at T₁ is especially useful for subcooled water, as in Assignment 4 Q2. Both ideal cases also allow that lookup. The clue leaves the turbine efficiency and pipe sizing open.'
+        cases: {a5:[35,'Subcooled pump inlet'], a5x:[35,'Ideal cycle, 80°C inlet'], b5:[10,'Ideal cycle, net power']},
+        why:'The v₁ = v<sub>f</sub>(T₁) clue fits both a subcooled inlet and a saturated liquid at a given temperature. Paper C practises the same two setups as A5 and 5x. Their estimates refer to the setup, including variations.'
       }
     ],
     variants: {
+      c1:'Boiler 3–4 · turbine 5–6 · condenser 6–1. For the final’s pump hint use v₁ ≈ v<sub>f</sub>(40°C).',
+      c2:'Four states. Saturated liquid at 80°C fixes both the low pressure and v₁. The final’s pump hint applies directly.',
       b1:'Heat at constant pressure, then pin the piston. The second process starts where the first one ends.',
       b2:'Heat can cross the turbine casing. Use its surface temperature in the entropy balance.',
       b4:'Mixing alternative. The two inlets join at one outlet. The supplied air values apply to Paper A.',

@@ -9,7 +9,7 @@ const thermoTopics = require('./engr290-thermodynamics.cjs');
 const thermoLessons = thermoTopics.map(t=>({title:t.title,url:'engr290/final.html#'+t.id,summary:t.text.split('. ')[0]+'.'}));
 // Keep the existing materials topic IDs so saved reviews still open their original lessons.
 add('engr290',[...materialsLessons,...thermoLessons],'The final covers second-half thermodynamics. Review Assignments 3 and 4 and the posted lectures.',[
-  {title:'Written final · Papers A and B',url:'engr290/final-practice.html',summary:'Five written questions per paper. Practise one at a time with diagrams, property tables and worked solutions.'},
+  {title:'Written final · Papers A, B and C',url:'engr290/final-practice.html',summary:'Papers A and B each have five exam questions. Paper C pairs two Rankine cycles with diagrams, property tables and worked solutions.'},
   {title:'Thermodynamics final review',url:'engr290/final.html',summary:'Six core topics with equations and examples, plus supplemental psychrometrics.'},
   {title:'Thermodynamics · Multiple-choice review',url:'engr290/exam.html',summary:'A timed 12-question sample from six thermodynamics topics.'},
   {title:'Thermodynamics topic quiz',url:'engr290/thermodynamics-quiz.html',summary:'Check each answer and return to its worked example.'},

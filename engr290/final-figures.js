@@ -78,6 +78,25 @@
       label(235,138,ideal?'Ideal turbine':'ηₜ = 85%')+label(235,237,temperature?'80°C at pump inlet':'10 kPa')+
       label(235,18,temperature?'Heat in':ideal?'20 MW net':'40 MW at turbine','small'));
   }
+  function sixStatePlant() {
+    const point = (x,y,n) => `<circle class="state-dot" cx="${x}" cy="${y}" r="10.5"/>`+state(x,y+5,n);
+    return frame('Assignment 4 steam loop. State 1 is 10 kPa and 40°C. The pump discharges at 6 MPa at 2. The boiler receives water at 5.9 MPa and 35°C at 3 and delivers steam at 5.8 MPa and 600°C at 4. At 5 the turbine receives steam at 5.7 MPa and 580°C. It exhausts at 12 kPa at 6. Cooling water flows from 20°C to 30°C.',290,
+      box(24,37,122,52,'Boiler')+
+      '<circle class="device" cx="184" cy="221" r="36"/>'+label(184,227,'Pump')+
+      path('M393 73L489 43V146L393 116Z','device')+label(440,100,'Turbine')+
+      box(352,184,148,74,'Condenser')+
+      arrow('M352 221H221')+arrow('M148 221H85V90')+
+      arrow('M146 63H355V94H392')+arrow('M443 132V183')+
+      arrow('M489 94H591')+label(542,82,'40 MW')+label(542,119,'ηₜ = 85%','small')+
+      arrow('M586 201H501')+arrow('M500 240H586')+
+      label(549,190,'20°C')+label(549,263,'30°C')+label(547,224,'Water','small')+
+      point(283,221,1)+label(284,202,'10 kPa')+label(283,249,'40°C')+
+      point(115,221,2)+label(109,249,'6 MPa')+
+      point(85,149,3)+label(105,145,'5.9 MPa','','start')+label(105,167,'35°C','','start')+
+      point(211,63,4)+label(211,40,'5.8 MPa')+label(211,94,'600°C')+
+      point(355,63,5)+label(355,21,'5.7 MPa')+label(355,42,'580°C')+
+      point(443,159,6)+label(422,164,'12 kPa','','end'),610);
+  }
   function pv() {
     return frame('Pressure stays at 200 kPa as volume rises from 0.178 to 1.549 cubic metres per kilogram. At fixed volume pressure then falls to 100 kPa.',236,
       arrow('M64 184V16') + arrow('M64 184H438') +
@@ -104,6 +123,6 @@
       label(233,107,'Air at 100°C')+label(233,132,'800 kPa')+label(233,156,'8000 cm³')+label(233,205,'Initial state','small'));
   }
   const drawings = {pv,fixed:lockedCylinder,tempPlant:()=>plant(true,true),massCompressor:()=>adjacentCompressor(false),steamCompressor:()=>adjacentCompressor(true),air:()=>piston(false),steam:()=>piston(true),compressor:()=>machine(false),turbine:()=>machine(true),extra:()=>machine(false,true),
-    heatPump:()=>cooling(true),fridge:()=>cooling(false), exchanger, mixer, plant:()=>plant(false), ideal:()=>plant(true)};
+    heatPump:()=>cooling(true),fridge:()=>cooling(false), exchanger, mixer, sixStatePlant, plant:()=>plant(false), ideal:()=>plant(true)};
   window.finalFigure = name => drawings[name]();
 })();

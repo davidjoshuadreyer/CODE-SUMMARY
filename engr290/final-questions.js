@@ -1,4 +1,4 @@
-// All questions are original practice variants. The table values follow the December handout.
+// Practice questions and source-based exercises use the December handout's tables.
 (() => {
   const m = String.raw;
   const link = (url,label) => `<a href="${url}" target="_blank" rel="noopener">${label} ↗</a>`;
@@ -475,5 +475,90 @@
       source:book(4,1,'9.2','9.1')+' This version includes pump work so you can practise the specific-volume hint.'
     }
   };
-  window.writtenFinal = {a,b,extra,neighbours};
+  // Both C questions practise final Q5. Preserve the six state numbers in the
+  // assignment and the four numbers in the ideal cycle, including in the guides.
+  const c = [
+    {
+      topic:'Assignment 4 · Q2', origin:'Assignment 4, Question 2', figure:'sixStatePlant',
+      hint:5, setup:'a5',
+      stem:'The steam turbine in the Rankine cycle shown delivers 40 MW with an isentropic efficiency of 85%. Cooling water enters the condenser at 20°C and leaves at 30°C. Use the pressures and temperatures marked on the diagram.',
+      parts:[
+        'Calculate the thermal efficiency of the cycle.',
+        'Find the mass flow rate of steam.',
+        'Determine the minimum inside diameter of the turbine inlet pipe for a maximum steam speed of 10 m/s.',
+        'Find the mass flow rate of cooling water through the condenser.'
+      ],
+      given:'Use c<sub>p,w</sub> = 4.18 kJ/(kg·K). Follow the assignment convention of neglecting pump work and using saturated-liquid enthalpies at the stated liquid temperatures. Interpolate the turbine inlet properties at 580°C.',
+      tables:[
+        [liquid[0],liquid[1],['35','0.001006','146.68','0.5053'],liquid[2]],
+        [sat[0],sat[1],sat[2],['15','53.97','0.001014','225.94','2373.1','0.7549','7.2536']],
+        hot
+      ],
+      steps:[
+        ['(a) Keep the boiler and turbine inlets separate','A-4 gives the liquid enthalpies at the pump inlet (1) and boiler inlet (3). At the boiler outlet (4), interpolate in A-6 at 600°C from 5 to 6 MPa.',
+          m`h_1\simeq h_f(40^\circ\mathrm C)=167.57,\qquad h_3\simeq h_f(35^\circ\mathrm C)=146.68`,
+          m`h_4=3666.5+0.8(3658.4-3666.5)=3660.02`,
+          m`q_B=h_4-h_3=3513.34\ \mathrm{kJ/kg}`],
+        ['Find the turbine inlet at 5.7 MPa and 580°C','For h, s and v, interpolate to 580°C within each A-6 pressure block. The lower temperature row is 500°C at 5 MPa and 550°C at 6 MPa.',
+          m`f_{5\,\rm MPa}=\frac{580-500}{600-500}=0.8,\quad f_{6\,\rm MPa}=\frac{580-550}{600-550}=0.6`,
+          m`h_{5\,\rm MPa}=3433.8+0.8(3666.5-3433.8)=3619.96`,
+          m`h_{6\,\rm MPa}=3540.6+0.6(3658.4-3540.6)=3611.28`,
+          m`h_5=3619.96+0.7(3611.28-3619.96)=3613.884\ \mathrm{kJ/kg}`,
+          m`s_5=7.20230+0.7(7.11214-7.20230)=7.139188\ \mathrm{kJ/(kg{\cdot}K)}`,
+          m`v_5=0.076666+0.7(0.063554-0.076666)=0.0674876\ \mathrm{m^3/kg}`],
+        ['Find the ideal turbine exhaust at 12 kPa','Use the turbine outlet pressure at 6. The 10 kPa label is downstream at the pump. Apply the same A-5 fraction to all four saturation properties.',
+          m`f=\frac{12-10}{15-10}=0.4,\qquad s_{6s}=s_5`,
+          m`s_f=0.69154,\quad s_{fg}=7.40198,\quad h_f=205.474,\quad h_{fg}=2384.92`,
+          m`x_{6s}=\frac{7.139188-0.69154}{7.40198}=0.871071`,
+          m`h_{6s}=205.474+x_{6s}(2384.92)=2282.91\ \mathrm{kJ/kg}`],
+        ['Apply the turbine efficiency','The actual turbine delivers 85% of the ideal enthalpy drop. The assignment neglects pump work when calculating cycle efficiency.',
+          m`w_t=0.85(h_5-h_{6s})=1131.33\ \mathrm{kJ/kg}`,
+          m`h_6=h_5-w_t=2482.55\ \mathrm{kJ/kg}`,
+          m`\eta_{\rm th}\simeq\frac{w_t}{q_B}=\frac{1131.33}{3513.34}=\boxed{32.20\%}`],
+        ['(b) Steam flow','The 40 MW label is on the turbine shaft. Divide the power in kW by the specific turbine work.',
+          m`\dot m_s=\frac{\dot W_t}{w_t}=\frac{40\,000}{1131.33}=\boxed{35.36\ \mathrm{kg/s}}`],
+        ['(c) Minimum pipe diameter','The pipe feeds the turbine at 5. Use its specific volume and the 10 m/s limit from the typed question.',
+          m`D_{\min}=\sqrt{\frac{4\dot m_s v_5}{\pi C_{\max}}}=\sqrt{\frac{4(35.3566)(0.0674876)}{\pi(10)}}=\boxed{0.551\ \mathrm m}`],
+        ['(d) Cooling-water flow','Steam loses energy from 6 to 1. The separate cooling stream gains that energy as its temperature rises by 10°C.',
+          m`\dot m_{\rm cw}=\frac{\dot m_s(h_6-h_1)}{c_{p,w}(T_{\rm out}-T_{\rm in})}`,
+          m`=\frac{35.3566(2482.55-167.57)}{4.18(30-20)}=\boxed{1958\ \mathrm{kg/s}}`],
+        ['Exam variation · include ideal pump work','If pump work is required, read v₁ at 40°C. Pump discharge is 6 MPa. Keep the boiler heat from states 3 and 4, since the feed line also loses heat.',
+          m`w_p=0.001008(6000-10)=6.038\ \mathrm{kJ/kg}`,
+          m`\eta_{\rm th}=\frac{1131.33-6.038}{3513.34}=\boxed{32.03\%}`]
+      ],
+      check:'The posted key uses 600°C to approximate the 580°C inlet. Its rounded checks are 33%, 34.7 kg/s, 0.541 m and 1942 kg/s. The typed correction uses 10 m/s for the diameter. The handwritten 100 m/s gives a different diameter. The answers above interpolate at 580°C using the final tables.',
+      source:`${d2l(5506269,'Assignment 4, Q2')} adapts Potter &amp; Scott 6.36. The original pressures and the six states from the ${d2l(5506271,'instructor’s solution')} are retained. Compare <a href="#a5">Paper A Q5</a>, which neglects the pressure drops.`
+    },
+    {
+      topic:'Potter & Scott 6.2', origin:'Potter & Scott, Problem 6.2', figure:'tempPlant',
+      hint:5, setup:'a5x',
+      stem:'A steam power plant operates on a Rankine cycle. Water leaves the condenser at 80°C. The pump raises the pressure to 2.00 MPa and steam leaves the boiler at 500°C.',
+      parts:[
+        'Find the maximum possible thermal efficiency of this Rankine cycle.',
+        'Compare it with the efficiency of a Carnot engine operating between the same temperature limits.'
+      ],
+      given:'For maximum efficiency, assume an ideal pump and turbine, no pressure losses and saturated liquid at the pump inlet. Include pump work. Use v<sub>1</sub> = v<sub>f</sub> at T<sub>1</sub>.',
+      tables:neighbours.a5x.tables,
+      steps:[
+        ['(a) Find the low pressure and pump work','State 1 is saturated liquid. From A-4 at 80°C, read the pressure, specific volume and liquid enthalpy. Convert 2 MPa to 2000 kPa.',
+          m`p_1=p_4=47.39\ \mathrm{kPa},\qquad v_1=0.001029\ \mathrm{m^3/kg}`,
+          m`w_p=v_1(p_2-p_1)=0.001029(2000-47.39)=2.009\ \mathrm{kJ/kg}`,
+          m`h_2=h_1+w_p=334.91+2.009=336.919\ \mathrm{kJ/kg}`],
+        ['Expand through the ideal turbine','A-6 gives the boiler outlet properties at 2 MPa and 500°C. Entropy stays constant through the ideal turbine. Use the 80°C row of A-4 at the exhaust.',
+          m`h_3=3467.6\ \mathrm{kJ/kg},\qquad s_4=s_3=7.4317\ \mathrm{kJ/(kg{\cdot}K)}`,
+          m`x_4=\frac{s_3-s_f}{s_{fg}}=\frac{7.4317-1.0753}{6.5369}=0.97239`,
+          m`h_4=334.91+0.972388(2308.8)=2579.96\ \mathrm{kJ/kg}`],
+        ['Calculate the Rankine efficiency','Subtract pump work from turbine work. Boiler heat starts at the pump discharge.',
+          m`w_{\rm net}=3467.6-2579.96-2.009=885.63\ \mathrm{kJ/kg}`,
+          m`q_B=3467.6-336.919=3130.68\ \mathrm{kJ/kg}`,
+          m`\eta_{\rm th}=\frac{w_{\rm net}}{q_B}=\frac{885.63}{3130.68}=\boxed{28.29\%}`],
+        ['(b) Compare with Carnot','Convert both temperatures to kelvin. The Rankine boiler adds much of its heat below 500°C, so the average heat-addition temperature is lower.',
+          m`\eta_{\rm Carnot}=1-\frac{80+273.15}{500+273.15}=\boxed{54.32\%}`,
+          m`\eta_{\rm Carnot}-\eta_{\rm th}\simeq\boxed{26.03\ \text{percentage points}}`]
+      ],
+      check:'The Rankine efficiency must be lower than the Carnot limit. Neglecting pump work gives about 28.33%.',
+      source:`Adapted from ${link('https://books.google.ca/books?id=1yInEQAAQBAJ&q=%22condenser%20outlet%20temperature%22','Potter &amp; Scott, Thermal Sciences, p. 217, problem 6.2')}. The original asks for the two efficiencies. <a href="#a5x">Extra 5x</a> also asks for the effect of neglecting pump work.`
+    }
+  ];
+  window.writtenFinal = {a,b,c,extra,neighbours};
 })();

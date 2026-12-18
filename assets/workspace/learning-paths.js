@@ -352,9 +352,9 @@ window.TESSELATE_PATHS = {
     ],
     "practice": [
       {
-        "title": "Written final · Papers A and B",
+        "title": "Written final · Papers A, B and C",
         "url": "engr290/final-practice.html",
-        "summary": "Five written questions per paper. Practise one at a time with diagrams, property tables and worked solutions."
+        "summary": "Papers A and B each have five exam questions. Paper C pairs two Rankine cycles with diagrams, property tables and worked solutions."
       },
       {
         "title": "Thermodynamics final review",

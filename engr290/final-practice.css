@@ -107,6 +107,10 @@ summary{cursor:pointer;font-weight:600;color:var(--accent)}
 #question{margin-bottom:1.8em}
 #paper figure{margin:1.2em auto 0}
 #paper figure svg{width:89%}
+.paper-origin{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-block:1px solid;padding:.5em 0;margin:-.65em 0 1.1em;font-size:.88em}
+#paper figure svg:has(.state-dot){width:100%;max-width:610px}
+.state-dot{stroke:currentColor;stroke-width:1.2;fill:white}
+.dark .state-dot{fill:#211e27}
 .folio{text-align:center;margin-top:auto;font:15px/1.4 'Times New Roman',serif}
 #work{margin:0 0 22px;font:15px/1.5 var(--font-body);scroll-margin:22px}
 #work label{font-size:16px}
@@ -233,6 +237,11 @@ button.plain:hover{background:none;text-decoration:underline}
   .actionbar{padding:10px 12px}
   .actionbar button{font-size:13px}
 }
+@media screen and (min-width:941px) and (max-width:1240px){
+  .tools .toggle button{font-size:13px;padding-inline:8px}
+  #numbers{gap:4px}
+  #numbers button{min-width:32px}
+}
 @media screen and (max-width:940px){
   .wrap{width:calc(100% - 28px);max-width:760px}
   .desk-head,#attempt{display:block}
@@ -285,6 +294,8 @@ button.plain:hover{background:none;text-decoration:underline}
   #allData h2{font-size:19px}
 }
 @media screen and (max-width:374px){
+  .tools .toggle button{padding-inline:7px}
+  #clock{padding-inline:6px;letter-spacing:0}
   .pdf-link small,.pdf-link svg{display:none}
   .actionbar{justify-content:center}
   .actionbar button{flex:1 1 42%}
@@ -304,6 +315,8 @@ button.plain:hover{background:none;text-decoration:underline}
   #attempt{display:block}
   #paper{font-size:13pt;aspect-ratio:auto;height:9.64in}
   #paper figure svg{width:84%;max-width:4.55in;max-height:2.7in}
+  #paper figure svg:has(.state-dot){max-width:6in}
+  .dark .state-dot{fill:white}
   #question{margin-bottom:14pt}
   .folio{font-size:11pt}
   #printTables{display:block;break-before:page;font:12pt Arial,sans-serif}
@@ -394,4 +407,8 @@ button.plain:hover{background:none;text-decoration:underline}
   #printTables:has(#printNotation:not([hidden])) .property table{margin-top:2pt}
   #printTables:has(#printNotation:not([hidden])) .property :is(td,th){padding:2pt 3pt}
   #printTables:has(#printNotation:not([hidden])) .running{margin-bottom:10pt}
+  #printTables:has(.known-grid .datum:nth-child(16)) #printNotation .known-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #printTables:has(.known-grid .datum:nth-child(16)) #printNotation .definition{padding:1pt 0}
+  #printTables:has(.known-grid .datum:nth-child(16)) #printNotation h3{margin:7pt 0 3pt}
+  #printTables:has(.known-grid .datum:nth-child(16)) .property :is(td,th){padding:1pt 3pt;line-height:1.12}
 }

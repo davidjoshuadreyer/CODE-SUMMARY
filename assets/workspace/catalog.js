@@ -2955,11 +2955,11 @@ window.TESSELATE_CATALOG = {
     {
       "id": "page-ZW5ncjI5MC9maW5hbC1wcmFjdGljZS5odG1s",
       "courseId": "engr290",
-      "title": "Written final · Papers A and B",
+      "title": "Written final · Papers A, B and C",
       "kind": "Practice exam",
       "url": "engr290/final-practice.html",
       "body": "",
-      "description": "Two five-question papers with diagrams, property tables and worked solutions, one question at a time.",
+      "description": "Papers A and B each have five exam questions. Paper C pairs two Rankine cycles with diagrams, property tables and worked solutions.",
       "referenceIds": [
         "ref-d2l-engr290-5523740",
         "ref-d2l-engr290-5506286",
