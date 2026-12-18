@@ -191,16 +191,26 @@
     $('toggleChecks').setAttribute('aria-pressed',show);
     $('toggleChecks').textContent=show?'Hide checks':'Show checks';
   }
-  $('openHint').onclick=()=>{
-    $('hintBody').innerHTML=window.finalByHint.render(current().page);
-    // Stay in the current practice session when a student follows a paper label.
-    for (const a of $('hintBody').querySelectorAll('a')) a.href=a.hash;
-    const match = $('hintBody').querySelector(`a[href="#${idForQuestion()}"]`);
-    if (match) $('hintBody').querySelector('.hint-top').after(match.closest('.hint-case'));
+  function showHint(twistsOnly) {
+    const n = current().page;
+    $('hintTitle').textContent=twistsOnly?'If the unknown changes':'Steps to copy';
+    $('hintIntro').hidden=$('allHints').hidden=twistsOnly;
+    $('twistIntro').hidden=$('twistPdf').hidden=!twistsOnly;
+    if (twistsOnly) {
+      $('hintBody').innerHTML=window.finalByHint.renderTwists(n);
+    } else {
+      $('hintBody').innerHTML=window.finalByHint.render(n,true);
+      // Keep practice links in this tab and show the current example first.
+      for (const a of $('hintBody').querySelectorAll('a')) a.href=a.hash;
+      const match = $('hintBody').querySelector(`a[href="#${idForQuestion()}"]`);
+      if (match) $('hintBody').querySelector('.hint-top').after(match.closest('.hint-case'));
+    }
     setChecks(false);
     $('hintSheet').showModal();
     $('hintSheet').scrollTop=0;
-  };
+  }
+  $('openHint').onclick=()=>showHint(false);
+  $('openTwists').onclick=()=>showHint(true);
   $('toggleChecks').onclick=()=>setChecks($('hintSheet').classList.contains('hide-checks'));
   $('hintBody').onclick=e=>{ if(e.target.closest('a')) $('hintSheet').close(); };
   function renderGuide(q) {
@@ -208,7 +218,8 @@
     const notation=renderNotation(q,id);
     const clue = variants[id] || hints[n-1][1];
     $('guideHeading').innerHTML = `<span>Hint ${n}</span> ${q.topic}`;
-    $('shortSheet').href = 'final-by-hint.pdf#page=' + (n <= 2 ? 1 : 2);
+    $('openTwists').hidden = state.paper !== 'a' || isExtra();
+    $('shortSheet').href = 'final-by-hint.pdf?v=twists-1#page=' + (n <= 2 ? 1 : 2);
     $('clueText').innerHTML=clue;
     $('chance').textContent=estimates[n-1].cases[id][0]+'%';
     $('flowSteps').innerHTML = guides[id].map(({title,note,math,kind,table},i)=>{

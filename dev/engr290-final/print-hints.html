@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ENGR 290 | Five final exam hints</title>
+<title>ENGR 290 | Five final exam hints and Paper A twists</title>
 <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="../../engr290/final-by-hint.css">
 <script src="../../assets/vendor/katex/katex.min.js"></script>
@@ -34,6 +34,14 @@ article+article .hint-copy li{padding-block:1px;min-height:27px}
 article+article{font-size:12.9px}
 article+article .hint-if{padding-block:5px}
 article+article .hint-top{padding-block:5px}
+#twists{gap:6px}
+#twists .twists,#twists .twist-table{display:flex;flex-direction:column;flex:auto}
+#twists .twist-top{padding:4px 6px}
+#twists .twist-row:not(.twist-head){flex:auto}
+#twists .twist-row{padding-block:2px}
+#twists .twists:not(:first-of-type) .twist-head{display:none}
+#twists .twists .katex{white-space:nowrap}
+#twists .twist-row .hint-result{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -42,11 +50,19 @@ for (const [i,nums] of [[1,2],[3,4,5]].entries()) {
   const page=document.createElement('article');
   page.innerHTML=`<header><h1>ENGR 290 &nbsp; / &nbsp; Five final exam hints</h1>
     <span><b>Blue</b> = D2L &nbsp;·&nbsp; A / B = practice &nbsp;·&nbsp; Right column = checks</span></header>
-    ${nums.map(window.finalByHint.render).join('')}
-    <footer><span>${i===0?'Q1 and Q2 have no confirmed numbers. Substitute your givens. Use K in ratios and logs.':'Use full precision. Q5 with net power → ṁ = net kW / (wₜ − wₚ).'}</span>
-      <a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View">Final tables</a><b>${i+1} / 2</b></footer>`;
+    ${nums.map(n=>window.finalByHint.render(n)).join('')}
+    <footer><span>${i===0?'Q1 and Q2 have no confirmed numbers. Use K in ratios and logs.':'Keep extra digits. Use your own table rows when the givens change.'}</span>
+      <a href="#twists">Paper A twists · p. 3</a><a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View">Final tables</a><b>${i+1} / 3</b></footer>`;
   document.body.append(page);
 }
+const changes=document.createElement('article');
+changes.id='twists';
+changes.innerHTML=`<header><h1>Paper A &nbsp; / &nbsp; If the unknown changes</h1>
+   <span>Practice guesses &nbsp;·&nbsp; Top pick first in each group</span></header>
+   ${[1,2,3,4,5].map(window.finalByHint.renderTwists).join('')}
+   <footer><span>Keep the other Paper A givens. Use K in ratios and logs. Carry unrounded values.</span>
+     <a href="https://tesselate.ca/engr290/final-practice.html#a1">Paper A ↗</a><b>3 / 3</b></footer>`;
+document.body.append(changes);
 </script>
 </body>
 </html>

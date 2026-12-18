@@ -52,10 +52,48 @@ body.dark .hint-copy{--topic:#a7c9fe;--match:#86ddd0;--jump:#ffc480;--subtle:var
   #hintSheet .hint-clue{max-width:100%}
   #hintSheet .hint-clue>.katex{display:block;max-width:100%}
 }
-#clue #openHint{min-height:0;padding:0 0 0 3px}
+#clue :is(#openHint,#openTwists){min-height:0;padding:0 0 0 3px}
 #hintSheet .hint-clue .katex{font-weight:400}
 @media screen and (max-width:360px){
   #hintSheet{padding-inline:11px}
   #hintSheet .hint-tools{font-size:13px}
   #hintSheet .hint-tools button{font-size:12px;padding-inline:7px}
+}
+
+/* Paper A variations share the Given / Find / Use / Check layout in print. */
+.twists{--twist:#693d90;--twist-wash:#f3eff8;--rule:#d4dde4;--subtle:#526174}
+body.dark .twists{--twist:#dcb6ff;--twist-wash:#393047;--rule:var(--line);--subtle:var(--muted)}
+.twist-top{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;background:var(--twist-wash);border-block:1px solid var(--rule);padding:9px}
+.twist-top h3{font-size:1.08em;letter-spacing:-.015em;margin:0}
+.twist-top h3 span,.twist-find,.twist-head,.twist-note{color:var(--twist);font-weight:700}
+.twist-top h3 span{padding-right:5px}
+.twist-top>div{font-size:.95em}
+.twist-top>div .katex{font-size:1.1em}
+.twist-note{margin:12px 4px 7px;font-size:14px;color:var(--accent)}
+.twist-row{display:grid;grid-template-columns:10.8em 7.3em minmax(0,1fr) 9.9em;align-items:center;gap:7px;padding:7px 4px}
+.twist-row+.twist-row{border-top:1px solid var(--rule)}
+.twist-given,.twist-find{font-size:.96em}
+.twist-head{font-size:inherit;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.twist-head span{font-size:.79em}
+.twist-row .hint-equation .katex{font-size:1.15em}
+#hintSheet.hide-checks .twist-row{grid-template-columns:10.8em 7.3em minmax(0,1fr)}
+#hintSheet .twist-row .hint-equation{grid-column:auto;grid-row:auto}
+#hintSheet .twist-top>div{min-width:0}
+#hintSheet .twist-table{margin-bottom:9px}
+@media screen and (max-width:860px){
+  #hintSheet .twist-head{display:none}
+  #hintSheet .twist-row:not(.twist-head){grid-template-columns:auto 1fr;gap:5px 10px}
+  #hintSheet .twist-find::before{content:'→ ';padding-right:3px}
+  #hintSheet .twist-given,#hintSheet .twist-find{font-size:.91em}
+  #hintSheet .twist-row .hint-equation{grid-column:1/-1;grid-row:2}
+  #hintSheet .twist-row .hint-result{grid-column:1/-1;color:var(--subtle);text-align:left}
+  #hintSheet .twist-row .hint-result::before{content:'Check  ';font-weight:600}
+  #hintSheet .twist-row .hint-equation .katex{font-size:1.08em}
+}
+
+#clue #openTwists{border-left:1px solid var(--line);border-radius:0;padding-left:9px;margin-left:5px}
+#hintSheet .twist-row .hint-equation .katex{font-size:1.1em}
+@media screen and (max-width:480px){
+  #hintSheet .twist-row .hint-equation .katex{font-size:1.05em}
+  #hintSheet .twist-row:not(.twist-head){grid-template-columns:auto minmax(0,1fr);gap:4px 7px}
 }

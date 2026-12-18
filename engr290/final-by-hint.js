@@ -1,4 +1,4 @@
-// Both the on-screen hint and the two-sided copy sheet use these same steps.
+// The hint dialog and the three-page copy sheet share these cases and alternate unknowns.
 // Only the blue line in each heading is from the course. All cases are practice.
 (() => {
   'use strict';
@@ -88,7 +88,79 @@
     }
   ];
   const math = tex => katex.renderToString('\\displaystyle '+tex,{throwOnError:true});
-  function render(n) {
+  // New givens are independent examples. Keep the other Paper A conditions
+  // unless a row explicitly changes one (e.g. removing the insulation).
+  const twists = [
+    {
+      title:'Piston · two separate tests',
+      keep:t`m=1.02049\ \mathrm{kg},\ T_1=273.15\ \mathrm K,\ c_p=1.00,\ c_v=0.717`,
+      rows:[
+        ['Free · 322.15 K','Entropy (a)',t`\Delta S_a=mc_p\ln\frac{T_2}{T_1}=m(1.00)\ln\frac{322.15}{273.15}`,'0.1684 kJ/K'],
+        ['Free · V₂ = 0.2359 m³','Heat added',t`T_2=273.15\frac{V_2}{0.200}\quad\to\quad Q=mc_p(T_2-273.15)`,'50.0 kJ'],
+        ['Pin · p₂ = 500.1 kPa','Heat added',t`T_2=273.15\frac{p_2}{400}\quad\to\quad Q=mc_v(T_2-273.15)`,'50.0 kJ'],
+        ['Free · ΔS=0.1684 kJ/K','Final temp.',t`T_2=273.15\,e^{\Delta S/(mc)}\quad c=c_p\ \text{free},\ c_v\ \text{pinned}`,'322.16 K']
+      ]
+    },
+    {
+      title:'Air compressor',
+      keep:t`T_1=298.15\ \mathrm K,\ T_{2s}=503.30\ \mathrm K,\ c_p=1.00,\ \Delta ke=100^2/2000=5\ \mathrm{kJ/kg}`,
+      rows:[
+        ['Ideal · 571.3 kW','Mass flow',t`\dot m=\frac{\dot W_{\rm in}}{c_p(T_{2s}-T_1)+5}`,'2.719 kg/s'],
+        ['Actual T₂ = 554.59 K','Efficiency',t`\eta_c=\frac{503.30-298.15}{T_2-298.15}`,'80.0%'],
+        ['Actual · same flow','New diameter',t`D_2=\sqrt{\frac{4\dot m(0.287)T_2}{\pi(500)(100)}}\quad T_2=554.59\ \mathrm K`,'105 mm'],
+        ['Heat leak · 750 kW','Heat lost',t`\dot Q_{\rm loss}=750-2.71862[c_p(554.59-298.15)+5]`,'39.2 kW out']
+      ]
+    },
+    {
+      title:'R-134a heat pump',
+      keep:t`h_1=251.932,\ h_2=301.205,\ h_3=h_4=88.61\ \mathrm{kJ/kg}`,
+      rows:[
+        ['20 tons of cooling','Flow · power',t`\dot m_r=\frac{20(3.52)}{h_1-88.61}\quad\to\quad\dot W_c=\dot m_r(h_2-h_1)`,'0.4311 kg/s · 21.24 kW'],
+        ['Motor · 3.4884 kW','Heating rate',t`\dot m_r=\frac{3.4884}{h_2-h_1}\quad\to\quad\dot Q_H=\dot m_r(h_2-88.61)`,'15.05 kW'],
+        ['15.05 kW to air','Air outlet',t`T_{a,o}=20+\frac{15.05}{\dot m_a(1.005)}\quad\dot m_a=0.4992\ \mathrm{kg/s}`,'50.0°C'],
+        ['Air · 20 → 50°C','Inlet air flow',t`\dot V_a=\frac{\dot Q_H(0.287)(293.15)}{100(1.005)(50-20)}\quad\dot Q_H=15.05\ \mathrm{kW}`,'0.420 m³/s']
+      ]
+    },
+    {
+      title:'Steam heats air',
+      keep:t`\Delta h_a=35.15,\ \Delta s_a=0.11447\qquad 100\ \mathrm{kPa}\ \text{steam},\ x_3=1`,
+      rows:[
+        ['1 kg/s steam · x₄ = 0','Air flow',t`\dot m_a=\frac{\dot m_s(h_3-h_4)}{35.15}=\frac{1(2258)}{35.15}`,'64.24 kg/s'],
+        ['2 kg/s air · x₄ = 0','Heat · steam',t`\dot Q=2(35.15)\quad\to\quad \dot m_s=\dot Q/2258`,'70.30 kW · 0.03113 kg/s'],
+        ['Same 2 kg/s air','Entropy rate',t`\dot S_{\rm gen}=2(0.11447)-\dot m_s(6.0568)`,'0.04037 kW/K'],
+        ['Partial · ṁₛ/ṁₐ = 0.020','Exit quality',t`h_4=2675.5-\frac{35.15}{0.020}\quad\to\quad x_4=\frac{h_4-417.46}{2258}`,'x₄ ≈ 0.222']
+      ]
+    },
+    {
+      title:'Simple Rankine cycle',
+      keep:t`w_t=1149.00,\ w_p=5.7355\ \mathrm{kJ/kg}\quad\dot m_s=34.813\ \mathrm{kg/s}\ \text{at 40 MW turbine}`,
+      rows:[
+        ['40 MW net plant','Steam flow',t`\dot m_s=\frac{40\,000}{w_t-w_p}\quad\text{turbine only}\ \to\ \frac{40\,000}{w_t}`,'34.99 · 34.81 kg/s'],
+        ['Exit x₄ = 0.950','Turbine η',t`h_4=191.83+2392.8x_4\to\eta_t=\frac{3613.884-h_4}{3613.884-2262.12}`,'85.0%'],
+        ['Steam flow known','Boiler heat',t`\dot Q_{\rm in}=\dot m_s(3613.884-173.306)/1000\ \mathrm{MW}`,'119.78 MW'],
+        ['Pipe D = 0.547 m','Inlet speed',t`C_3=\frac{4\dot m_s(0.067488)}{\pi D^2}`,'10.0 m/s'],
+        ['1913 kg/s coolant','Water outlet',t`T_o=20+\frac{\dot m_s(2464.88-167.57)}{1913(4.18)}`,'30.0°C']
+      ]
+    }
+  ];
+
+  function renderTwists(n) {
+    const {title,keep,rows}=twists[n-1];
+    return `<section class="twists" aria-label="Paper A question ${n} alternate unknowns">
+      <div class="twist-top"><h3><span>A${n}</span> ${title}</h3><div>${math(keep)}</div></div>
+      <div class="twist-table" role="table" aria-label="A${n} alternate calculations">
+        <div class="twist-row twist-head" role="row"><span role="columnheader">Given</span><span role="columnheader">Find</span><span role="columnheader">Use</span><span role="columnheader" class="hint-result">Check</span></div>
+        ${rows.map(([given,find,eq,check])=>`<div class="twist-row" role="row">
+          <span role="cell" class="twist-given">${given}</span>
+          <span role="cell" class="twist-find">${find}</span>
+          <span class="hint-equation" role="cell">${math(eq)}</span>
+          <span class="hint-result" role="cell">${check}</span>
+        </div>`).join('')}
+      </div>
+    </section>`;
+  }
+
+  function render(n, includeTwists = false) {
     const {name,clue,start,cases}=hints[n-1];
     return `<section class="hint-copy" aria-label="Hint ${n}">
       <div class="hint-top">
@@ -106,8 +178,9 @@
           <span class="hint-equation">${math(eq)}</span>
           <span class="hint-result">${result}</span>
         </li>`).join('')}</ol>
+        ${includeTwists && id[0]==='a'?`<div class="twist-note">Paper A twists · most likely first</div>${renderTwists(n)}`:''}
       </div>`).join('')}
     </section>`;
   }
-  window.finalByHint={render};
+  window.finalByHint={render,renderTwists};
 })();

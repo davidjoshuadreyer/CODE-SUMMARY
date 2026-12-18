@@ -7,15 +7,15 @@
   <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
   <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="final-practice.css?v=estimates-1">
-  <link rel="stylesheet" href="final-by-hint.css?v=hints-1">
+  <link rel="stylesheet" href="final-by-hint.css?v=twists-1">
   <script defer src="theme.js"></script>
   <script defer src="../assets/vendor/katex/katex.min.js"></script>
   <script defer src="final-questions.js?v=notation-1"></script>
   <script defer src="final-guide.js?v=estimates-1"></script>
   <script defer src="final-notation.js?v=notation-1"></script>
   <script defer src="final-figures.js?v=notation-1"></script>
-  <script defer src="final-by-hint.js?v=hints-1"></script>
-  <script defer src="final-practice.js?v=hints-1"></script>
+  <script defer src="final-by-hint.js?v=twists-1"></script>
+  <script defer src="final-practice.js?v=twists-1"></script>
 </head>
 <body>
 <a href="#paper" class="skip">Skip to question</a>
@@ -44,7 +44,7 @@
       <div class="toggle" role="group" aria-label="Study aids">
         <button id="guided" aria-pressed="true">Guided</button><button id="exam" aria-pressed="false">Exam view</button>
       </div>
-      <a id="shortSheet" class="pdf-link" href="final-by-hint.pdf" title="Two pages of calculations by exam hint" target="_blank" rel="noopener"><svg width="16" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v11M5 8l4 4 4-4M2 11v5h14v-5"/></svg> Hint sheet <small>PDF</small></a>
+      <a id="shortSheet" class="pdf-link" href="final-by-hint.pdf?v=twists-1" title="Five worked hints plus Paper A twists on page 3" target="_blank" rel="noopener"><svg width="16" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 1v11M5 8l4 4 4-4M2 11v5h14v-5"/></svg> Hint sheet <small>PDF</small></a>
     </div>
   </div>
   <div id="notice" role="status"></div>
@@ -86,7 +86,7 @@
           <button id="expand" class="plain" aria-expanded="false" aria-controls="flowSteps">Expand all</button>
         </div>
         <div id="clue">
-          <div><span id="clueText"></span> <button type="button" class="plain" id="openHint" aria-controls="hintSheet" aria-haspopup="dialog">Worked hint ↗</button></div>
+          <div><span id="clueText"></span> <button type="button" class="plain" id="openHint" aria-controls="hintSheet" aria-haspopup="dialog">Worked hint ↗</button> <button type="button" class="plain" id="openTwists" aria-controls="hintSheet" aria-haspopup="dialog" hidden>Likely twists ↗</button></div>
           <button type="button" id="showEstimates" aria-haspopup="dialog" aria-controls="estimates">
             <span>Estimated chance of a close match <strong id="chance"></strong></span>
             <span>Compare all <span aria-hidden="true">↗</span></span>
@@ -120,10 +120,12 @@
     <h2 id="hintTitle">Steps to copy</h2>
     <form method="dialog"><button class="close" aria-label="Close hint">×</button></form>
   </div>
-  <p>Blue marks the D2L clue. A and B are practice examples. Choose the matching setup and substitute your numbers.</p>
+  <p id="hintIntro">Blue marks the D2L clue. A and B are practice examples. Choose the matching setup and substitute your numbers.</p>
+  <p id="twistIntro" hidden>These are practice guesses, with the most likely change first. Keep the other Paper A givens unless the question changes them.</p>
   <div class="split hint-tools">
     <button type="button" id="toggleChecks" aria-pressed="false">Show checks</button>
-    <a href="final-by-hint.pdf" id="allHints" target="_blank" rel="noopener">All five hints · PDF ↗</a>
+    <a href="final-by-hint.pdf?v=twists-1" id="allHints" target="_blank" rel="noopener">All five hints · PDF ↗</a>
+    <a href="final-by-hint.pdf?v=twists-1#page=3" id="twistPdf" target="_blank" rel="noopener" hidden>Twists · PDF p. 3 ↗</a>
   </div>
   <div id="hintBody"></div>
 </dialog>
@@ -159,7 +161,7 @@
   <h3>How to practise</h3>
   <p>Start with Paper A. Paper B changes the devices or the unknowns. Each paper follows the announced topics in order. These are practice questions. The exact final questions are unknown.</p>
   <p>Use paper or <strong>My work</strong>. In <strong>Guided</strong> mode, the given values are labelled by symbol. Open <strong>Symbol legend</strong> for definitions and units. Select a step to see its formulas and property table. <strong>Exam view</strong> hides the steps and shows just the data. Printing gives you the current question and a separate table page. Guided prints include the givens and symbol key on that second page. The worked solution explains the source of each problem. Mark questions complete yourself. The optional three-hour timer pauses when you switch papers or reach the review page. Your work stays in this browser.</p>
-  <p><a href="final-by-hint.pdf" target="_blank" rel="noopener">Five worked hints ↗</a> · <a href="final-handcopy.pdf" target="_blank" rel="noopener">General formulas ↗</a> · <a href="final-formula-sheet.pdf" target="_blank" rel="noopener">Full formula guide ↗</a> · <a href="final-textbook-matches.pdf" target="_blank" rel="noopener">Textbook matches by question ↗</a></p>
+  <p><a href="final-by-hint.pdf?v=twists-1" target="_blank" rel="noopener">Five worked hints and Paper A twists ↗</a> · <a href="final-handcopy.pdf" target="_blank" rel="noopener">General formulas ↗</a> · <a href="final-formula-sheet.pdf" target="_blank" rel="noopener">Full formula guide ↗</a> · <a href="final-textbook-matches.pdf" target="_blank" rel="noopener">Textbook matches by question ↗</a></p>
   <details><summary>How the questions were chosen</summary>
     <p>The November midterm used both lecture examples with a different unknown and exercises neighbouring the homework. For example, the assigned oxide problem corresponds to 10-42 and the exam version to 10-43 in <a href="https://www.cittastudi.it/repository/4051/Capitolo%2010%20lingua%20originale.pdf#page=34" target="_blank" rel="noopener">Askeland, chapter 10</a>. The same section pairs 10-48 with 10-47.</p>
     <p>The Week 3 gear example and its five-hour exam variation also appear side by side as examples 5.2 and 5.3 in <a href="https://studylib.net/doc/29017938/foundations-of-materials-science-and-engineering-7th-edition" target="_blank" rel="noopener">Smith &amp; Hashemi, 7th edition</a>. Optional problems on Paper A follow this pattern for the piston, compressors and Rankine cycle. They share the timer and have separate notes. They do not change your five completion marks.</p>
