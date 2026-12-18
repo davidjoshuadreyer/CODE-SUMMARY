@@ -1,0 +1,61 @@
+/* Same hint order and equations in the copy dialog and the two-sided PDF. */
+.hint-copy{--topic:#215394;--match:#00695e;--jump:#8a4313;--subtle:#526174;--rule:#d4dde4;--tint:#eef4fa}
+body.dark .hint-copy{--topic:#a7c9fe;--match:#86ddd0;--jump:#ffc480;--subtle:var(--muted);--rule:var(--line);--tint:#303249}
+.hint-copy .katex{font-size:1.16em}
+.hint-top,.hint-if,.hint-top h3,.hint-clue{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.hint-top{justify-content:space-between;border-block:1px solid var(--rule);padding:7px 9px;background:var(--tint)}
+.hint-top h3{margin:0;font:700 1.1em/1.25 var(--font-heading,Arial,sans-serif);letter-spacing:-.025em}
+.hint-top h3 span,.hint-clue b,.hint-if a{font:bold .84em/1.3 var(--font-body,Arial,sans-serif);text-transform:uppercase;letter-spacing:.055em}
+.hint-top h3 span,.hint-clue{color:var(--topic)}
+.hint-clue{font-weight:600;gap:6px}
+.hint-start{font-size:.93em}
+.hint-if{padding:7px 4px 6px;border-bottom:1px solid var(--rule);font-size:.99em}
+.hint-if b,.hint-if a{color:var(--match)}
+.hint-if a{text-underline-offset:3px}
+.hint-if .katex{font-size:1.1em}
+.hint-copy ol{padding:0;margin:0;list-style:none;counter-reset:line}
+.hint-copy li{display:grid;grid-template-columns:9.15em minmax(0,1fr) 10.4em;align-items:center;gap:6px;margin:0;padding:5px 4px;counter-increment:line}
+.hint-copy li+li{border-top:1px solid color-mix(in srgb,var(--rule),transparent 52%)}
+.hint-action{font-size:.93em;display:flex;align-items:baseline;font-weight:600}
+.hint-action:before{content:counter(line);display:inline-block;flex:none;width:1.6em;font-size:.93em;color:var(--jump);font-weight:700;font-variant-numeric:tabular-nums}
+.hint-result{white-space:pre-line;color:var(--subtle);text-align:right;font-size:.89em;line-height:1.22;font-variant-numeric:tabular-nums}
+.hint-case+.hint-case{margin-top:3px;border-top:1px solid var(--match)}
+#hintSheet{width:min(96vw,960px);padding:clamp(16px,3vw,28px);font-size:15px}
+#hintSheet .hint-top{padding-block:11px}
+#hintSheet .hint-if{padding-block:11px}
+#hintSheet li{padding-block:10px}
+#hintSheet p{color:var(--muted);font-size:14px;margin:4px 0 12px}
+#hintSheet .hint-tools{flex-wrap:wrap;margin:0 0 12px}
+#hintSheet .hint-tools button{font-size:13px;min-height:34px;padding:6px 10px}
+#hintSheet a{font-weight:600}
+#hintSheet.hide-checks .hint-result{display:none}
+#hintSheet.hide-checks li{grid-template-columns:9.15em minmax(0,1fr)}
+#hintSheet .katex{white-space:normal}
+#hintSheet .hint-equation{overflow-x:auto;padding-block:2px}
+#hintSheet .hint-equation .base{margin-block:2px}
+#hintSheet .hint-if span{min-width:0}
+#hintSheet .hint-case a{display:inline-block;text-decoration:underline}
+@media screen and (max-width:860px){
+  #hintSheet li{grid-template-columns:1fr auto;gap:4px}
+  #hintSheet .hint-equation{grid-row:2;grid-column:1/-1}
+  #hintSheet .hint-if span{flex-basis:100%}
+  #hintSheet .hint-clue{font-size:14px}
+  #hintSheet .hint-action{white-space:nowrap}
+  #hintSheet .hint-result{font-size:13px}
+}
+@media screen and (max-width:480px){
+  #hintSheet h2{font-size:20px}
+  #hintSheet .hint-top{padding-inline:6px}
+  #hintSheet .hint-copy{font-size:14px}
+  #hintSheet .hint-copy .katex{font-size:1.06em}
+  #hintSheet .hint-top h3{font-size:16px}
+  #hintSheet .hint-clue{max-width:100%}
+  #hintSheet .hint-clue>.katex{display:block;max-width:100%}
+}
+#clue #openHint{min-height:0;padding:0 0 0 3px}
+#hintSheet .hint-clue .katex{font-weight:400}
+@media screen and (max-width:360px){
+  #hintSheet{padding-inline:11px}
+  #hintSheet .hint-tools{font-size:13px}
+  #hintSheet .hint-tools button{font-size:12px;padding-inline:7px}
+}
