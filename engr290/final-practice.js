@@ -62,8 +62,33 @@
     $('progress').textContent = paperName() + ' · ' + p.done.length + ' of 5 complete';
     $('done').checked = p.done.includes(p.page);
   }
-  const {guides, hints, variants, blend} = window.finalGuide;
+  const {guides, hints, variants, blend, estimates} = window.finalGuide;
   const idForQuestion = () => state.paper + noteKey();
+  $('showEstimates').onclick = () => {
+    const here = idForQuestion();
+    const groups = estimates.map(({cases,why},i)=>{
+      let other = 100;
+      const links = Object.entries(cases).map(([key,[chance,label]])=>{
+        other -= chance;
+        const code = key.length > 2 ? key.slice(1) : key.toUpperCase();
+        return `<a href="#${key}" ${key===here?'aria-current="page"':''}>
+          <strong>${code}</strong><span>${label}</span><b>${chance}%</b>
+        </a>`;
+      }).join('');
+      return `<section>
+        <div><h3>Q${i+1} · ${hints[i][0]}</h3><p>${why}</p></div>
+        <div class="choices">${links}<div class="other"><span>Other</span><b>${other}%</b></div></div>
+      </section>`;
+    });
+    // Put this question's alternatives and evidence first on narrow screens too.
+    const [active] = groups.splice(current().page-1,1);
+    $('estimateGroups').innerHTML = active + groups.join('');
+    $('estimates').showModal();
+    $('estimates').scrollTop = 0;
+  };
+  $('estimateGroups').onclick = e => {
+    if (e.target.closest('a')) $('estimates').close();
+  };
   const units = 'h, u in kJ/kg · s in kJ/(kg·K) · v in m³/kg';
   const labels = t => t[0].split(' · ');
   const tabName = t => labels(t)[0] + (labels(t)[0] === 'A-11' ? (t[1][1].startsWith('p ') ? ' liquid' : ' vapour') : '');
@@ -166,7 +191,8 @@
     const notation=renderNotation(q,id);
     const clue = variants[id] || hints[n-1][1];
     $('guideHeading').innerHTML = `<span>Hint ${n}</span> ${q.topic}`;
-    $('clue').innerHTML=clue;
+    $('clueText').innerHTML=clue;
+    $('chance').textContent=estimates[n-1].cases[id][0]+'%';
     $('flowSteps').innerHTML = guides[id].map(({title,note,math,kind,table},i)=>{
       const t=q.tables[table], label=q.tables.length>1 ? labels(t)[0] : '';
       return `<section class="guide-step ${kind}"><button data-step="${i}" aria-controls="step-${i}">
@@ -249,6 +275,7 @@
     const p = current(), n = p.page;
     const end = n > count;
     if ($('symbols').open) $('symbols').close();
+    if ($('estimates').open) $('estimates').close();
     nav();
     $('summary').hidden = !end;
     $('attempt').hidden = end;

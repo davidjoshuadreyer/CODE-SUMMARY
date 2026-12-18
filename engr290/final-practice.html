@@ -6,14 +6,14 @@
   <title>Final practice · ENGR 290 · Tesselate</title>
   <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
   <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="final-practice.css?v=notation-1">
+  <link rel="stylesheet" href="final-practice.css?v=estimates-1">
   <script defer src="theme.js"></script>
   <script defer src="../assets/vendor/katex/katex.min.js"></script>
   <script defer src="final-questions.js?v=notation-1"></script>
-  <script defer src="final-guide.js?v=notation-1"></script>
+  <script defer src="final-guide.js?v=estimates-1"></script>
   <script defer src="final-notation.js?v=notation-1"></script>
   <script defer src="final-figures.js?v=notation-1"></script>
-  <script defer src="final-practice.js?v=notation-1"></script>
+  <script defer src="final-practice.js?v=estimates-1"></script>
 </head>
 <body>
 <a href="#paper" class="skip">Skip to question</a>
@@ -83,7 +83,13 @@
           <h2 id="guideHeading">Formula sheet</h2>
           <button id="expand" class="plain" aria-expanded="false" aria-controls="flowSteps">Expand all</button>
         </div>
-        <div id="clue"></div>
+        <div id="clue">
+          <div id="clueText"></div>
+          <button type="button" id="showEstimates" aria-haspopup="dialog" aria-controls="estimates">
+            <span>Estimated chance of a close match <strong id="chance"></strong></span>
+            <span>Compare all <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
         <div id="flowSteps"></div>
       </section>
       <section id="data" aria-labelledby="dataHeading">
@@ -107,6 +113,17 @@
   <section id="printTables" aria-hidden="true"></section>
   <section id="summary" class="panel" tabindex="-1" hidden></section>
 </main>
+<dialog id="estimates" aria-labelledby="estimateTitle" aria-describedby="estimateIntro">
+  <div class="split">
+    <h2 id="estimateTitle">Which problems look most likely?</h2>
+    <form method="dialog"><button class="close" aria-label="Close estimates">×</button></form>
+  </div>
+  <p id="estimateIntro">These are subjective guesses about which problem will come closest to each exam question. A match uses the same setup and main calculation, even if the numbers or subparts change.</p>
+  <p>Each group totals 100%. “Other” covers new setups and combinations. Select a problem to practise it.</p>
+  <div id="estimateGroups"></div>
+  <p>Four of the 14 midterm questions closely matched exercises next to course examples or homework. That pattern helps choose practice problems. The <a href="https://online.camosun.ca/d2l/le/content/347881/viewContent/5506286/View" target="_blank" rel="noopener">final table clues</a> carry more weight here.</p>
+  <div class="split"><a href="final-textbook-matches.pdf" target="_blank" rel="noopener">Textbook matches ↗</a><form method="dialog"><button>Back to question</button></form></div>
+</dialog>
 <dialog id="symbols" aria-labelledby="symbolTitle">
   <div class="symbol-heading split">
     <div><small id="symbolQuestion"></small><h2 id="symbolTitle">Symbol legend</h2></div>

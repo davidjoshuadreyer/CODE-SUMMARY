@@ -193,6 +193,30 @@
       ['Heat exchangers and mixing','The four supplied air values match 290 K and 325 K. Keep the two streams separate.'],
       ['Simple Rankine cycle','The packet specifies v₁ = v<sub>f</sub> at T₁. Start with the pump inlet.']
     ],
+    // Subjective estimates for the closest practice problem in each exam slot.
+    // The remainder of each 100% covers other setups, including hybrids.
+    estimates: [
+      {
+        cases: {a1:[45,'Air, free and locked piston'], b1:[30,'Water, piston with a stop'], a1x:[5,'Rigid air cylinder']},
+        why:'The outline names both constant pressure and constant volume. A1 combines Assignment 3 Q1 and Q4. B1 adds a stop to the Week 7B steam example. Extra 1x covers only fixed volume.'
+      },
+      {
+        cases: {a2:[25,'Air compressor power'], b2:[20,'Steam turbine heat loss'], a2x:[10,'Air compressor heat loss'], a2y:[10,'Air compressor mass flow'], a2z:[5,'Steam compressor heat loss']},
+        why:'Assignment 3 Q3 favours A2 and Week 10A supports B2. The extras come from exercises next to the assigned compressor problem. No numerical clue picks a device or tells us which quantity to find.'
+      },
+      {
+        cases: {b3:[40,'Ideal refrigerator'], a3:[35,'Heat pump and air flow']},
+        why:'Both fit h₃ = 88.61 kJ/kg for liquid R-134a at 28°C. B3 matches Moran and Shapiro 10.3. A3 follows the Week 10A heat pump with a change of refrigerant. The small difference is a judgement call.'
+      },
+      {
+        cases: {a4:[65,'Steam heating air'], b4:[5,'Steam and water mixer']},
+        why:'All four air properties match 290 K and 325 K. A published steam-to-air problem uses both temperatures. B4 has no air stream. The heat source and the paddle-wheel comparison are still guesses.'
+      },
+      {
+        cases: {a5:[50,'Subcooled pump inlet'], a5x:[15,'Ideal cycle, 80°C inlet'], b5:[10,'Ideal cycle, net power']},
+        why:'The instruction to use v₁ = v<sub>f</sub> at T₁ is especially useful for subcooled water, as in Assignment 4 Q2. Both ideal cases also allow that lookup. The clue leaves the turbine efficiency and pipe sizing open.'
+      }
+    ],
     variants: {
       b1:'Heat at constant pressure, then pin the piston. The second process starts where the first one ends.',
       b2:'Heat can cross the turbine casing. Use its surface temperature in the entropy balance.',

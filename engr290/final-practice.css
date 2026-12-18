@@ -133,6 +133,29 @@ body.dark #reference{--read:#a0c6ff;--flow:#78daca;--energy:#ffb875;--check:#d3a
 button.plain{border:none;background:none;padding:4px 0;min-height:26px;font:600 13px/1.3 var(--font-body);white-space:nowrap;color:var(--accent)}
 button.plain:hover{background:none;text-decoration:underline}
 #clue{padding:6px 20px 13px;font-size:14px;line-height:1.45;color:var(--muted)}
+#showEstimates{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 -4px;background:transparent;border:0;padding:3px 0;min-height:28px;text-align:left;font-size:13px;font-weight:500}
+#showEstimates strong,#showEstimates>span:last-child{color:var(--accent);white-space:nowrap;font-weight:650}
+#showEstimates strong{margin-left:3px;font-size:15px;font-variant-numeric:tabular-nums}
+#showEstimates:hover>span:last-child{text-decoration:underline}
+#estimates{width:min(92vw,840px);font-size:14px;line-height:1.48}
+#estimates>p{color:var(--muted);margin:.65em 0 1em}
+#estimateGroups{border-bottom:1px solid var(--line)}
+#estimateGroups section{display:grid;grid-template-columns:1.18fr 1fr;gap:24px;padding:14px 0;border-top:1px solid var(--line)}
+#estimateGroups h3{margin:4px 0;font-size:16px}
+#estimateGroups p{margin:6px 0 0}
+#estimateGroups .choices{display:grid;align-content:center;gap:2px;font-variant-numeric:tabular-nums}
+#estimateGroups a,#estimateGroups .other{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;border-radius:5px;padding:5px 9px;text-decoration:none}
+#estimateGroups a:hover,#estimateGroups [aria-current]{background:var(--soft)}
+#estimateGroups a strong{text-decoration:underline;text-underline-offset:3px}
+#estimateGroups a span{color:var(--ink)}
+#estimateGroups a:hover span{text-decoration:underline}
+#estimateGroups .other{grid-template-columns:1fr auto;color:var(--muted);margin-left:2.2em}
+@media screen and (max-width:760px){
+  #estimates{padding:18px}
+  #estimates h2{font-size:20px}
+  #estimateGroups section{grid-template-columns:1fr;gap:8px}
+  #estimateGroups a,#estimateGroups .other{padding:7px 5px;column-gap:4px}
+}
 #flowSteps{border-top:1px solid var(--line);padding:6px 0}
 .read{--tone:var(--read)}
 .flow{--tone:var(--flow)}
