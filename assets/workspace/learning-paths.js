@@ -539,6 +539,11 @@ window.TESSELATE_PATHS = {
     ],
     "practice": [
       {
+        "title": "MATLAB study quiz",
+        "url": "comp139e/matlab-quiz.html",
+        "summary": "74 untimed questions across eight topics. Check your answer, reveal a hint or follow a worked explanation."
+      },
+      {
         "title": "Midterm cheat sheet · Everything in one place",
         "url": "comp139e/code-templates.html",
         "summary": "75 colour-coded examples with main(), Labs 1–7 worked solutions, 19 lab-style drills, a decision matrix, code outlines and 24 blank starters. Download for offline use."

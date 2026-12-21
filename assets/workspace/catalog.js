@@ -2970,6 +2970,17 @@ window.TESSELATE_CATALOG = {
         "ref-d2l-engr290-5506264"
       ],
       "builtin": true
+    },
+    {
+      "id": "page-Y29tcDEzOWUvbWF0bGFiLXF1aXouaHRtbA",
+      "courseId": "comp139e",
+      "title": "MATLAB study quiz",
+      "kind": "Quiz",
+      "url": "comp139e/matlab-quiz.html",
+      "body": "",
+      "description": "74 untimed questions across eight topics. Check your answer, reveal a hint or follow a worked explanation.",
+      "referenceIds": [],
+      "builtin": true
     }
   ],
   "references": [

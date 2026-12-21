@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>MATLAB study quiz · COMP 139E · Tesselate</title>
+  <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
+  <link rel="stylesheet" href="matlab-quiz.css">
+  <link rel="stylesheet" href="matlab-figures.css">
+  <link rel="stylesheet" href="../assets/report-theme.css?v=1">
+  <script src="../assets/report-theme.js?v=aurora-fluid-3"></script>
+  <script defer src="../engr290/theme.js"></script>
+  <script defer src="matlab-bank.js"></script>
+  <script defer src="matlab-figures.js"></script>
+  <script defer src="matlab-quiz.js"></script>
+</head>
+<body>
+  <a class="skip" href="#sheet">Skip to question</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="../index.html">tesselate<span>.</span></a>
+      <a class="course" href="../index.html#course/comp139e/practice">COMP 139E <span>/ Practice</span></a>
+      <nav aria-label="Appearance">
+        <button id="theme" type="button" aria-label="Toggle dark appearance" title="Toggle dark appearance">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>MATLAB study quiz</h1>
+        <p id="intro">Work at your own pace. Reveal a hint or walk through the answer.</p>
+      </div>
+      <svg id="surface" viewBox="0 0 330 114" aria-hidden="true"></svg>
+    </div>
+    <noscript>Enable JavaScript to answer questions and read their explanations.</noscript>
+    <p id="warning" role="status" hidden>Progress is available for this visit only. Browser storage is unavailable.</p>
+    <div class="layout">
+      <aside aria-label="Quiz navigation">
+        <div id="totals"></div>
+        <button id="toggle" type="button" aria-controls="directory" aria-expanded="false">Topics &amp; review <span>⌄</span></button>
+        <div id="directory">
+          <nav id="topics" aria-label="Topics"></nav>
+          <nav id="tools" aria-label="Review questions"></nav>
+          <p id="storage">Progress saves in this browser.</p>
+        </div>
+      </aside>
+      <article id="sheet" tabindex="-1" aria-label="Study quiz"></article>
+    </div>
+  </main>
+  <dialog id="reset" aria-labelledby="reset-title">
+    <h2 id="reset-title">Start over?</h2>
+    <p>This clears your answers and progress for all eight topics in this browser. Your bookmarks stay saved.</p>
+    <form method="dialog">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="confirm" class="primary">Clear answers</button>
+    </form>
+  </dialog>
+</body>
+</html>

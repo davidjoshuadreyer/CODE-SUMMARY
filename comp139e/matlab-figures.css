@@ -1,0 +1,163 @@
+.ml-figure {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 1rem auto;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ml-plot {
+  max-width: 416px;
+}
+
+.ml-plot svg {
+  border-radius: 8px;
+  outline: 1px solid var(--line);
+}
+
+.ml-figure.ml-subplot table,
+.ml-figure.ml-ascii table {
+  display: table;
+  color: var(--ink);
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  width: 100%;
+  line-height: 1.35;
+  font-size: inherit;
+}
+
+.ml-subplot,
+.ml-ascii {
+  container-type: inline-size;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.ml-subplot {
+  max-width: 552px;
+}
+
+.ml-subplot table {
+  table-layout: fixed;
+}
+
+.ml-figure.ml-subplot td {
+  border: 0;
+  padding: .65rem 0;
+  text-align: center;
+  font-size: clamp(.65rem, 4cqi, .875rem);
+  color: var(--muted);
+}
+
+.ml-figure.ml-subplot td + td,
+.ml-figure.ml-ascii table + table {
+  border-left: 1px solid var(--line);
+}
+
+.ml-figure.ml-subplot tr + tr td {
+  border-top: 1px solid var(--line);
+}
+
+.ml-figure.ml-subplot .ml-target {
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline 2px;
+  text-underline-offset: .18em;
+}
+
+.ml-ascii summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: .9rem;
+  padding: .8rem;
+}
+
+.ml-ascii summary span {
+  float: right;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.ml-ascii summary:hover {
+  background: var(--soft);
+}
+
+.ml-ascii :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.ml-ascii-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-height: 17rem;
+  overflow: auto;
+  font-size: clamp(.7rem, 3.85cqi, .875rem);
+}
+
+.ml-figure .ml-ascii-grid td,
+.ml-figure .ml-ascii-grid th {
+  text-align: center;
+  padding: .26em 0;
+  border: 0;
+}
+
+.ml-ascii-grid th {
+  position: sticky;
+  top: 0;
+  color: var(--ink);
+  background: var(--soft);
+  font-family: var(--font-heading);
+  font-size: .92em;
+}
+
+.ml-ascii-grid td {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.ml-ascii-grid td:nth-child(2) {
+  color: var(--muted);
+}
+
+.ml-ascii-grid td:last-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ml-ascii-grid tr:hover {
+  background: var(--soft);
+}
+
+@container (max-width: 435px) {
+  .ml-ascii-grid tr > :nth-child(2) {
+    display: none;
+  }
+}
+
+.ml-rgb {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  max-width: 456px;
+  font-size: .8rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+}
+
+.ml-rgb svg {
+  margin-bottom: .4rem;
+  background: linear-gradient(#bda8df, #ffc7bc 28%, #ffdfad 55%);
+}
