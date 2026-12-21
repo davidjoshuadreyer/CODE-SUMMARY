@@ -36,6 +36,12 @@ for (const [dir,courseId] of [['phys210','phys210'],['ecet250e','ecet250e'],['ma
  }
 }
 for(let i=resources.length-1;i>=0;i--)if(['comp139e/midterm-patterns.html','comp139e/cpp-cheat-sheet.html'].includes(resources[i].url))resources.splice(i,1);
+const compFinal=resources.find(r=>r.url==='comp139e/final-practice.html');
+if (compFinal) Object.assign(compFinal, {
+  title:'COMP 139E practice final · Papers A and B',kind:'Practice exam',
+  description:'Two 26-question mock finals covering MATLAB, C++ data structures, testing and UML. Includes worked solutions and drawing practice.',
+  referenceIds:['5404908','5404915','5404917','5404920','5404925','5404926'].map(id=>'ref-d2l-comp139e-'+id)
+});
 const matlabQuiz=resources.find(r=>r.url==='comp139e/matlab-quiz.html');
 if (matlabQuiz) Object.assign(matlabQuiz, {
   title:'MATLAB study quiz',kind:'Quiz',description:'74 untimed questions across eight topics. Check your answer, reveal a hint or follow a worked explanation.',referenceIds:[]

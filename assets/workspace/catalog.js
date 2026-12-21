@@ -2981,6 +2981,24 @@ window.TESSELATE_CATALOG = {
       "description": "74 untimed questions across eight topics. Check your answer, reveal a hint or follow a worked explanation.",
       "referenceIds": [],
       "builtin": true
+    },
+    {
+      "id": "page-Y29tcDEzOWUvZmluYWwtcHJhY3RpY2UuaHRtbA",
+      "courseId": "comp139e",
+      "title": "COMP 139E practice final · Papers A and B",
+      "kind": "Practice exam",
+      "url": "comp139e/final-practice.html",
+      "body": "",
+      "description": "Two 26-question mock finals covering MATLAB, C++ data structures, testing and UML. Includes worked solutions and drawing practice.",
+      "referenceIds": [
+        "ref-d2l-comp139e-5404908",
+        "ref-d2l-comp139e-5404915",
+        "ref-d2l-comp139e-5404917",
+        "ref-d2l-comp139e-5404920",
+        "ref-d2l-comp139e-5404925",
+        "ref-d2l-comp139e-5404926"
+      ],
+      "builtin": true
     }
   ],
   "references": [

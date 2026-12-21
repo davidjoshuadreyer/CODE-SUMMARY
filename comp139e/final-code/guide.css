@@ -1,0 +1,96 @@
+* { box-sizing:border-box }
+:root { --ink:#222437; --accent:#573e87; --line:#dedae8; --green:#136560; --mono:Menlo,Consolas,monospace }
+body { color:var(--ink); background:#f6f3f9; font:15px/1.42 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; margin:0 0 54px }
+header, main { margin:auto; max-width:8.5in; width:95% }
+header, .jump { padding:28px 0 10px }
+nav, .downloads, .tools { display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap; font-size:14px }
+nav a, .tools a { color:var(--accent); font-weight:600; text-underline-offset:3px }
+header nav a:first-child { margin-right:auto }
+header p { font-size:16px; max-width:68ch }
+h1 { margin:34px 0 0; font-size:clamp(28px,5vw,40px); letter-spacing:-.04em }
+h2 { font-size:28px; line-height:1.16; letter-spacing:-.035em; margin:13px 0 6px }
+h3 { margin:0 0 5px; font-size:16px; color:var(--green); letter-spacing:-.02em; line-height:1.2 }
+p { margin:6px 0 13px }
+.downloads a, .tools button { color:white; background:var(--accent); padding:9px 12px; text-decoration:none; border-radius:8px; border:none; font-weight:600; cursor:pointer }
+.downloads a:last-child { background:var(--green) }
+.downloads a:hover, button:hover { filter:brightness(1.2) }
+.leaf { background:#fff; padding:36px 40px; margin:20px auto; border-radius:14px; box-shadow:0 5px 28px #2316360a; font-size:14.3px; line-height:1.38; scroll-margin-top:12px }
+.head, .foot { display:flex; gap:12px; align-items:center; justify-content:space-between; color:var(--accent); font-weight:700; font-size:11.5px }
+.head { border-bottom:2px solid var(--accent); padding-bottom:9px; letter-spacing:1.3px; text-transform:uppercase }
+.head span+span, .foot span+span { white-space:nowrap }
+.foot { border-top:1px solid var(--line); padding-top:9px; margin-top:20px; color:#505363; font-weight:500 }
+.deck { color:#4b5161; margin:6px 0 16px }
+.columns { display:grid; grid-template-columns:1fr 1fr; gap:30px }
+.columns>* { min-width:0 }
+.columns h3, .uml-page h3 { padding-top:12px; margin-top:12px; border-top:1px solid var(--line) }
+.columns h3:first-child, .uml-page h3:first-child { border-top:0; padding-top:0; margin-top:0 }
+pre, code { font: .92em/1.43 var(--mono); font-variant-ligatures:none }
+pre { margin:6px 0 8px; font-size:12.7px; white-space:pre; color:#332757; overflow-x:auto }
+p code { font-weight:600; color:#382a5d }
+.tree { display:flex; align-items:center; gap:22px; font-size:13px }
+.tree pre { flex-shrink:0 }
+#pages { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:20px 0 }
+#pages a { background:#fff; text-decoration:none; padding:12px; border-radius:8px }
+.tools { justify-content:flex-end; margin:8px 0 }
+.listing { padding:14px 16px; background:#f6f5f9; border-radius:8px; color:#20233a; line-height:1.3; margin:0 0 12px; font-size:13.1px }
+.listing code { font:inherit }
+.comment { color:#30635d }
+.kw { color:#563b93; font-weight:700 }
+.literal { color:#963c37 }
+.check-output { border-left:3px solid var(--green); padding:4px 10px; font-size:13.5px; font-weight:500; background:#f1f8f6 }
+.tip { margin:8px 0 0; font-size:13.6px }
+.matlab .listing { font-size:13.65px; line-height:1.36 }
+.readout { display:grid; grid-template-columns:40% 1fr; align-items:center; gap:22px; font-size:13.8px }
+figure { margin:0 }
+.readout svg, .uml-page svg { display:block; width:100% }
+.readout.cosines { display:block; font-size:14px }
+.cosines figure { max-width:520px; margin:14px auto }
+.cosines>div { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+.readout h3 { font-size:15px }
+.readout p { margin:4px 0 10px }
+.boxes { display:grid; grid-template-columns:40% 20% 40%; align-items:center; margin:18px 0 }
+.box { border:1.5px solid #312650; border-radius:5px; overflow:hidden }
+.box b { display:block; text-align:center; padding:7px; background:#f1eef7 }
+.box pre { color:var(--ink); border-top:1px solid #312650; margin:0; font-size:12.7px; padding:7px 10px }
+.parent { width:46%; margin:18px auto 0 }
+.connection { text-align:center; font-size:13px }
+.ends { display:flex; justify-content:space-between; border-top:1.5px solid #312650; padding:4px 6px 0; margin-top:4px }
+.derived { grid-template-columns:46% 46%; justify-content:space-between; margin:0 0 15px }
+@media screen and (max-width:850px) {
+  .leaf { padding:22px 16px }
+  .columns, .readout, .cosines>div, #pages { grid-template-columns:1fr; gap:14px }
+  .columns pre { white-space:pre-wrap; font-size:12px }
+  .boxes:not(.derived) { display:block }
+  .box pre { white-space:pre-wrap; font-size:12px; overflow-wrap:anywhere }
+  .parent { width:76% }
+  .connection { border-left:2px solid; margin-left:50%; position:relative; padding:20px 0 20px 8px; text-align:left }
+  .ends { position:absolute; top:0; bottom:0; flex-direction:column; border:0; padding:0 8px; margin:0 }
+  .derived .box pre { padding:5px; font-size:11px }
+  .tree { gap:12px }
+  .head, .foot { font-size:10px; letter-spacing:.5px }
+  .foot { flex-wrap:wrap }
+  figure { max-width:300px; margin:auto }
+  h2 { font-size:24px }
+  .leaf { overflow-wrap:anywhere }
+  .tools { justify-content:flex-start }
+}
+@page { size:letter; margin:0 }
+@media print {
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  header, .tools, .jump, .only-crib #examples, .only-pack .crib { display:none !important }
+  body, main { width:8.5in; margin:0; background:white; padding:0 }
+  .leaf { width:8.5in; height:11in; padding:36px 42px 38px; margin:0; box-shadow:none; border-radius:0; break-after:page; display:flex; flex-direction:column }
+  .leaf>* { flex-shrink:0 }
+  .foot { margin-top:auto }
+  pre { overflow:visible }
+  .leaf:last-child { break-after:auto }
+}
+@media print {
+  .reference:not(.matlab) .listing { font-size:12.9px; line-height:1.2; padding:11px 16px }
+  .matlab:not(#ref3) .listing { font-size:13px; line-height:1.27; padding:11px 16px }
+  #ref7 .box pre, #ref7 .box b { padding-block:5px }
+  #ref7 .boxes { margin-bottom:10px }
+  #ref7 .parent { margin-top:11px }
+  #back .columns h3:not(:first-child) { margin-top:9px; padding-top:9px }
+  #back .columns p { margin-bottom:9px }
+}

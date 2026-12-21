@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Practice final · COMP 139E · Tesselate</title>
+  <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
+  <link rel="stylesheet" href="../assets/report-theme.css?v=1">
+  <link rel="stylesheet" href="final-practice.css">
+  <script src="../assets/report-theme.js?v=aurora-fluid-3"></script>
+  <script defer src="../engr290/theme.js"></script>
+  <script defer src="final-bank.js"></script>
+  <script defer src="final-written.js"></script>
+  <script defer src="final-plots.js"></script>
+  <script defer src="final-cosines.js"></script>
+  <script defer src="final-practice.js"></script>
+</head>
+<body>
+  <a class="skip" href="#sheet">Skip to question</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="../index.html">tesselate<span>.</span></a>
+      <a class="course" href="../index.html#course/comp139e/practice">COMP 139E <span>/ Practice</span></a>
+      <nav aria-label="Appearance">
+        <button id="theme" type="button" aria-label="Dark mode" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="mast">
+      <div>
+        <h1>Practice final</h1>
+        <p>19 multiple choice <span>·</span> 4 fill-ins <span>·</span> 3 written questions</p>
+        <button class="link" id="about">What’s likely on the final?</button>
+      </div>
+      <svg id="landscape" viewBox="0 0 350 126" aria-hidden="true"></svg>
+    </div>
+    <nav class="refs" aria-label="Exam reference materials">
+      <a href="final-code/index.html">Reference sheets <span>→</span></a>
+      <a href="final-code/multiple-choice.pdf" target="_blank" rel="noopener">Hand-copy sheet · 2 sides</a>
+      <a href="final-code/written-reference.pdf" target="_blank" rel="noopener">Written reference · PDF</a>
+      <a href="final-code/comp139e-examples.zip" download>MATLAB &amp; C++ · ZIP ↓</a>
+    </nav>
+    <noscript>Enable JavaScript to work through these papers.</noscript>
+    <p id="warning" hidden role="alert">This browser could not save your progress. Keep the tab open while you practise.</p>
+    <div class="layout">
+      <aside>
+        <div class="papers" role="group" aria-label="Choose a practice paper">
+          <button data-paper="A">Paper A</button><button data-paper="B">Paper B</button>
+        </div>
+        <div class="summary">
+          <span id="progress"></span>
+          <button id="menu" class="link" aria-controls="directory" aria-expanded="false">Questions ⌄</button>
+        </div>
+        <div class="track"><div id="bar"></div></div>
+        <div id="directory">
+          <nav aria-label="Jump to question" id="numbers"></nav>
+          <button id="review">Review &amp; score</button>
+          <div class="extras">
+            <button id="print" class="link">Print blank paper</button>
+            <button id="reset" class="link">Reset</button>
+          </div>
+          <small id="saved">Progress saves in this browser.</small>
+        </div>
+      </aside>
+      <article id="sheet" tabindex="-1" aria-label="Practice question"></article>
+    </div>
+    <div class="more">More COMP practice
+      <a href="matlab-quiz.html">MATLAB study quiz</a>
+      <a href="midterm-practice.html">C++ worksheets</a>
+      <a href="desk.html">Code Desk</a>
+    </div>
+  </main>
+  <dialog id="forecast" aria-labelledby="forecast-title">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2 id="forecast-title">What to practise first</h2>
+    <p>These are original predictions from the November 26 exam outline, lecture slides and classroom examples. Both papers follow the same outline.</p>
+    <h3>Multiple choice · 60%</h3>
+    <p>The outline lists 13 MATLAB questions, four on linked lists, trees, vectors and classes, and two on testing and UML. Each paper gives one question to each of those six other topics. Start with MATLAB array indexing, tracing loops and reading plots.</p>
+    <h3>Four fill-ins</h3>
+    <p>Two MATLAB, one C++ and one tree problem. Practise writing the exact operator, index, method or traversal result without answer choices.</p>
+    <h3>Three written questions</h3>
+    <ol>
+      <li><b>Inheritance and vectors.</b> <a href="workspace/reference/course/labs/139E%20-%20Lab%207.html" target="_blank" rel="noopener">Lab 7</a> puts different shapes in one vector. Be able to trace a virtual call through an iterator and explain the valid indices. Review lecture 1-5, pages 12–23 and 29–33.</li>
+      <li><b>MATLAB drawing.</b> Study <a href="https://online.camosun.ca/d2l/le/content/347338/viewContent/5404962/View" target="_blank" rel="noopener">Chapter 5, slide 13</a> first. It asks how to draw a family of cosine curves, like the amplitude example in <code>week9_10.m</code>. Try the variation on <a href="#B-25" onclick="this.closest('dialog').close()">Paper B</a>. Paper A uses the coordinate transformations in <code>buildRocketGiven.m</code>.</li>
+      <li><b>UML.</b> The <a href="https://online.camosun.ca/d2l/le/content/347338/viewContent/5404974/View" target="_blank" rel="noopener">Week 13 slides</a> give design exercises on slides 24–25 and 31–32. Turn a short description into classes, fields, operations and labelled relationships. Check multiplicities in both directions.</li>
+    </ol>
+    <p>For the short questions, review tree traversals in 1-8, slide 37, and testing levels and methods in <a href="https://online.camosun.ca/d2l/le/content/347338/viewContent/5513658/View" target="_blank" rel="noopener">Software Testing</a>, slides 15–18. D2L links require course access.</p>
+    <h3>Using these papers</h3>
+    <p>Try Paper A first. Use Next to defer feedback, then Review &amp; score to mark your submitted choices and fill-ins. On a phone, open Questions to see the paper map and scoring button. Open a model answer to assess your written work. The outline doesn’t divide the other 40% between sections, so your results stay separate. Save Paper B for a fresh attempt.</p>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset this paper?</h2>
+    <p id="clear-message"></p>
+    <form method="dialog" class="actions"><button value="cancel" autofocus>Keep working</button><button class="primary" value="yes">Reset paper</button></form>
+  </dialog>
+  <div id="printout"></div>
+</body>
+</html>
