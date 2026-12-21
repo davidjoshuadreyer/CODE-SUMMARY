@@ -1,0 +1,43 @@
+body { padding-bottom:54px }
+#topics, #drills { display:grid; gap:7px; margin:16px 0 }
+#topics a, #drills a {
+  display:flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none;
+  font-size:14px; font-weight:550; padding:10px 12px; border-radius:10px;
+  background:var(--paper); border:1px solid var(--line); min-height:44px
+}
+#topics a { background:transparent; border-color:transparent }
+#topics a:hover, #drills a:hover, #topics a[aria-current] { border-color:var(--accent); background:var(--wash); color:var(--accent) }
+#topics b, #drills b { font-size:12px; color:var(--accent); min-width:1.3em }
+#topics span, #drills span { color:var(--muted); font-size:12px; margin-left:auto; white-space:nowrap }
+#drills { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#drills .done { color:var(--good) }
+#drills .retry { color:var(--bad) }
+#sheet h3 { font-size:19px; margin:24px 0 8px; border-top:1px solid var(--line); padding-top:22px }
+#sheet ul { padding-left:20px; margin-bottom:12px }
+#sheet li { font-size:15px }
+#sheet .reference { margin:0 }
+#sheet .feedback p { margin:6px 0 0 }
+#sheet .between a { font-weight:600; font-size:14px; text-transform:none; letter-spacing:0 }
+#sheet .meta { flex-wrap:wrap }
+#sheet .meta a { font-size:13px; font-weight:500 }
+#saved { display:block; line-height:1.5 }
+#papers { display:flex; flex-wrap:wrap; gap:6px }
+#papers a { background:var(--wash); border-radius:8px; padding:9px 12px; text-decoration:none; font-size:14px; font-weight:600 }
+#papers a:hover { text-decoration:underline }
+@media(max-width:800px) {
+  #topics { grid-template-columns:repeat(2,minmax(0,1fr)); margin:10px 0 }
+  #topics a { font-size:13px; background:var(--paper); padding:6px 8px; gap:5px; min-height:38px }
+  #topics b { display:none }
+  #topics span { font-size:11px }
+  #saved { margin:6px 0; font-size:12px }
+}
+@media(max-width:560px) {
+  #drills { grid-template-columns:1fr }
+  #topics a { font-size:12px }
+}
+@media print {
+  body>main.wrap { display:block !important; width:auto }
+  .refs, .mast, aside, .actions, .pager, #drills, #drills-heading, #papers, #papers-heading, .meta a { display:none !important }
+  #sheet { padding:0; border:0; box-shadow:none }
+  .choice { min-height:0; padding:5px 10px }
+}

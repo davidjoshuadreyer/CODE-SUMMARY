@@ -32,6 +32,10 @@ const base = process.env.COMP_FINAL_URL || 'http://127.0.0.1:8873/';
     for (const [css,name] of [['only-crib','multiple-choice'],['only-pack','written-reference']]) {
       await page.evaluate(css=>document.body.className=css,css);
       await page.pdf({path:path.join(dir,name+'.pdf'),printBackground:true,preferCSSPageSize:true});
+      if (process.argv.includes('--sheet-only')) {
+        console.log('Built the two-sided sheet.');
+        return;
+      }
     }
     const sources=await page.locator('.tools a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')));
     assert.equal(sources.length,9);

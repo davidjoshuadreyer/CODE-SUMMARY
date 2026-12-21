@@ -5,80 +5,89 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Final reference sheets · COMP 139E · Tesselate</title>
-  <link rel="stylesheet" href="guide.css?v=final-c1">
+  <link rel="stylesheet" href="guide.css?v=final-m2">
   <script defer src="../final-cosines.js"></script>
   <script defer src="figures.js"></script>
-  <script defer src="guide.js?v=final-c1"></script>
+  <script defer src="guide.js?v=final-m2"></script>
 </head>
 <body>
 <header>
-  <nav><a href="../final-practice.html">← COMP 139E practice final</a><a href="#sheet">Hand-copy sheet</a><a href="#pack">Written reference</a></nav>
+  <nav><a href="../final-practice.html">← COMP 139E practice final</a><a href="../final-matlab.html">MATLAB review</a><a href="#sheet">Hand-copy sheet</a><a href="#pack">Written reference</a></nav>
   <h1>Final reference sheets</h1>
   <p>Copy the first two pages onto opposite sides of one sheet for multiple choice. Keep the printed code and UML reference separate for the written section.</p>
   <div class="downloads">
-    <a href="multiple-choice.pdf?v=final-c1">Two-sided sheet · PDF</a>
-    <a href="written-reference.pdf?v=final-c1">Written reference · PDF</a>
-    <a href="comp139e-examples.zip?v=final-c1" download>9 source files + reference · ZIP</a>
+    <a href="multiple-choice.pdf?v=final-m2">Two-sided sheet · PDF</a>
+    <a href="written-reference.pdf?v=final-m2">Written reference · PDF</a>
+    <a href="comp139e-examples.zip?v=final-m2" download>9 source files + reference · ZIP</a>
   </div>
 </header>
 <main>
 <section class="leaf crib" id="sheet">
   <div class="head"><span>COMP 139E &nbsp; / &nbsp; Multiple choice</span><span>Front &nbsp; · &nbsp; 1 of 2</span></div>
-  <h2>MATLAB</h2>
-  <p class="deck">Trace the shape of each result. Write the row and column counts before calculating.</p>
+  <h2>MATLAB <span>Study quiz · 8 topics</span></h2>
   <div class="columns">
     <div>
-      <h3>1 &nbsp; Build a vector</h3>
-      <pre>2:3:10       → [2 5 8]
-8:-2:1       → [8 6 4 2]
-linspace(2,8,4) → [2 4 6 8]</pre>
-      <p><code>start:step:stop</code> stops before crossing the limit. <code>linspace(a,b,n)</code> uses n points and n − 1 intervals when n &gt; 1.</p>
-      <h3>2 &nbsp; Index from 1, down columns</h3>
-      <pre>A = [1 2 3; 4 5 6]
-A(2,3) → 6      A(3) → 2
-A(:,2) → [2;5]  A(1,:) → [1 2 3]
-A(end,2:end) → [5 6]
-A(:) → [1;4;2;5;3;6]
-A(A&gt;3) → [4;5;6]</pre>
-      <p><code>A([2 1],:)</code> swaps rows. <code>A(:,2)=[]</code> deletes column 2. <code>[A B]</code> needs equal rows. <code>[A;B]</code> needs equal columns.</p>
-      <h3>3 &nbsp; Size and reductions</h3>
-      <pre>size(A) → [2 3]   numel(A) → 6
-length(A) → 3     size(A,1) → 2
-sum(A) → [5 7 9]
-sum(A,2) → [6;15]
-[m,i]=max(A) → [4 5 6], [2 2 2]</pre>
-      <p>Default reductions use the first non-singleton dimension. <code>max(A(:))</code> gives one maximum. Ties return the first index.</p>
-      <h3>4 &nbsp; Which multiplication?</h3>
-      <pre>x = [2 3]
-x.^2 → [4 9]     x*x' → 13
-x'*x → [4 6;6 9]</pre>
-      <p><code>.* ./ .^</code> work entry by entry. <code>*</code> uses inner dimensions, so (m×n)(n×p) gives m×p. <code>A^2</code> means <code>A*A</code>. Solve <code>A*x=b</code> with <code>x=A&#92;b</code>. <code>.'</code> transposes, <code>'</code> also conjugates.</p>
+      <h3 id="basics">1 &nbsp; MATLAB basics</h3>
+      <p><b>MAT</b>rix <b>LAB</b>oratory. A–Z or a–z first, then letters, digits or <code>_</code>. Case matters. No keywords, spaces or <code>%</code>. Test <code>isvarname</code>. Avoid built-in names.</p>
+      <pre>clc → screen    clear → variables
+close all → figures    x=y → copy y to x</pre>
+      <h3 id="vectors">2 &nbsp; Vectors &amp; indexing</h3>
+      <pre>8:-2:1 → [8 6 4 2]    % start:step:limit
+linspace(2,8,4) → 2:2:8    % n−1 gaps
+A = [1 2 3;4 5 6]   % 2 rows × 3 columns
+A(:,2) → [2;5]    A(end,2:3) → [5 6]
+A(:) → [1;4;2;5;3;6]   A(3) → 2
+A(A&gt;3) → [4;5;6]   A(:,2)=[] deletes col 2
+size(A) → [2 3]  length(A) → 3  numel(A) → 6
+sum(A) → [5 7 9]   sum(A,2) → [6;15]
+[m,i]=max(A) → [4 5 6], [2 2 2]
+length = max(size)    max ties → first</pre>
+      <p>Start at 1, go down columns. <code>[A B]</code> needs equal rows, <code>[A;B]</code> equal columns. <code>meshgrid(x,y)</code> gives both grids size <code>length(y) × length(x)</code>. X repeats x across each row. <code>rad2deg(pi/2)</code> → 90.</p>
+      <pre>−2.7 → fix,ceil −2  floor,round −3
+fix → toward 0      rem(14,5) → 4</pre>
+      <h3 id="plots">3 &nbsp; Plotting</h3>
+      <pre>plot(x,y,':ok') % dotted, circles, black
+'bo' blue circles only    '*' stars only
+subplot(3,4,7) → row 2, col 3 (across)
+axis([xmin xmax ymin ymax])
+title('T'), xlabel('x'), ylabel('y')</pre>
+      <p>Quote styles. <code>plot(x,[y;z])</code> draws 2 curves for 1×n vectors, n &gt; 2. <code>hold on</code> overlays, default replaces. <code>figure</code> opens, <code>figure(n)</code> selects or creates. Multiple 3-D plots per window OK.</p>
+      <h3 id="functions">4 &nbsp; Functions</h3>
+      <pre>function [s,d]=pair(a,b)
+  s=a+b; d=a-b;
+end    % [u,v]=pair(5,2) → u=7, v=3
+f=@(x) 2*x.^2     f([1 3]) → [2 18]</pre>
+      <p>One output → first. Pass inputs, vector counts as one. <code>round(x)</code> leaves x alone. Many functions per file OK. Local helper beats built-in there. Reuse ≠ faster.</p>
     </div>
     <div>
-      <h3>5 &nbsp; Logic, loops and rounding</h3>
-      <p><code>=</code> assigns, <code>==</code> compares, <code>~=</code> differs. Use <code>(x&gt;0)&amp;(x&lt;4)</code> for arrays. <code>&amp;&amp; ||</code> short-circuit scalar tests. <code>~</code> negates.</p>
-      <pre>for k = 1:2:6   % k = 1, 3, 5
-    if k == 3, continue, end
-    disp(k)     % prints 1 then 5
-end</pre>
-      <p><code>for</code> takes one column per pass. <code>while</code> tests first. <code>break</code> exits the innermost loop. For −2.7, <code>fix</code> and <code>ceil</code> give −2, <code>floor</code> and <code>round</code> give −3.</p>
-      <h3>6 &nbsp; Functions and data</h3>
-      <pre>f = @(x) 2*x.^2;   f([1 3]) → [2 18]
-function [s,d] = pair(a,b)
-    s=a+b; d=a-b;
-end
-[u,v]=pair(5,2)  → u=7, v=3</pre>
-      <p>One requested output gets the first result. <code>C{2}</code> gives contents, <code>C(2)</code> gives a cell. <code>input('x')</code> evaluates, <code>input('x','s')</code> reads text. <code>fprintf('%.2f',3.5)</code> prints 3.50. <code>&#92;n</code> starts a new line.</p>
-      <h3>7 &nbsp; Read the drawing</h3>
-      <pre>plot(x,y,'r--o')   % red dashed + circles
-subplot(2,3,4)     % bottom left
-axis([xmin xmax ymin ymax])</pre>
-      <p><code>'bo'</code> gives blue circles only. <code>hold on</code> overlays, <code>figure</code> opens a new window. Use <code>axis equal</code> for equal units. <code>sin</code> uses radians, <code>sind</code> uses degrees.</p>
-      <h3>8 &nbsp; Grids and numerical methods</h3>
-      <p><code>meshgrid(x,y)</code> has length(y) rows. X repeats x across, Y repeats y down. RGB channels are 1, 2, 3. <code>diff(y)./diff(x)</code> gives n − 1 slopes. <code>polyfit(x,y,1)</code> gives [slope intercept]. <code>trapz(x,y)</code> adds Δx × mean height per interval.</p>
+      <h3 id="logic">5 &nbsp; Logic &amp; input</h3>
+      <pre>= assign   == equal   ~= unequal   ~ NOT
+(x&gt;0)&amp;(x&lt;4)  % arrays &amp; |, scalars &amp;&amp; ||
+x=3.5   x&lt;45&lt;x → (x&lt;45)&lt;x → 1&lt;3.5 → 1
+fprintf('%5.3f\n',3.5) → 3.500 + newline</pre>
+      <p>Math first. True 1, false 0. <code>if/elseif</code> takes first true. Rectangle computes, diamond decides. <code>input('x')</code> evaluates 1+1 → 2, add <code>'s'</code> for text. <code>menu</code> returns button # from 1. %5.3f = min width 5, 3 decimals.</p>
+      <h3 id="loops">6 &nbsp; Loops</h3>
+      <pre>for k=(1:3)*2  % 2,4,6 → 3 passes, sum 12
+while k&gt;0      % test first, update k!
+a(3)=7         % new a → [0 0 7]</pre>
+      <p><code>for</code> takes one column per pass. <code>continue</code> skips to next pass. <code>break</code> exits innermost loop, count that pass. Print <code>\n</code> after inner loop for rows. Reading past end fails. Numeric writes grow and zero-fill.</p>
+      <h3 id="matrices">7 &nbsp; Matrices &amp; data</h3>
+      <pre>.* ./ .^ by entry    A^2 = A*A
+dot(u,v) = sum(u.*v)  % real row vectors
+A*x=b → x=A\b   (= inv(A)*b if invertible)
+det([a b;c d]) = a*d-b*c
+3×3 det → expand row 1 by minors (+ − +)
+C(2) cell   C{2} contents   S.field(2,:)
+'abc' char 1×3  "abc" string 1×1  'b'+5=103</pre>
+      <p><code>*</code> matches inner sizes or scales by scalar. <code>.'</code> transposes, <code>'</code> also conjugates. Elementwise sizes match or one is 1 per dimension. Real double 8 bytes, single 4, uint8 1 (0–255).</p>
+      <h3 id="graphics">8 &nbsp; Graphics &amp; fitting</h3>
+      <p><code>plot legend figure gca</code> → handles. <code>axis()</code> → limits. <code>axis image</code> = equal + tight. <code>T*R*P</code> rotates then translates column points.</p>
+      <p><code>I(1,1,:)</code> top left RGB. Blue [0 0 255] in uint8. Direct map starts at double 1 or uint8 0. Clip ends.</p>
+      <p><code>interp1</code> linear, exact at samples, NaN outside. <code>polyfit(x,y,d)</code> needs ≥ d+1 distinct x for unique fit. High power first. Line [slope intercept]. <code>polyval(p,x)</code>.</p>
+      <p><code>diff(y)./diff(x)</code> → n−1 slopes. <code>trapz(x,y)</code> sums Δx × mean endpoint height.</p>
     </div>
   </div>
-  <div class="foot"><span>Copy by hand · Prioritize indexing, dimensions and plots</span><span>MATLAB · 13 of 19 choices</span></div>
+  <div class="foot"><span>Copy by hand · MATLAB study quiz, topics 1–8</span><span>MATLAB · 13 of 19 choices</span></div>
 </section>
 <section class="leaf crib" id="back">
   <div class="head"><span>COMP 139E &nbsp; / &nbsp; Multiple choice</span><span>Back &nbsp; · &nbsp; 2 of 2</span></div>

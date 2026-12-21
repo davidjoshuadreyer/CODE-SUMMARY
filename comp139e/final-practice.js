@@ -111,10 +111,21 @@
     list:[5404954,'Linked lists'],tree:[5404957,'Trees'],uml:[5404974,'UML'],
     test:[5513658,'Software testing'],classes:[5404951,'Objects and classes']
   };
+  // The 13 MATLAB choices, two blanks and drawing on each paper, in order.
+  const quizTopics = {
+    A: 'vectors vectors vectors matrices functions loops logic plots matrices matrices graphics graphics graphics matrices plots graphics',
+    B: 'vectors vectors vectors matrices functions loops logic matrices graphics vectors plots graphics graphics vectors plots plots',
+    C: 'vectors vectors plots functions logic logic loops matrices matrices graphics graphics graphics matrices plots functions plots'
+  };
+  for (const [paper, topics] of Object.entries(quizTopics)) {
+    const matlab = bank[paper].filter(q=>q.topic==='MATLAB');
+    topics.split(' ').forEach((topic,i)=>{ matlab[i].quizTopic=topic; });
+  }
   function source(q) {
     const [id,title]=lectures[q.lecture];
     const jump=`<a target="_blank" rel="noopener" href="https://online.camosun.ca/d2l/le/content/347338/viewContent/${id}/View">${esc(title)} · D2L ↗</a>`;
-    return `<div class="source">Review · ${esc(q.source)} ${jump} ${q.link && !q.link.startsWith('https:')?`<a href="${esc(q.link)}" target="_blank" rel="noopener">${q.linkText} ↗</a>`:''}</div>`;
+    const quiz=q.quizTopic ? `<a href="final-matlab.html#${q.quizTopic}">Review this topic · MATLAB study quiz →</a>` : '';
+    return `<div class="source">Review · ${esc(q.source)} ${jump} ${q.link && !q.link.startsWith('https:')?`<a href="${esc(q.link)}" target="_blank" rel="noopener">${q.linkText} ↗</a>`:''}${quiz}</div>`;
   }
   function solution(q,item) {
     if (!item.mark) return '';
@@ -149,7 +160,7 @@
       <h2>${esc(q.skill)}</h2>${questionBody(q)}
       ${q.tasks?writtenInput(q,item):shortInput(q,item)}
       <div class="actions">${action}</div>
-      ${q.tasks ? `<a class="reference" href="final-code/index.html?v=final-c1#ref${q.ref || (i===23?3:i===25?9:state.paper==='A'?7:5)}" target="_blank" rel="noopener">Open prepared ${esc(q.topic)} examples ↗</a>` : ''}
+      ${q.tasks ? `<a class="reference" href="final-code/index.html?v=final-m2#ref${q.ref || (i===23?3:i===25?9:state.paper==='A'?7:5)}" target="_blank" rel="noopener">Open prepared ${esc(q.topic)} examples ↗</a>` : ''}
       <p id="hint" ${!item.hint||item.mark?'hidden':''}>${inline(q.hint)}</p>
       ${solution(q,item)}
       <div class="between pager">
