@@ -24,7 +24,7 @@ async function test(page) {
   const current = async i => assert.equal(await $('#numbers [aria-current]').getAttribute('data-go'), String(i));
 
   // A draft is scored on review. A reveal earns no credit and by itself is not an attempt.
-  await page.goto(url.href);
+  await page.goto(url.href+'#A-1');
   await fits();
   assert.ok(await $('[data-act=check]').isDisabled());
   await act('hint');
@@ -150,7 +150,7 @@ async function test(page) {
   assert.equal(await $('.prompt').textContent().then(t=>t.startsWith('Without running')),true);
   await page.goto(new URL('final-code/index.html',url).href);
   await page.waitForSelector('html[data-ready]');
-  assert.equal(await $('.reference .listing').count(),7);
+  assert.equal(await $('.reference .listing').count(),9);
   assert.equal(await $('.reference figure').count(),4);
   for (const width of [320,375,768,1200]) {
     await page.setViewportSize({width,height:812});

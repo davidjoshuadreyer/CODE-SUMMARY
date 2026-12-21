@@ -24,7 +24,7 @@ const base = process.env.COMP_FINAL_URL || 'http://127.0.0.1:8873/';
     if (process.env.COMP_PROOF_DIR) {
       for(const [id] of measurements) await page.locator('#'+id).screenshot({path:path.join(process.env.COMP_PROOF_DIR,id+'.png')});
     }
-    assert.equal(measurements.length,10);
+    assert.equal(measurements.length,12);
     for (const [id,bottom,above,wide] of measurements) {
       assert.ok(bottom>=30 && above>=5,id+' vertical overflow');
       assert.deepEqual(wide,[],id+' line overflow');
@@ -34,7 +34,7 @@ const base = process.env.COMP_FINAL_URL || 'http://127.0.0.1:8873/';
       await page.pdf({path:path.join(dir,name+'.pdf'),printBackground:true,preferCSSPageSize:true});
     }
     const sources=await page.locator('.tools a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')));
-    assert.equal(sources.length,7);
+    assert.equal(sources.length,9);
     execFileSync('zip',['-q','-X','comp139e-examples.zip','written-reference.pdf',...sources],{cwd:dir});
     console.log('Built the two-sided sheet, written guide and source bundle.');
   } finally {await browser.close();}

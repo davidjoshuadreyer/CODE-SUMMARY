@@ -539,14 +539,14 @@ window.TESSELATE_PATHS = {
     ],
     "practice": [
       {
-        "title": "COMP 139E practice final · Papers A and B",
+        "title": "COMP 139E practice final · Papers A, B and C",
         "url": "comp139e/final-practice.html",
-        "summary": "Two mock finals with 19 multiple-choice questions, four fill-ins and three written problems each. Check your work against solutions and diagrams."
+        "summary": "Three mock finals with worked solutions. Paper C follows the midterm style with multi-select questions, numbered blanks and a supplied test program."
       },
       {
         "title": "Final reference sheets · MATLAB, C++ and UML",
         "url": "comp139e/final-code/index.html",
-        "summary": "One two-sided guide to copy by hand, a printable written reference and seven downloadable code examples."
+        "summary": "One two-sided guide to copy by hand, a printable written reference and nine downloadable code examples."
       },
       {
         "title": "MATLAB study quiz",

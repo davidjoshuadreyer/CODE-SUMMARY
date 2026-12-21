@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Final reference sheets · COMP 139E · Tesselate</title>
-  <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="guide.css?v=final-c1">
   <script defer src="../final-cosines.js"></script>
   <script defer src="figures.js"></script>
-  <script defer src="guide.js"></script>
+  <script defer src="guide.js?v=final-c1"></script>
 </head>
 <body>
 <header>
@@ -16,9 +16,9 @@
   <h1>Final reference sheets</h1>
   <p>Copy the first two pages onto opposite sides of one sheet for multiple choice. Keep the printed code and UML reference separate for the written section.</p>
   <div class="downloads">
-    <a href="multiple-choice.pdf">Two-sided sheet · PDF</a>
-    <a href="written-reference.pdf">Written reference · PDF</a>
-    <a href="comp139e-examples.zip" download>7 source files + reference · ZIP</a>
+    <a href="multiple-choice.pdf?v=final-c1">Two-sided sheet · PDF</a>
+    <a href="written-reference.pdf?v=final-c1">Written reference · PDF</a>
+    <a href="comp139e-examples.zip?v=final-c1" download>9 source files + reference · ZIP</a>
   </div>
 </header>
 <main>
@@ -83,7 +83,7 @@ axis([xmin xmax ymin ymax])</pre>
 <section class="leaf crib" id="back">
   <div class="head"><span>COMP 139E &nbsp; / &nbsp; Multiple choice</span><span>Back &nbsp; · &nbsp; 2 of 2</span></div>
   <h2>C++, trees, testing &amp; UML</h2>
-  <p class="deck">Follow the pointer, trace the object’s lifetime and identify the exact relationship.</p>
+  <p class="deck">C++ · Square with x*x. The ^ operator means bitwise XOR. Use sqrt(x*x + y*y) from &lt;cmath&gt;.</p>
   <div class="columns">
     <div>
       <h3>1 &nbsp; Vectors start at 0</h3>
@@ -98,8 +98,8 @@ b.pop_back();        // 3 8 4</pre>
       <pre>vector&lt;T&gt;  → it-&gt;f()
 vector&lt;T*&gt; → (*it)-&gt;f()
 Base* p=&amp;child; p-&gt;f();</pre>
-      <p>Virtual → actual object’s override. Nonvirtual → declared pointer type. Storing a derived object as a base value slices it. Match <code>const</code> on overrides. <code>virtual ... = 0</code> means pure virtual.</p>
-      <p>Construct base then derived. Destroy in reverse. <code>D(int n): B(n) {}</code> builds B first. Class defaults private, struct public. Static data is shared.</p>
+      <p>Virtual → actual override. Nonvirtual → pointer type. Base by value slices. Match <code>const</code>. Pure virtual ends in <code>= 0</code>.</p>
+      <p>Base builds first, dies last. <code>D(int z=0)</code> allows D(). A subclass can use public and protected base fields directly. Private inheritance hides both from outside. Base private fields stay inaccessible.</p>
       <h3>3 &nbsp; Linked lists</h3>
       <pre>// Insert n after p
 n-&gt;next = p-&gt;next;
@@ -110,7 +110,7 @@ if (t) {
     p-&gt;next = t-&gt;next;
     delete t;
 }</pre>
-      <p>Save the link before deleting a heap node. Update head or tail if affected. Search O(n). Insert after known node O(1). With a tail pointer, removing the last node is O(n) singly, O(1) doubly.</p>
+      <p>Relink before delete. Update head or tail. Search O(n), insert after p O(1). With tail pointer, removing last is O(n) singly, O(1) doubly.</p>
     </div>
     <div>
       <h3>4 &nbsp; Trees and traversal</h3>
@@ -141,7 +141,7 @@ Level       8 3 10 1 6 14</pre>
 </section>
 <div class="jump" id="pack">
   <h2>Written reference</h2>
-  <p>Find a matching example. Copy a program or download it to adapt the inputs and trace what changes. Each C++ file has its own main function.</p>
+  <p>Start with page 1 for a simple class question. Use page 2 if each object holds a vector, or page 3 if one vector holds pointers to different subclasses. Compile each C++ file separately.</p>
   <nav id="pages"></nav>
 </div>
 <div id="examples"></div>
@@ -158,7 +158,7 @@ Level       8 3 10 1 6 14</pre>
       <div class="box"><b>Company</b><pre>− ticker: string {unique}
 − exchanges: vector&lt;Exchange*&gt;</pre><pre>+ exchangeCount(): size_t const</pre></div>
     </div>
-    <p>From one exchange, count the companies and write that number beside Company. Repeat in reverse. Neither class owns the other, so use a plain association. See page 8 for the links.</p>
+    <p>From one exchange, count the companies and write that number beside Company. Repeat in reverse. Neither class owns the other, so use a plain association. See page 10 for the links.</p>
     <h3>From inheritance to a class diagram</h3>
     <div class="parent box"><b><i>Shape</i></b><pre>− colour: string</pre><pre>+ Shape(c: string)
 + getColour(): string const

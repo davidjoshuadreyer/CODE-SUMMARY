@@ -3,11 +3,11 @@
   const $ = selector => document.querySelector(selector);
   const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const inline = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
-  const lines = (text, type = '') => `<pre class="${type}"><code>${esc(text).replace(/____/g,'<mark>____</mark>')}</code></pre>`;
-  const letters = 'ABCD';
+  const lines = (text, type = '') => `<pre class="${type}"><code>${esc(text).replace(/____/g,'<mark>____</mark>').replace(/\[\[(\d+)\]\]/g,'<mark>_$1_</mark>')}</code></pre>`;
+  const letters = 'ABCDEF';
   const range = (n, start = 0) => Array.from({length:n}, (_,i) => i + start);
   const bank = {};
-  for (const key of ['A','B']) bank[key] = [...window.compShort[key], ...window.compWritten[key]];
+  for (const key of ['A','B','C']) bank[key] = [...window.compShort[key], ...window.compWritten[key]];
   const lectureMap = {
     A:[4,4,3,10,6,9,7,5,11,10,14,13,13,'list','tree','oop','oop','test','classes',10,5,'classes','tree','oop',5,'uml'],
     B:[4,8,3,10,6,9,7,11,14,4,5,13,13,'list','tree','oop','oop','test','uml',4,5,'oop','tree','oop',5,'uml']
@@ -15,10 +15,14 @@
   for (const p of ['A','B']) bank[p].forEach((q,i)=>{ q.lecture=lectureMap[p][i]; });
   const storage = 'tesselate.comp139e.final.v1';
   const fresh = () => ({index:0, items:range(26).map(() => ({}))});
-  let state = {paper:'A', A:fresh(), B:fresh()};
+  let state = {paper:'C', A:fresh(), B:fresh(), C:fresh()};
   try {
     const loaded = JSON.parse(localStorage.getItem(storage));
-    if (loaded && bank[loaded.paper] && ['A','B'].every(p=>loaded[p]?.items?.length===26)) state = loaded;
+    if (loaded && bank[loaded.paper] && ['A','B'].every(p=>loaded[p]?.items?.length===26)) {
+      state.A=loaded.A; state.B=loaded.B;
+      if (loaded.C?.items?.length===26) state.C=loaded.C;
+      state.paper=loaded.paper;
+    }
   } catch { warn(); }
   function warn() {
     $('#warning').hidden = false;
@@ -30,8 +34,17 @@
 
   const paper = () => state[state.paper];
   const questions = () => bank[state.paper];
-  const attempted = item => Boolean(String(item.value ?? '').trim() || item.ink?.length || item.onPaper);
-  const matches = (q,v) => q.choices ? v === q.answer : q.answer.includes(String(v).trim());
+  const attempted = item => Boolean((Array.isArray(item.value)
+    ? item.value.some(v=>String(v??'').trim()) : String(item.value??'').trim()) || item.ink?.length || item.onPaper);
+  const multi = q => q.choices && Array.isArray(q.answer);
+  const fieldOK = (b,v) => b.answer.includes(String(v??'').trim());
+  const fieldsRight = (q,v) => q.blanks.filter((b,i)=>fieldOK(b,v?.[i])).length;
+  function matches(q,v) {
+    if (multi(q)) return v?.length===q.answer.length && q.answer.every(n=>v.includes(n));
+    if (q.blanks) return fieldsRight(q,v)===q.blanks.length;
+    return q.choices ? v===q.answer : fieldOK(q,v);
+  }
+  const following = () => ({A:'B',B:'C',C:'A'})[state.paper];
   const count = (start, end, fn) => paper().items.slice(start,end).filter(fn).length;
   const correct = (start,end) => count(start,end,a => a.mark === 'right');
   const tickCount = item => (item.ticks || []).filter(Boolean).length;
@@ -56,18 +69,22 @@
   function questionBody(q) {
     return `<p class="prompt">${inline(q.prompt)}</p>
       ${q.code ? lines(q.code) : ''}
-      ${q.target ? `<figure>${compPlot(q.target)}</figure>` : ''}
+      ${q.target ? `<figure>${q.target==='cosines'?cosinePlot():compPlot(q.target)}</figure>` : ''}
       ${q.tasks ? `<ol class="tasks">${q.tasks.map(t=>`<li>${inline(t)}</li>`).join('')}</ol>` : ''}
       ${q.challenge ? `<p>${inline(q.challenge)}</p><figure>${cosinePlot(3)}</figure>` : ''}`;
   }
   function choice(q,item,j) {
-    const selected = item.value === j, graded = !!item.mark;
-    const style = graded && q.answer===j ? 'right' : graded && selected ? 'wrong' : '';
-    return `<label class="choice ${style}"><input type="radio" name="answer" value="${j}" ${selected?'checked':''} ${graded?'disabled':''}>
+    const selected = multi(q) ? item.value?.includes(j) : item.value === j, graded = !!item.mark;
+    const key = multi(q) ? q.answer.includes(j) : q.answer===j;
+    const style = graded && key ? 'right' : graded && selected ? 'wrong' : '';
+    return `<label class="choice ${style}"><input type="${multi(q)?'checkbox':'radio'}" name="answer" value="${j}" ${selected?'checked':''} ${graded?'disabled':''}>
       <b>${letters[j]}</b><span>${inline(q.choices[j])}</span>${style?`<strong>${style==='right'?'✓':'×'}</strong>`:''}</label>`;
   }
   function shortInput(q,item) {
-    if (q.choices) return `<div class="choices" role="radiogroup" aria-label="Answer choices">${q.choices.map((_,j)=>choice(q,item,j)).join('')}</div>`;
+    if (q.blanks) return `<div class="fills">${q.blanks.map((b,i)=>`
+      <label class="field">${i+1}<input data-blank="${i}" type="text" maxlength="80" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Blank ${i+1}"
+        value="${esc(item.value?.[i]??'')}" ${item.mark?'readonly':''}></label>`).join('')}</div>`;
+    if (q.choices) return `<div class="choices" role="${multi(q)?'group':'radiogroup'}" aria-label="Answer choices">${q.choices.map((_,j)=>choice(q,item,j)).join('')}</div>`;
     return `<label class="field">Your answer<input id="blank" type="text" maxlength="100" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" value="${esc(item.value??'')}" ${item.mark?'readonly':''}></label>`;
   }
   function writtenInput(q,item) {
@@ -78,7 +95,8 @@
   }
   function uml(q) {
     const boxes = q.diagram.map(([name,fields,methods]) => `<div class="uml-box"><b>${name}</b><pre>${esc(fields.join('\n'))}</pre><pre>${esc(methods.join('\n'))}</pre></div>`);
-    if (q.association) return `<div class="uml">${boxes[0]}<div class="association"><span>0..*</span><em>contains</em><span>0..*</span></div>${boxes[1]}</div>`;
+    const [a,label,b]=q.ends || ['0..*','contains','0..*'];
+    if (q.association) return `<div class="uml">${boxes[0]}<div class="association"><span>${a}</span><em>${label}</em><span>${b}</span></div>${boxes[1]}</div>`;
     return `<div class="uml">${boxes[0]}<svg viewBox="0 0 500 60" aria-label="Disk and Box both inherit from Figure" role="img">
         <path d="M125 60V36H218V17 M375 60V36H282V17 M208 17L218 1L228 17Z M272 17L282 1L292 17Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
       </svg><div class="children">${boxes.slice(1).join('')}</div></div>`;
@@ -101,7 +119,13 @@
   function solution(q,item) {
     if (!item.mark) return '';
     if (!q.tasks) {
-      const ans = q.choices ? letters[q.answer]+' · '+q.choices[q.answer] : q.answer[0];
+      if (q.blanks) {
+        const num=fieldsRight(q,item.value);
+        return `<div class="feedback ${item.mark}" role="status"><b>${names[item.mark]} · ${num} / ${q.blanks.length} fields correct</b>
+          <ol class="field-answers">${q.blanks.map((b,i)=>`<li><b>${fieldOK(b,item.value?.[i])?'✓':'×'} <code>${b.answer.map(esc).join(' or ')}</code></b> ${inline(b.why)}</li>`).join('')}</ol>
+          <p>${inline(q.why)}</p>${source(q)}</div>`;
+      }
+      const ans = multi(q) ? q.answer.map(n=>letters[n]).join(', ') : q.choices ? letters[q.answer]+' · '+q.choices[q.answer] : q.answer[0];
       return `<div class="feedback ${item.mark}" role="status"><b>${names[item.mark]} · ${inline(ans)}</b>
         <p>${inline(q.why)}</p>${source(q)}</div>`;
     }
@@ -116,7 +140,7 @@
   }
   function question(i) {
     const q=questions()[i], item=paper().items[i];
-    const lead=i<19?'Multiple choice':i<23?'Fill in the blank':'Written answer';
+    const lead=multi(q)?'Multi-select':i<19?'Multiple choice':i<23?'Fill in the blank':'Written answer';
     const action = item.mark ? (q.tasks ? '<button data-act="hide">Hide model answer</button>' : '<button data-act="retry">Try again</button>')
       : `${q.tasks ? '' : `<button class="primary" data-act="check" ${attempted(item)?'':'disabled'}>Check answer</button>`}
          <button data-act="hint" aria-expanded="${!!item.hint}" aria-controls="hint">${item.hint?'Hide hint':'Hint'}</button>
@@ -125,7 +149,7 @@
       <h2>${esc(q.skill)}</h2>${questionBody(q)}
       ${q.tasks?writtenInput(q,item):shortInput(q,item)}
       <div class="actions">${action}</div>
-      ${q.tasks ? `<a class="reference" href="final-code/index.html#ref${i===23?1:i===25?7:state.paper==='A'?5:3}" target="_blank" rel="noopener">Open prepared ${esc(q.topic)} examples ↗</a>` : ''}
+      ${q.tasks ? `<a class="reference" href="final-code/index.html?v=final-c1#ref${q.ref || (i===23?3:i===25?9:state.paper==='A'?7:5)}" target="_blank" rel="noopener">Open prepared ${esc(q.topic)} examples ↗</a>` : ''}
       <p id="hint" ${!item.hint||item.mark?'hidden':''}>${inline(q.hint)}</p>
       ${solution(q,item)}
       <div class="between pager">
@@ -142,14 +166,21 @@
     const mc=correct(0,19), blanks=correct(19,23), unseen=items.findIndex(a=>!attempted(a) && !a.mark);
     const misses=items.findIndex(a=>a.mark==='wrong'||a.mark==='seen');
     const pending = count(0,23,a=>!a.mark);
+    const groups = questions().slice(19,23);
+    const totalFields = groups.reduce((sum,q)=>sum+(q.blanks?.length||1),0);
+    const hits = groups.reduce((sum,q,j)=>{
+      const item=items[j+19];
+      if (!q.blanks || item.mark==='seen') return sum;
+      return sum + fieldsRight(q,item.value);
+    },0);
     $('#sheet').innerHTML = `<div class="meta">Paper ${state.paper} · Review</div><h2>Your results</h2>
       <div class="scores"><div>Multiple choice<strong>${mc} / 19</strong>${(mc*60/19).toFixed(1)} of 60 points*</div>
-      <div>Fill-ins<strong>${blanks} / 4</strong>${count(19,23,a=>a.mark==='wrong')} incorrect</div>
+      <div>Fill-ins<strong>${blanks} / 4</strong>${state.paper==='C'?hits+' / '+totalFields+' fields correct':count(19,23,a=>a.mark==='wrong')+' incorrect'}</div>
       <div>Written<strong>${items.slice(23).reduce((sum,a)=>sum+tickCount(a),0)} / 15</strong>Self-checks ticked</div></div>
-      <p class="small">*Assumes equal weight per choice. ${pending} short answers pending. Revealed answers earn no credit. Retrying updates your results. Written checks are for practice only.</p>
+      <p class="small">*Assumes equal weight per multiple-choice question. ${state.paper==='C'?'Multi-select needs the exact set. Fill-ins show both complete questions and individual fields.':''} ${pending} short answers pending. Revealed answers earn no credit. Retrying updates your results. Written checks are for practice only.</p>
       <div class="actions">${misses>=0?`<button data-go="${misses}" class="primary">Review mistakes</button>`:''}
         ${unseen>=0?`<button data-go="${unseen}">First unanswered</button>`:''}
-        <button data-act="other">Open Paper ${state.paper==='A'?'B':'A'} →</button></div>
+        <button data-act="other">Open Paper ${following()} →</button></div>
       ${questions().map((q,i)=>{
         const a=items[i];
         let desc=names[status(a)];
@@ -174,7 +205,7 @@
     }
   }
   function route(move) {
-    const m = location.hash.match(/^#([AB])-(review|[1-9]|1\d|2[0-6])$/);
+    const m = location.hash.match(/^#([ABC])-(review|[1-9]|1\d|2[0-6])$/);
     if (m) navigate(m[2]==='review'?'review':Number(m[2])-1,m[1],move);
     else navigate(paper().index,state.paper,move);
   }
@@ -185,11 +216,14 @@
     item.hint=false;
     question(i); sidebar(); save();
     $('.feedback').scrollIntoView({block:'nearest'});
-    if(q.tasks) $('.feedback').scrollIntoView({block:'start'});
+    if(q.tasks||q.blanks) $('.feedback').scrollIntoView({block:'start'});
   }
   function answerChange(e) {
     const el=e.target, item=paper().items[paper().index];
-    if(el.name==='answer') item.value=Number(el.value);
+    if (el.name==='answer' && el.type==='checkbox') {
+      item.value=Array.from(document.querySelectorAll('.choice input:checked'),input=>Number(input.value));
+    } else if(el.name==='answer') item.value=Number(el.value);
+    else if (el.dataset.blank!==undefined) (item.value??=[])[+el.dataset.blank]=el.value;
     else if (el.id==='blank'||el.id==='draft') item.value=el.value;
     else if (el.id==='onPaper') item.onPaper=el.checked;
     else if (el.dataset.tick!==undefined) {
@@ -223,12 +257,12 @@
       case 'undo': item.ink.pop(); $('#pad').lastElementChild?.remove(); b.disabled=!item.ink.length; save(); sidebar(); break;
       case 'prev': navigate(i-1); break;
       case 'next': navigate(i===25?'review':i+1); break;
-      case 'other': { const p=state.paper==='A'?'B':'A'; navigate(state[p].index,p); break; }
+      case 'other': { const p=following(); navigate(state[p].index,p); break; }
       case 'review': navigate(review?i:'review'); break;
       case 'about': $('#forecast').showModal(); break;
       case 'menu': b.setAttribute('aria-expanded',$('aside').classList.toggle('open')); break;
       case 'reset':
-        $('#clear-message').textContent='This clears answers, drawings and self-checks for Paper '+state.paper+' in this browser. The other paper stays saved.';
+        $('#clear-message').textContent='This clears answers, drawings and self-checks for Paper '+state.paper+' in this browser. The other papers stay saved.';
         $('#confirm').returnValue='cancel'; $('#confirm').showModal(); break;
       case 'print': window.print(); break;
     }
@@ -266,9 +300,9 @@
     };
   }
   addEventListener('beforeprint',()=>{
-    $('#printout').innerHTML = `<h1>COMP 139E · Practice final ${state.paper}</h1><p>Original practice questions. Select one choice per question, complete four blanks and write out three solutions.</p>`+
+    $('#printout').innerHTML = `<h1>COMP 139E · Practice final ${state.paper}</h1><p>Original practice questions. Select one choice unless instructed otherwise. Complete four fill-in questions and write three solutions.</p>`+
       questions().map((q,i)=>`<div class="print-item ${q.tasks?'essay':''}"><h3>${i+1}. ${esc(q.topic)} · ${esc(q.skill)}</h3>
-        ${questionBody(q)}${q.choices?`<ol type="A">${q.choices.map(s=>'<li>'+inline(s)+'</li>').join('')}</ol>`:''}</div>`).join('');
+        ${questionBody(q)}${q.blanks?'<div class="print-fields">'+q.blanks.map((_,i)=>(i+1)+'. ____________').join('   ')+'</div>':''}${q.choices?`<ol type="A">${q.choices.map(s=>'<li>'+inline(s)+'</li>').join('')}</ol>`:''}</div>`).join('');
   });
   addEventListener('afterprint',()=>$('#printout').replaceChildren());
   addEventListener('hashchange',()=>route(true));

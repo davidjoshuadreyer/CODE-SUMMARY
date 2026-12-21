@@ -42,7 +42,7 @@ h1 { font-size:clamp(2.25rem,4.5vw,3.35rem); font-weight:800; letter-spacing:-.0
 #landscape { width:min(35%,340px); height:auto; margin-right:3%; stroke:#573679; stroke-width:.68; stroke-linejoin:round }
 .layout { display:grid; grid-template-columns:264px minmax(0,1fr); gap:clamp(24px,4.5vw,58px); align-items:start }
 aside { font-size:14px; min-width:0 }
-.papers { display:grid; grid-template-columns:1fr 1fr; background:var(--soft); border-radius:14px; padding:4px; gap:4px }
+.papers { display:grid; grid-template-columns:repeat(3,1fr); background:var(--soft); border-radius:14px; padding:4px; gap:4px }
 .papers button { background:none; border:1px solid transparent; min-height:40px; padding:6px; font-size:15px; color:var(--muted) }
 .papers button[aria-pressed=true] { color:var(--accent); background:var(--paper); box-shadow:0 2px 5px #30244810 }
 .summary { margin:15px 0 7px; color:var(--muted); font-size:13px; font-weight:500 }
@@ -225,3 +225,14 @@ html[data-study-style=report] #sheet { border-radius:0 }
   .refs a { font-size:12px }
   .refs a:first-child { margin:0 }
 }
+
+.focus { color:var(--accent); display:block; margin:10px 0 0; font-size:13px; font-weight:600; text-decoration:none }
+.fills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px }
+.fills .field { display:flex; gap:10px; align-items:center; color:var(--accent) }
+.fills input { min-width:0; margin:0; color:var(--ink); padding:9px }
+.field-answers { color:var(--ink) }
+.choice:has(input[type=checkbox]) { padding-right:38px }
+.choice input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; opacity:1; right:10px }
+.print-fields { white-space:pre-wrap; line-height:2.3 }
+@media (max-width:900px) { .papers button { font-size:13px; padding:3px } }
+@media (max-width:540px) { .fills { grid-template-columns:1fr } .focus { font-size:12px } }

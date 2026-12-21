@@ -87,10 +87,10 @@ figure { margin:0 }
 }
 @media print {
   .reference:not(.matlab) .listing { font-size:12.9px; line-height:1.2; padding:11px 16px }
-  .matlab:not(#ref3) .listing { font-size:13px; line-height:1.27; padding:11px 16px }
-  #ref7 .box pre, #ref7 .box b { padding-block:5px }
-  #ref7 .boxes { margin-bottom:10px }
-  #ref7 .parent { margin-top:11px }
+  .matlab:not(#ref5) .listing { font-size:13px; line-height:1.27; padding:11px 16px }
+  #ref9 .box pre, #ref9 .box b { padding-block:5px }
+  #ref9 .boxes { margin-bottom:10px }
+  #ref9 .parent { margin-top:11px }
   #back .columns h3:not(:first-child) { margin-top:9px; padding-top:9px }
   #back .columns p { margin-bottom:9px }
 }

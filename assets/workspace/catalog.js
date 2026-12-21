@@ -2985,11 +2985,11 @@ window.TESSELATE_CATALOG = {
     {
       "id": "page-Y29tcDEzOWUvZmluYWwtcHJhY3RpY2UuaHRtbA",
       "courseId": "comp139e",
-      "title": "COMP 139E practice final · Papers A and B",
+      "title": "COMP 139E practice final · Papers A, B and C",
       "kind": "Practice exam",
       "url": "comp139e/final-practice.html",
       "body": "",
-      "description": "Two 26-question mock finals covering MATLAB, C++ data structures, testing and UML. Includes worked solutions and drawing practice.",
+      "description": "Three 26-question mock finals covering MATLAB, C++ data structures, testing and UML. Includes worked solutions and drawing practice.",
       "referenceIds": [
         "ref-d2l-comp139e-5404908",
         "ref-d2l-comp139e-5404915",

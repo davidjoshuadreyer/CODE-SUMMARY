@@ -7,14 +7,15 @@
   <title>Practice final · COMP 139E · Tesselate</title>
   <link rel="stylesheet" href="../assets/design/tokens.css?v=aurora-fluid-3">
   <link rel="stylesheet" href="../assets/report-theme.css?v=1">
-  <link rel="stylesheet" href="final-practice.css">
+  <link rel="stylesheet" href="final-practice.css?v=c1">
   <script src="../assets/report-theme.js?v=aurora-fluid-3"></script>
   <script defer src="../engr290/theme.js"></script>
   <script defer src="final-bank.js"></script>
-  <script defer src="final-written.js"></script>
+  <script defer src="final-paper-c.js"></script>
+  <script defer src="final-written.js?v=c1"></script>
   <script defer src="final-plots.js"></script>
   <script defer src="final-cosines.js"></script>
-  <script defer src="final-practice.js"></script>
+  <script defer src="final-practice.js?v=c1"></script>
 </head>
 <body>
   <a class="skip" href="#sheet">Skip to question</a>
@@ -39,18 +40,19 @@
       <svg id="landscape" viewBox="0 0 350 126" aria-hidden="true"></svg>
     </div>
     <nav class="refs" aria-label="Exam reference materials">
-      <a href="final-code/index.html">Reference sheets <span>→</span></a>
-      <a href="final-code/multiple-choice.pdf" target="_blank" rel="noopener">Hand-copy sheet · 2 sides</a>
-      <a href="final-code/written-reference.pdf" target="_blank" rel="noopener">Written reference · PDF</a>
-      <a href="final-code/comp139e-examples.zip" download>MATLAB &amp; C++ · ZIP ↓</a>
+      <a href="final-code/index.html?v=final-c1">Reference sheets <span>→</span></a>
+      <a href="final-code/multiple-choice.pdf?v=final-c1" target="_blank" rel="noopener">Hand-copy sheet · 2 sides</a>
+      <a href="final-code/written-reference.pdf?v=final-c1" target="_blank" rel="noopener">Written reference · PDF</a>
+      <a href="final-code/comp139e-examples.zip?v=final-c1" download>MATLAB &amp; C++ · ZIP ↓</a>
     </nav>
     <noscript>Enable JavaScript to work through these papers.</noscript>
     <p id="warning" hidden role="alert">This browser could not save your progress. Keep the tab open while you practise.</p>
     <div class="layout">
       <aside>
         <div class="papers" role="group" aria-label="Choose a practice paper">
-          <button data-paper="A">Paper A</button><button data-paper="B">Paper B</button>
+          <button data-paper="A">Paper A</button><button data-paper="B">Paper B</button><button data-paper="C">Paper C</button>
         </div>
+        <a class="focus" href="#C-24">Midterm style · Simple class and vector loop →</a>
         <div class="summary">
           <span id="progress"></span>
           <button id="menu" class="link" aria-controls="directory" aria-expanded="false">Questions ⌄</button>
@@ -77,20 +79,20 @@
   <dialog id="forecast" aria-labelledby="forecast-title">
     <form method="dialog"><button class="close" aria-label="Close">×</button></form>
     <h2 id="forecast-title">What to practise first</h2>
-    <p>These are original predictions from the November 26 exam outline, lecture slides and classroom examples. Both papers follow the same outline.</p>
+    <p>These are original predictions from the November 26 exam outline, lecture slides and classroom examples. All three papers follow the same outline. Paper C follows the midterm format most closely, with some six-option questions, multi-select errors and numbered blanks.</p>
     <h3>Multiple choice · 60%</h3>
     <p>The outline lists 13 MATLAB questions, four on linked lists, trees, vectors and classes, and two on testing and UML. Each paper gives one question to each of those six other topics. Start with MATLAB array indexing, tracing loops and reading plots.</p>
     <h3>Four fill-ins</h3>
-    <p>Two MATLAB, one C++ and one tree problem. Practise writing the exact operator, index, method or traversal result without answer choices.</p>
+    <p>Two MATLAB, one C++ and one tree problem. The midterm placed several numbered blanks in one program. Paper C gives individual feedback for 25 fields across four questions.</p>
     <h3>Three written questions</h3>
     <ol>
-      <li><b>Inheritance and vectors.</b> <a href="workspace/reference/course/labs/139E%20-%20Lab%207.html" target="_blank" rel="noopener">Lab 7</a> puts different shapes in one vector. Be able to trace a virtual call through an iterator and explain the valid indices. Review lecture 1-5, pages 12–23 and 29–33.</li>
+      <li><b>Inheritance and vectors.</b> Start with <a href="#C-24" onclick="this.closest('dialog').close()">Paper C, question 24</a>. Read the test program for clues about default arguments, the signature of the overridden method and the type of element in the vector. <a href="workspace/reference/course/labs/139E%20-%20Lab%207.html" target="_blank" rel="noopener">Lab 7</a> puts different shapes in one vector. Be able to trace a virtual call through an iterator and explain the valid indices. Review lecture 1-5, pages 12–23 and 29–33.</li>
       <li><b>MATLAB drawing.</b> Study <a href="https://online.camosun.ca/d2l/le/content/347338/viewContent/5404962/View" target="_blank" rel="noopener">Chapter 5, slide 13</a> first. It asks how to draw a family of cosine curves, like the amplitude example in <code>week9_10.m</code>. Try the variation on <a href="#B-25" onclick="this.closest('dialog').close()">Paper B</a>. Paper A uses the coordinate transformations in <code>buildRocketGiven.m</code>.</li>
       <li><b>UML.</b> The <a href="https://online.camosun.ca/d2l/le/content/347338/viewContent/5404974/View" target="_blank" rel="noopener">Week 13 slides</a> give design exercises on slides 24–25 and 31–32. Turn a short description into classes, fields, operations and labelled relationships. Check multiplicities in both directions.</li>
     </ol>
     <p>For the short questions, review tree traversals in 1-8, slide 37, and testing levels and methods in <a href="https://online.camosun.ca/d2l/le/content/347338/viewContent/5513658/View" target="_blank" rel="noopener">Software Testing</a>, slides 15–18. D2L links require course access.</p>
     <h3>Using these papers</h3>
-    <p>Try Paper A first. Use Next to defer feedback, then Review &amp; score to mark your submitted choices and fill-ins. On a phone, open Questions to see the paper map and scoring button. Open a model answer to assess your written work. The outline doesn’t divide the other 40% between sections, so your results stay separate. Save Paper B for a fresh attempt.</p>
+    <p>Try Paper C first. Use Next to defer feedback, then Review &amp; score to mark your submitted choices and fill-ins. On a phone, open Questions to see the paper map and scoring button. Open a model answer to assess your written work. The outline doesn’t divide the other 40% between sections, so your results stay separate. Use Papers A and B for additional variations.</p>
   </dialog>
   <dialog id="confirm" aria-labelledby="reset-title">
     <h2 id="reset-title">Reset this paper?</h2>

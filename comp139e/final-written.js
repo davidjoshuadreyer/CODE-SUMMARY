@@ -255,3 +255,128 @@ y.^2    4     0     4      0     4`,
     }
   ]
 };
+
+// Paper C uses a supplied test driver and expected results as the specification.
+window.compWritten.C = [
+  {
+    topic: 'C++', lecture: 'oop', skill: 'Complete two classes and a vector loop',
+    prompt: 'Write Force2D and Force3D so this test program works. Fill in the loop at the end. Leave the supplied calls unchanged.',
+    code: `#include <cmath>
+#include <iostream>
+#include <vector>
+using namespace std;
+
+// Write both classes here.
+
+int main() {
+    Force2D zero;
+    cout << zero.magnitude() << endl;   // 0
+
+    Force3D a(5, 12);
+    Force3D b(2, 3, 6);
+    Force3D c(4, 0, 3);
+    vector<Force3D> forces;
+    forces.push_back(a);
+    forces.push_back(b);
+    forces.push_back(c);
+
+    // More forces may be added here.
+    // Print each magnitude, in insertion order.
+    // For these inputs the next lines are 13, 7, 5.
+}`,
+    tasks: [
+      'Force2D stores double components x and y, both initially zero unless supplied. Provide a virtual magnitude() const that returns √(x² + y²).',
+      'Force3D inherits publicly from Force2D and adds only z. Override magnitude() const to return √(x² + y² + z²). Both two- and three-argument calls must work.',
+      'Write one loop that works for any number of elements, including none. Use the vector already supplied.'
+    ],
+    hint: 'List the argument counts used in main(). Compare the two calls that create a and b. Then check whether one element of forces is an object or a pointer.',
+    note: 'Insert the classes before main(). Put the last loop inside main() after the push_back calls.',
+    solution: `class Force2D {
+protected:
+    double x, y;
+public:
+    Force2D(double a = 0, double b = 0)
+        : x(a), y(b) {}
+    virtual double magnitude() const {
+        return sqrt(x*x + y*y);
+    }
+    virtual ~Force2D() = default;
+};
+
+class Force3D : public Force2D {
+    double z;
+public:
+    Force3D(double a, double b, double c = 0)
+        : Force2D(a, b), z(c) {}
+    double magnitude() const override {
+        return sqrt(x*x + y*y + z*z);
+    }
+};
+
+// Add this loop inside main():
+for (size_t i = 0; i < forces.size(); ++i) {
+    cout << forces[i].magnitude() << endl;
+}`,
+    steps: [
+      'Force2D zero needs a constructor that accepts no arguments. Both defaults are 0. Force3D a(5, 12) needs z to default to 0. An overload would also work.',
+      'The base owns x and y. Its constructor receives a and b. Only z is new. The test calls magnitude() without arguments, so read stored fields. In C++, ^ means bitwise XOR. Square with x*x.',
+      'The vector stores objects, so use a dot. A range loop over const auto& works too. The lengths are √0, √169, √49 and √25, giving 0, 13, 7 and 5.'
+    ],
+    checks:['Force2D owns x and y and the no-argument call initializes both to zero.', 'Force3D publicly inherits, adds only z and passes x and y to the base.', 'The two-argument call sets z to zero and the three-argument call uses the supplied value.', 'Both magnitude methods have matching no-argument const signatures and the right square roots.', 'One loop visits every object once in order and works with an empty vector.'],
+    source:'Lecture 1-5 · slides 12–17, 20–23 and 29–33 · Test-driver format adapted from the midterm',
+    ref:1
+  },
+  {
+    topic:'MATLAB', lecture:5, skill:'Reproduce the figure in one loop',
+    prompt:'Write a MATLAB script that draws the eight curves below. All curves are scaled versions of one trigonometric function. Each finishes at 2π. Match the axes and grid. Colours may vary.',
+    target:'cosines',
+    tasks:['Create a row vector x from 0 to 2π in steps of π/100. Read the signed multipliers from the graph.', 'Use one loop to keep all eight curves on the same axes. Set the line width to 1.5.', 'Give the two x values in this range where all the curves cross zero. Explain what would happen if you moved the multiplier inside the function.'],
+    hint:'Which standard trigonometric function is 1 at x = 0 and −1 at x = π? The height of each curve at zero gives its multiplier.',
+    solution:`x = 0:pi/100:2*pi;
+a = [2 3 4 5 -2 -3 -4 -5];
+figure
+hold on
+for k = a
+    plot(x, k*cos(x), 'LineWidth', 1.5)
+end
+hold off
+axis([0 7 -5 5])
+grid on`,
+    steps:[
+      'At x = 0 the values are ±2, ±3, ±4 and ±5. Cosine starts at 1, so those initial heights multiply cos(x). The graph stops at 2π even though the axes extend to 7.',
+      'Each pass takes one scalar from the row vector a. A scalar times the complete row of samples scales every height. Setting hold on once keeps earlier curves visible.',
+      'All curves are zero at π/2 and 3π/2. Writing cos(k*x) instead changes frequency. Each curve would start at 1, and positive and negative k would give the same curve.'
+    ],
+    checks:['The sample vector has 201 entries with step π/100.', 'The multiplier list has eight correct signed values.', 'The loop scales cosine outside the function.', 'All curves remain visible with the right limits, grid and line width.', 'I found both zeros and explained the effect of changing frequency.'],
+    source:'Chapter 5 · Plotting, slides 8–13 and 19–21 · week9_10.m, amplitude examples',
+    ref:5
+  },
+  {
+    topic:'UML', lecture:'uml', skill:'Translate a short requirement into UML',
+    prompt:'A bank records customers and accounts. Each customer may hold any number of accounts, including none. Each account has exactly one customer. Joint accounts are excluded. An account can be reassigned to another customer. The bank owns the records independently.',
+    tasks:[
+      'A customer has a unique integer id and a string name. An account has a unique integer number and a double balance. Show private fields and a public getter for each identifier.',
+      'Draw a labelled association with the multiplicity at each end. Make the link navigable in both directions.',
+      'Use C++ pointer fields to show how each class could find its counterpart. Give the two declarations and explain which side needs a vector.'
+    ],
+    association:true, ends:['1','holds','0..*'], sketch:true,
+    hint:'Pick a single account first. How many customers are linked to it? Put that answer at the Customer end of the line.',
+    diagram:[
+      ['Customer',['− id: int {unique}','− name: string','− accounts: vector<Account*>'],['+ getId(): int const']],
+      ['Account',['− number: int {unique}','− balance: double','− owner: Customer*'],['+ getNumber(): int const']]
+    ],
+    solution:`// In Customer
+std::vector<Account*> accounts;
+
+// In Account
+Customer* owner;`,
+    steps:[
+      'Put 1 beside Customer because each account has exactly one customer. Put 0..* beside Account because one customer can have zero or many accounts.',
+      'A single pointer stores the customer for an account. A vector stores all the accounts for a customer. The bank must ensure that owner is valid, that identifiers are unique and that both directions agree after a reassignment.',
+      'A plain association fits independent records. The role is ownership of an account in the banking sense. It does not mean that destroying a Customer object must destroy all Account objects.'
+    ],
+    checks:['Both classes have the correct typed private fields and unique identifiers.', 'Both identifier getters are public and return int.', 'The line is labelled and shows a two-way association.', 'The 1 is at Customer and 0..* at Account.', 'Customer holds a vector of account pointers and Account holds one valid customer pointer.'],
+    source:'Week 13 · COMP139_UML · slides 18–19, 22–25 and the banking design exercise on 31–32',
+    ref:9
+  }
+];

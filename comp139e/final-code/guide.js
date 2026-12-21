@@ -1,6 +1,20 @@
 (() => {
   const pages = [
     {
+      file:'points.cpp', title:'Two classes and a vector of objects',
+      goal:'Start here when the supplied main() calls the same class with two or three arguments.',
+      output:'0    →    10    →    3    →    7',
+      tip:'Read the test calls first. Point2D origin needs a no-argument constructor. Point3D(6, 8) needs z to default to 0. Pass x and y to the base once. Both length() methods read stored fields and take no arguments. A vector of Point3D values uses points[i].length().',
+      source:'Lecture 1-5 · constructors, overriding and vectors  /  Practice C · Q24'
+    },
+    {
+      file:'scores.cpp', title:'A vector stored inside a class',
+      goal:'Use this version if one object collects many values and a subclass changes the result.',
+      output:'13    →    15',
+      tip:'The base already owns the vector and provides add(). The derived class stores just the bonus. Calling total() without ScoreList:: inside the override would call itself repeatedly. If asked for an average, check for zero elements before dividing.',
+      source:'Lectures 1-3 and 1-5 · fields, base calls and vectors'
+    },
+    {
       file:'shapes.cpp', title:'Inheritance and a vector of pointers',
       goal:'Use one loop to call different implementations of the same virtual function.',
       output:'blue 12    →    red 7.5    →    total 19.5',
@@ -52,7 +66,7 @@
     },
     {
       file:'association.cpp', title:'A two-way association in C++',
-      goal:'Implement the two links on page 7. This example focuses on membership and omits the name and ticker fields.',
+      goal:'Implement the two links on page 9. This example focuses on membership and omits the name and ticker fields.',
       output:'east 2    →    west 1    →    solar 2    →    wind 1',
       tip:'One call updates both sides. find prevents duplicates. The owners must remove links before destroying a linked object that others will still use. Replace Exchange and Company with Playlist and Song.',
       source:'Week 13 · COMP139_UML, slides 24–25  /  Many-to-many association'
@@ -75,7 +89,7 @@
     document.getElementById('examples').append(section);
     let body=document.getElementById('uml').innerHTML;
     if (page.file) {
-      const res=await fetch(page.file);
+      const res=await fetch(page.file+'?v=final-c1');
       if (!res.ok) throw Error(page.file);
       const code = (await res.text()).trimEnd();
       const listing=`<pre class="listing"><code>${highlight(code,matlab)}</code></pre>`;
@@ -89,7 +103,7 @@
         body=controls + listing + `<div class="check-output"><b>Output</b> &nbsp; ${page.output}</div><p class="tip">${escapeHtml(page.tip)}</p>`;
       }
     }
-    section.innerHTML=`<div class="head"><span>COMP 139E &nbsp; / &nbsp; ${type} &nbsp; / &nbsp; ${page.file || 'Class diagrams'}</span><span>Written &nbsp; · &nbsp; ${n} of 8</span></div>
+    section.innerHTML=`<div class="head"><span>COMP 139E &nbsp; / &nbsp; ${type} &nbsp; / &nbsp; ${page.file || 'Class diagrams'}</span><span>Written &nbsp; · &nbsp; ${n} of ${pages.length}</span></div>
       <h2>${page.title}</h2><p class="deck">${page.goal}</p>${body}
       <div class="foot"><span>${page.source}</span><span>${String(n).padStart(2,'0')}</span></div>`;
     const copy=section.querySelector('button');
