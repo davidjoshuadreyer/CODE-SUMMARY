@@ -4,7 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
-const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname,'../..');
 const dir = path.join(root,'comp139e/final-code');
 const load = name=>fs.readFileSync(path.join(__dirname,name),'utf8').trimEnd();
@@ -14,14 +13,12 @@ require('../../comp139e/final-plots.js');
 require('../../comp139e/final-code/figures.js');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');
-const sources=[];
 function paint(text,matlab) {
   const tokens = matlab ? /(%.*$|'[^'\n]*'|\b(?:hold|for|end|plot|figure|axis|grid|subplot|bar|legend|cos|sin|linspace|xlabel|ylabel|title|on|off|equal)\b)/gm
     : /(\/\/.*$|".*?"|'[^'\n]*'|#include|\b(?:class|protected|private|public|const|void|int|double|using|namespace|virtual|override|for|if|auto|return|vector|default|size_t|bool)\b)/gm;
   return text.split(tokens).map((s,i)=>i%2?`<span class="${/^(%|\/\/)/.test(s)?'comment':/^["']/.test(s)?'str':'keyword'}">${esc(s)}</span>`:esc(s)).join('');
 }
 function code(file,title) {
-  sources.push(file);
   return `<div class="source"><div class="toolbar"><b>${esc(title)}</b><span>
     <button type="button" data-save aria-label="Save ${file}">↓ ${file}</button>
     ${file.endsWith('.cpp')?'<button type="button" data-classes>Copy classes</button> ':''}<button type="button" data-copy aria-label="Copy ${file}">Copy</button></span></div>
@@ -254,19 +251,7 @@ async function render() {
     }
     await page.pdf({path:path.join(dir,'coding-reference.pdf'),printBackground:true,preferCSSPageSize:true,tagged:true,outline:true});
   } finally {await browser.close();}
-  const archive=path.join(dir,'COMP139E-Offline.zip');
-  const packageDir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'comp139-coding-'));
-  const pack=path.join(packageDir,'COMP139E-Offline');
-  fs.mkdirSync(pack);
-  for(const file of ['offline.html','coding-reference.pdf']) fs.copyFileSync(path.join(dir,file),path.join(pack,file));
-  for(const file of sources) {
-    const sub=path.join(pack,file.endsWith('.cpp')?'C++':'MATLAB');
-    fs.mkdirSync(sub,{recursive:true});
-    fs.copyFileSync(path.join(__dirname,file),path.join(sub,file));
-  }
-  execFileSync('zip',['-qrX','bundle.zip','COMP139E-Offline'],{cwd:packageDir});
-  fs.copyFileSync(path.join(packageDir,'bundle.zip'),archive);
-  fs.rmSync(packageDir,{recursive:true,force:true});
-  console.log('Built the offline HTML, eight-page PDF and ZIP with',sources.length,'examples.');
+  // The full COMP139E-Offline.zip is maintained separately from this shorter preview.
+  console.log('Built the preview HTML and eight-page PDF.');
 }
 render().catch(error=>{console.error(error);process.exitCode=1;});

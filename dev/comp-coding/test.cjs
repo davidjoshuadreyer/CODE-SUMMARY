@@ -1,5 +1,6 @@
 // Run after building offline.html. No web server is needed.
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 const { mkdtempSync, readFileSync, rmSync } = require('node:fs');
 const { tmpdir } = require('node:os');
@@ -19,6 +20,18 @@ const files = [
   ...Object.keys(outputs)
 ];
 const source = name => path.join(__dirname, name);
+
+function checkPackLinks() {
+  const pack = new URL('COMP139E-Offline.zip', url);
+  const version = createHash('sha256').update(readFileSync(pack)).digest('hex').slice(0, 12);
+  for (const page of ['../final-practice.html', 'index.html']) {
+    const location = new URL(page, url);
+    const links = [...readFileSync(location, 'utf8').matchAll(/href="([^"]*COMP139E-Offline\.zip[^"]*)"/g)];
+    assert.equal(links.length, 1, page);
+    assert.equal(new URL(links[0][1], location).href, pack.href + '?v=' + version, page);
+  }
+  console.log('PASS both offline pack links match the ZIP version.');
+}
 
 function checkCpp() {
   const dir = mkdtempSync(path.join(tmpdir(), 'comp139e-coding-'));
@@ -95,6 +108,7 @@ async function checkPage(browser, width, javaScriptEnabled) {
 }
 
 (async () => {
+  checkPackLinks();
   checkCpp();
   const browser = await chromium.launch({channel:'chrome', headless:true});
   try {
