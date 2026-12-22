@@ -41,8 +41,9 @@ async function test(page) {
   await $('#review').click();
   await page.reload();
   await scores(1, 0, 0);
-  assert.match(await $('.scores').textContent(), /3\.2 of 60/);
-  assert.match(await $('#sheet').textContent(), /20 short answers pending/);
+  assert.deepEqual(await $('.weight').allTextContents(), ['Programming questions · 60%', 'Coding · 40%']);
+  assert.doesNotMatch(await $('.scores').textContent(), /of 60 points/);
+  assert.match(await $('#sheet').textContent(), /20 auto-marked questions pending/);
   await page.getByRole('button', { name: 'First unanswered' }).click();
   await current(3);
   await $('#review').click();
@@ -125,7 +126,7 @@ async function test(page) {
     }
     await progress(26);
     await scores(19, 4, 15);
-    assert.match(await $('.scores').textContent(), /60\.0 of 60/);
+    assert.equal(await $('.weight').count(), 2);
     assert.equal(await $('.row.right').count(), 23);
     await fits();
     if (paper === 'A') await act('other');

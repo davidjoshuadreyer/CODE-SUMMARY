@@ -16,7 +16,7 @@
   <h1>Final reference sheets</h1>
   <p>Copy the first two pages onto opposite sides of one sheet for multiple choice. Keep the printed code and UML reference separate for the written section.</p>
   <div class="downloads">
-    <a href="multiple-choice.pdf?v=final-m2">Two-sided sheet · PDF</a>
+    <a href="multiple-choice.pdf?v=split1">Two-sided sheet · PDF</a>
     <a href="written-reference.pdf?v=final-m2">Written reference · PDF</a>
     <a href="comp139e-examples.zip?v=final-m2" download>9 source files + reference · ZIP</a>
   </div>
@@ -87,7 +87,7 @@ C(2) cell   C{2} contents   S.field(2,:)
       <p><code>diff(y)./diff(x)</code> → n−1 slopes. <code>trapz(x,y)</code> sums Δx × mean endpoint height.</p>
     </div>
   </div>
-  <div class="foot"><span>Copy by hand · MATLAB study quiz, topics 1–8</span><span>MATLAB · 13 of 19 choices</span></div>
+  <div class="foot"><span>Copy by hand · MATLAB study quiz, topics 1–8</span><span>MATLAB · 13 multiple choice</span></div>
 </section>
 <section class="leaf crib" id="back">
   <div class="head"><span>COMP 139E &nbsp; / &nbsp; Multiple choice</span><span>Back &nbsp; · &nbsp; 2 of 2</span></div>
@@ -132,21 +132,22 @@ if (t) {
 In    LNR   1 3 6 8 10 14
 Post  LRN   1 6 3 14 10 8
 Level       8 3 10 1 6 14</pre>
-      <p>BST · smaller left, larger right. Inorder sorts. Balanced search O(log n), chain O(n). Level order uses a queue. Postfix · pop right then left. Compute left op right.</p>
+      <p>BST · smaller left, larger right. Inorder sorts. Search O(log n) balanced, O(n) chain. Level order uses a queue. Postfix · pop right then left, do L op R.</p>
       <h3>5 &nbsp; Which test?</h3>
-      <p><b>Unit</b> checks one function. <b>Integration</b> checks interfaces between units. <b>System</b> tests the whole product. <b>Acceptance</b> checks the customer’s needs.</p>
-      <p><b>Black box</b> uses the input/output specification. <b>White box</b> follows code paths. <b>Grey box</b> uses partial internal knowledge. <b>Exhaustive</b> tries every case. Check boundary values.</p>
+      <p><b>Unit</b> checks one function. <b>Integration</b> checks interfaces. <b>System</b> tests the whole product. <b>Acceptance</b> checks customer needs.</p>
+      <p><b>Black box</b> uses specifications. <b>White box</b> uses code paths. <b>Grey box</b> has partial internal knowledge. <b>Exhaustive</b> tries all cases. Test boundaries.</p>
+      <p><b>POFOD</b> ≈ failed requests ÷ total requests. <b>ROCOF</b> ≈ failures ÷ elapsed time.</p>
       <h3>6 &nbsp; UML symbols</h3>
       <pre>+ public    − private    # protected
 − radius: double
 + setRadius(r: double): void
 + area(): double const</pre>
-      <p><b>Hollow triangle</b> points to parent. <b>Diamond</b> sits at the whole. Hollow = aggregation. Filled = composition. Plain line = association.</p>
-      <p><code>1</code> exactly one · <code>0..1</code> optional · <code>0..*</code> any · <code>1..*</code> one or more. Read the far end for one object at the near end.</p>
-      <p><b>«include»</b> points to required behaviour. <b>«extend»</b> points to the base use case.</p>
+      <p><b>Hollow triangle</b> → parent. <b>Diamond</b> at whole. Hollow = aggregation. Filled = composition (part dies with whole). Line = association.</p>
+      <p><code>1</code> exactly one · <code>0..1</code> optional · <code>0..*</code> any · <code>1..*</code> one or more. For one here, read the far end.</p>
+      <p>Dashed arrows · Base <b>«include»</b> → required step. Optional action <b>«extend»</b> → base.</p>
     </div>
   </div>
-  <div class="foot"><span>Lectures 1-3, 1-5, 1-7 and 1-8 · Week 13 Testing and UML</span><span>6 of 19 choices</span></div>
+  <div class="foot"><span>Lectures 1-3, 1-5, 1-7 and 1-8 · Week 13 Testing and UML</span><span>C++ · Testing · UML</span></div>
 </section>
 <div class="jump" id="pack">
   <h2>Written reference</h2>

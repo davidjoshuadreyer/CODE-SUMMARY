@@ -69,7 +69,7 @@
     const next = names[i+1];
     $('#sheet').innerHTML = `<div class="between meta">
         <span>Quick check &nbsp; ${i+1} of 8</span>
-        <a href="final-code/index.html?v=final-m2#${topic}">Hand-copy section ${i+1} →</a>
+        <a href="final-code/index.html?v=split1#${topic}">Hand-copy section ${i+1} →</a>
       </div>
       <h2>${esc(q.name)}</h2>
       <form>
