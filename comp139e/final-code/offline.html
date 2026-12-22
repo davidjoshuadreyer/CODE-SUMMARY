@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>COMP 139E · Coding reference</title>
+<style>* { box-sizing:border-box }
+:root {
+  --ink:#172938; --muted:#516577; --border:#d5dfe2; --sea:#00665c;
+  --blue:#294e9b; --berry:#813b64; --type:Menlo,Consolas,'Liberation Mono',monospace;
+  --accent:var(--sea); --tint:#eaf6f1;
+}
+body { margin:0; background:#eef2f4; font:15px/1.47 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; color:var(--ink) }
+main { width:min(1160px,95%); display:grid; grid-template-columns:265px minmax(0,1fr); align-items:start; margin:auto; gap:30px; padding:24px 0 60px }
+a { color:var(--accent); text-underline-offset:3px }
+button, input { font:inherit; color:inherit }
+button { border:1px solid var(--border); color:var(--ink); background:white; border-radius:7px; padding:6px 10px; font-size:13px; font-weight:600; cursor:pointer }
+button:hover { border-color:var(--accent); color:var(--accent) }
+:focus-visible { outline:3px solid #c25c28; outline-offset:3px }
+aside { position:sticky; top:18px; max-height:calc(100svh - 36px); overflow:auto; padding:5px }
+.eyebrow, article header, .group { font-size:11px; font-weight:750; letter-spacing:1.45px; text-transform:uppercase }
+.eyebrow { color:var(--sea) }
+h1,h2,h3,p,pre,figure,dl,dd { margin:0 }
+h1 { font-size:31px; line-height:1.05; letter-spacing:-1.1px; margin-top:10px }
+aside p { font-size:13.5px; margin:11px 0 15px; color:var(--muted) }
+#find { background:#fff; color:var(--ink); font-size:14px; width:100%; padding:10px 12px; border-radius:8px; border:1px solid #c8d5d9 }
+.group { margin:20px 0 6px; color:var(--muted) }
+nav a { display:flex; align-items:center; gap:10px; padding:7px; margin-bottom:3px; border-radius:7px; font-size:14px; font-weight:560; text-decoration:none; color:var(--ink) }
+nav a b { color:var(--accent); font:700 13px var(--type) }
+nav a:hover, nav a[aria-current] { color:var(--accent); background:white }
+.aside-actions { border-top:1px solid #ccd8dc; padding-top:14px; margin-top:15px; display:flex; flex-wrap:wrap; gap:7px }
+.aside-actions button { flex:auto; padding:9px; font-size:13px }
+#print { background:var(--ink); border-color:var(--ink); color:white }
+.cpp { --accent:var(--blue); --tint:#ebf1fc }
+.uml { --accent:var(--berry); --tint:#f9eef5 }
+.book { display:grid; gap:24px; min-width:0; grid-template-columns:minmax(0,1fr) }
+article { background:#fff; border-radius:15px; box-shadow:0 5px 22px #132e4310; min-width:0; padding:32px 40px; scroll-margin-top:16px }
+article header, article footer, .toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px }
+article header { color:var(--accent); border-bottom:2px solid; padding-bottom:10px }
+article footer { border-top:1px solid var(--border); color:var(--muted); font-size:12px; padding-top:9px; margin-top:24px }
+article footer a { flex-shrink:0; font-weight:650; font-size:13px }
+article footer b { display:none }
+h2 { font-size:clamp(23px,3vw,33px); font-weight:760; letter-spacing:-1px; line-height:1.15; margin:19px 0 8px }
+.prompt { margin-bottom:17px; color:#334857; font-size:17px; font-weight:460 }
+h3 { margin:18px 0 8px; font-size:17px; letter-spacing:-.3px; color:var(--accent); line-height:1.26 }
+code,pre { font: .91em/1.46 var(--type); font-variant-ligatures:none }
+code { color:#213a5c; font-weight:620 }
+pre { padding:13px 16px; background:#f2f5f8; overflow:auto; font-size:14.5px; border-radius:9px; color:#1e2f45 }
+pre code { color:inherit; font:inherit }
+.keyword { color:#4a3e9c; font-weight:620 }
+.str { color:#923e13 }
+.comment { color:#356256 }
+.toolbar { margin:15px 0 6px; color:var(--accent); font-size:15px; font-weight:580; flex-wrap:wrap; gap:6px }
+.toolbar span { display:flex; gap:5px; flex-wrap:wrap }
+.toolbar button { padding:5px 9px; font-size:12px }
+.pair, .notes { display:grid; grid-template-columns:1fr 1fr; gap:21px; align-items:center; margin:16px 0 }
+.pair>* { min-width:0 }
+.pair .toolbar { margin-top:0 }
+.graph-row { grid-template-columns:1.32fr 1fr }
+.drawing { grid-template-columns:1.32fr 1fr }
+.notes { align-items:start }
+.note b { color:var(--accent); font-size:15px; display:block; margin-bottom:5px }
+.note p { margin:0 }
+figcaption { margin-top:7px; text-align:center; font-size:13px; color:var(--muted); line-height:1.35 }
+svg { width:100%; height:auto; display:block }
+.check { border-left:3px solid var(--accent); background:var(--tint); padding:10px 13px; margin-top:15px }
+.check b { color:var(--accent); margin-right:6px }
+dl>div { display:grid; grid-template-columns:28% 1fr; gap:18px; border-top:1px solid var(--border); padding:9px 0 }
+dt { font-weight:680 }
+table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; margin:10px 0; font-size:14px }
+td,th { padding:6px; border-bottom:1px solid var(--border); text-align:center }
+th:first-child { text-align:left; white-space:nowrap }
+thead { background:var(--tint); color:var(--accent) }
+.diagram { display:grid; grid-template-columns:41% 18% 41%; margin:14px 0; align-items:center }
+.classbox { border:1.5px solid var(--ink); border-radius:6px; overflow:hidden }
+.classbox b { display:block; text-align:center; padding:6px; background:var(--tint) }
+.classbox pre { background:white; font-size:13px; padding:7px 10px; color:var(--ink); border-radius:0; border-top:1px solid }
+.linkline { font-size:13px; text-align:center }
+.linkline>div { display:flex; justify-content:space-between; border-top:1.5px solid; padding:3px 6px 0; margin-top:2px; font-weight:600 }
+[hidden] { display:none!important }
+@media screen and (max-width:1030px) {
+  main { grid-template-columns:225px minmax(0,1fr); gap:14px }
+  article { padding:24px }
+  .pair { grid-template-columns:1fr }
+  .pair figure { max-width:425px; margin:auto }
+  .classbox pre { font-size:11px; white-space:pre-wrap; overflow-wrap:anywhere }
+}
+@media screen and (max-width:810px) {
+  main { display:block; width:min(94%,720px); padding-top:14px }
+  aside { position:static; max-height:none; overflow:visible; padding-bottom:20px }
+  h1 { font-size:28px }
+  nav { display:grid; grid-template-columns:1fr 1fr; column-gap:6px }
+  .group { grid-column:1/-1; font-size:10px; margin-top:12px }
+  nav a { background:white; font-size:13px; gap:7px; padding:7px; line-height:1.25 }
+  #find { font-size:16px }
+  article { scroll-margin-top:4px; overflow-wrap:anywhere }
+  article header { font-size:10px; letter-spacing:.65px }
+  .notes,dl>div { grid-template-columns:1fr; gap:5px }
+  .notes { gap:12px }
+  article footer { font-size:11px }
+  .prompt { font-size:16px }
+  pre { font-size:13px }
+}
+@media screen and (max-width:580px) {
+  .diagram { display:flex; flex-direction:column; align-items:center }
+  .classbox { width:100% }
+  .classbox pre { font-size:13px }
+  .linkline { height:84px; position:relative; left:50%; width:50%; margin-right:auto; border-left:1px solid; padding-left:8px; display:flex; align-items:center }
+  .linkline>div { position:absolute; top:0; left:0; bottom:0; border:none; padding:0 8px; flex-direction:column; gap:12px }
+  .inherits svg { width:70px; margin:26px auto; transform:rotate(90deg) }
+  article { padding:18px 14px }
+  .toolbar button { font-size:12px }
+  .toolbar { margin-top:13px }
+  pre { font-size:12.5px; padding:11px; white-space:pre-wrap; overflow-wrap:anywhere }
+  table { font-size:12px }
+  th,td { padding:5px 3px }
+  article header { font-size:9px }
+}
+@page { size:letter; margin:0 }
+@media print {
+  * { print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  body { margin:0; background:white; font:14.2px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif }
+  aside,.toolbar span,article footer a { display:none!important }
+  main,.book { display:block; margin:0; width:8.5in; padding:0 }
+  article { width:8.5in; height:11in; padding:36px 43px 37px; box-shadow:none; border-radius:0; break-after:page; display:flex; flex-direction:column }
+  article:last-child { break-after:auto }
+  article>* { flex-shrink:0 }
+  article footer { margin-top:auto; font-size:11.5px }
+  article footer b { display:block; color:var(--accent) }
+  h2 { font-size:28px; margin:15px 0 6px }
+  h3 { font-size:16px; margin:15px 0 7px }
+  .prompt { font-size:15.5px; margin-bottom:14px }
+  .toolbar { font-size:15px; margin:12px 0 6px }
+  pre { font-size:14px; line-height:1.36; padding:11px 14px; overflow:visible }
+  .cpp pre { font-size:13.45px; line-height:1.17 }
+  .cpp dl>div { padding:6px 0; grid-template-columns:27% 1fr }
+  #coordinates dl>div { grid-template-columns:29% 1fr }
+  #panels figure { max-width:298px; margin:auto }
+  #panels .pair { grid-template-columns:1.2fr 1fr }
+  #cosines .source pre { line-height:1.28 }
+  #cosines .graph-row { grid-template-columns:1.25fr 1fr }
+  #diagram dl>div, #panels dl>div, #cosines dl>div { padding:6px 0 }
+  #diagram .classbox b { padding:4px }
+  #diagram .notes { margin:8px 0 }
+  #panels td, #panels th { padding:4px }
+  #panels h3 { margin:10px 0 5px }
+  #panels .pair pre { line-height:1.27 }
+  #panels .pair figure { max-width:275px }
+  #panels table { margin:6px 0 }
+  #member .prompt { margin-bottom:9px }
+  .cpp .check { margin-top:10px; padding:7px 11px }
+  .cpp h3 { margin:10px 0 6px }
+  .check { margin-top:13px }
+  .pair,.notes { margin:12px 0 }
+  .note b { font-size:14.5px }
+  figcaption { font-size:12.5px }
+  dl>div { padding:8px 0; gap:14px }
+  .diagram { margin:12px 0 }
+  .uml .classbox pre { padding:6px 9px }
+  .uml section>p:not(.prompt) { margin-top:8px }
+  .uml .example pre { font-size:13px }
+}
+.bonus { border:1px solid var(--border); padding:11px 14px; margin:12px 0 18px; border-radius:10px; font-size:14px }
+.bonus summary { color:var(--accent); font-weight:650; cursor:pointer }
+.bonus p { margin:10px 0 }
+@media print { .bonus { display:none!important } }</style>
+<noscript><style>.aside-actions,.toolbar span,#find {display:none}</style></noscript>
+</head>
+<body id="top">
+<main>
+<aside>
+  <div class="eyebrow">COMP 139E &nbsp; / &nbsp; Coding · 40%</div>
+  <h1>Coding reference</h1>
+  <p>Start with pages 1-3 for MATLAB, C++ and UML. These are practice predictions based on the slides, labs and midterm.</p>
+  <input type="search" id="find" aria-label="Search topics, prompts and code" placeholder="Find a topic or command">
+  <nav aria-label="Coding questions"><div class="group" id="start">Likely questions</div><a class="matlab" href="#cosines" data-terms="MATLAB frequency amplitude overlay sine cosine draw sketch wave graph" data-group="start">
+      <b>01</b><span>One curve or a family</span></a><a class="cpp" href="#coordinates" data-terms="C++ constructor class inherited override point force method radius values objects push_back" data-group="start">
+      <b>02</b><span>Inheritance and a vector</span></a><a class="uml" href="#diagram" data-terms="UML association composition multiplicity generalization class diagram inheritance diamond bank" data-group="start">
+      <b>03</b><span>Class boxes and links</span></a><div class="group" id="math">MATLAB variations</div><a class="matlab" href="#drawing" data-terms="MATLAB polygon shape circle arc ellipse triangle house window radius axis equal" data-group="math">
+      <b>04</b><span>Vertices, circles and arcs</span></a><a class="matlab" href="#transform" data-terms="MATLAB transformation translation rotation scale rocket matrix homogeneous coordinates" data-group="math">
+      <b>05</b><span>Translate, rotate or scale</span></a><a class="matlab" href="#panels" data-terms="MATLAB bar plot subplot axes label legend markers sketch square grid" data-group="math">
+      <b>06</b><span>Subplots and bar heights</span></a><div class="group" id="classes">C++ variations</div><a class="cpp" href="#member" data-terms="C++ mean average grades member inside sum bonus remove pass threshold" data-group="classes">
+      <b>07</b><span>Store values and average</span></a><a class="cpp" href="#mixed" data-terms="C++ polymorphism dynamic dispatch virtual base class iterator shape slicing arrow ticket" data-group="classes">
+      <b>08</b><span>Mixed types and pointers</span></a></nav>
+  <p id="empty" hidden>No matches. Try “plot”, “vector” or “UML”.</p>
+  <div class="aside-actions"><button id="print">Print / PDF</button><button id="save">Save offline</button></div>
+  <p>One self-contained file. Open it in a browser without Wi-Fi. Run each MATLAB script separately. Compile one C++ file at a time using C++11 or later.</p>
+</aside>
+<div class="book"><article id="cosines" class="matlab" aria-labelledby="heading-cosines">
+    <header><span>COMP 139E &nbsp; / &nbsp; MATLAB</span><span>Start here &nbsp; · &nbsp; 01 / 08</span></header>
+    <section><h2 id="heading-cosines">Recreate the curves in one loop</h2>
+      <p class="prompt">Draw eight curves from 0 to 2π in steps of π/100. They all cross zero together. Match the starting heights, axes and grid in the figure.</p><div class="pair graph-row">
+    <figure><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 480 211"
+      role="img" aria-label="The curves start at plus and minus 2, 3, 4, 5.
+    They meet at zero near x = 1.57, reach their opposite heights near 3.14,
+    meet again near 4.71 and return to their starting heights near 6.28.
+    The horizontal axis runs from 0 to 7 and the vertical axis from −5 to 5." font-family="system-ui, sans-serif" font-size="16">
+    <title>Overlaid curves</title>
+    <rect width="480" height="211" fill="white"/>
+    <g fill="none">
+      <path d="M38 11v175M99 11v175M160 11v175M221 11v175M282 11v175M343 11v175M404 11v175M465 11v175M33 181h432M33 164h432M33 147h432M33 130h432M33 113h432M33 96h432M33 79h432M33 62h432M33 45h432M33 28h432M33 11h432" stroke="#d8e0ea"/>
+      <path d="M38 96h427" stroke="#9aa9bc"/>
+      <rect x="38" y="11" width="427" height="170" stroke="#45566d" stroke-width="1.3"/>
+      <g stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><polyline stroke="#0065ab" points="38.00,62.00 39.92,62.02 41.83,62.07 43.75,62.15 45.67,62.27 47.58,62.42 49.50,62.60 51.41,62.82 53.33,63.07 55.25,63.35 57.16,63.66 59.08,64.01 61.00,64.39 62.91,64.80 64.83,65.24 66.75,65.71 68.66,66.21 70.58,66.73 72.49,67.29 74.41,67.88 76.33,68.49 78.24,69.13 80.16,69.80 82.08,70.50 83.99,71.22 85.91,71.96 87.83,72.73 89.74,73.52 91.66,74.33 93.57,75.16 95.49,76.02 97.41,76.89 99.32,77.78 101.24,78.69 103.16,79.62 105.07,80.56 106.99,81.52 108.91,82.50 110.82,83.48 112.74,84.48 114.65,85.49 116.57,86.51 118.49,87.54 120.40,88.58 122.32,89.63 124.24,90.68 126.15,91.74 128.07,92.80 129.99,93.87 131.90,94.93 133.82,96.00 135.73,97.07 137.65,98.13 139.57,99.20 141.48,100.26 143.40,101.32 145.32,102.37 147.23,103.42 149.15,104.46 151.07,105.49 152.98,106.51 154.90,107.52 156.82,108.52 158.73,109.50 160.65,110.48 162.56,111.44 164.48,112.38 166.40,113.31 168.31,114.22 170.23,115.11 172.15,115.98 174.06,116.84 175.98,117.67 177.90,118.48 179.81,119.27 181.73,120.04 183.64,120.78 185.56,121.50 187.48,122.20 189.39,122.87 191.31,123.51 193.23,124.12 195.14,124.71 197.06,125.27 198.98,125.79 200.89,126.29 202.81,126.76 204.72,127.20 206.64,127.61 208.56,127.99 210.47,128.34 212.39,128.65 214.31,128.93 216.22,129.18 218.14,129.40 220.06,129.58 221.97,129.73 223.89,129.85 225.80,129.93 227.72,129.98 229.64,130.00 231.55,129.98 233.47,129.93 235.39,129.85 237.30,129.73 239.22,129.58 241.14,129.40 243.05,129.18 244.97,128.93 246.88,128.65 248.80,128.34 250.72,127.99 252.63,127.61 254.55,127.20 256.47,126.76 258.38,126.29 260.30,125.79 262.22,125.27 264.13,124.71 266.05,124.12 267.96,123.51 269.88,122.87 271.80,122.20 273.71,121.50 275.63,120.78 277.55,120.04 279.46,119.27 281.38,118.48 283.30,117.67 285.21,116.84 287.13,115.98 289.04,115.11 290.96,114.22 292.88,113.31 294.79,112.38 296.71,111.44 298.63,110.48 300.54,109.50 302.46,108.52 304.38,107.52 306.29,106.51 308.21,105.49 310.12,104.46 312.04,103.42 313.96,102.37 315.87,101.32 317.79,100.26 319.71,99.20 321.62,98.13 323.54,97.07 325.46,96.00 327.37,94.93 329.29,93.87 331.20,92.80 333.12,91.74 335.04,90.68 336.95,89.63 338.87,88.58 340.79,87.54 342.70,86.51 344.62,85.49 346.54,84.48 348.45,83.48 350.37,82.50 352.28,81.52 354.20,80.56 356.12,79.62 358.03,78.69 359.95,77.78 361.87,76.89 363.78,76.02 365.70,75.16 367.62,74.33 369.53,73.52 371.45,72.73 373.37,71.96 375.28,71.22 377.20,70.50 379.11,69.80 381.03,69.13 382.95,68.49 384.86,67.88 386.78,67.29 388.70,66.73 390.61,66.21 392.53,65.71 394.45,65.24 396.36,64.80 398.28,64.39 400.19,64.01 402.11,63.66 404.03,63.35 405.94,63.07 407.86,62.82 409.78,62.60 411.69,62.42 413.61,62.27 415.53,62.15 417.44,62.07 419.36,62.02 421.27,62.00"/><polyline stroke="#cc5116" points="38.00,45.00 39.92,45.03 41.83,45.10 43.75,45.23 45.67,45.40 47.58,45.63 49.50,45.90 51.41,46.23 53.33,46.60 55.25,47.03 57.16,47.50 59.08,48.02 61.00,48.58 62.91,49.19 64.83,49.85 66.75,50.56 68.66,51.31 70.58,52.10 72.49,52.94 74.41,53.82 76.33,54.74 78.24,55.70 80.16,56.70 82.08,57.74 83.99,58.82 85.91,59.94 87.83,61.09 89.74,62.27 91.66,63.49 93.57,64.74 95.49,66.02 97.41,67.33 99.32,68.67 101.24,70.04 103.16,71.43 105.07,72.85 106.99,74.29 108.91,75.75 110.82,77.23 112.74,78.72 114.65,80.24 116.57,81.77 118.49,83.32 120.40,84.87 122.32,86.44 124.24,88.02 126.15,89.61 128.07,91.20 129.99,92.80 131.90,94.40 133.82,96.00 135.73,97.60 137.65,99.20 139.57,100.80 141.48,102.39 143.40,103.98 145.32,105.56 147.23,107.13 149.15,108.68 151.07,110.23 152.98,111.76 154.90,113.28 156.82,114.77 158.73,116.25 160.65,117.71 162.56,119.15 164.48,120.57 166.40,121.96 168.31,123.33 170.23,124.67 172.15,125.98 174.06,127.26 175.98,128.51 177.90,129.73 179.81,130.91 181.73,132.06 183.64,133.18 185.56,134.26 187.48,135.30 189.39,136.30 191.31,137.26 193.23,138.18 195.14,139.06 197.06,139.90 198.98,140.69 200.89,141.44 202.81,142.15 204.72,142.81 206.64,143.42 208.56,143.98 210.47,144.50 212.39,144.97 214.31,145.40 216.22,145.77 218.14,146.10 220.06,146.37 221.97,146.60 223.89,146.77 225.80,146.90 227.72,146.97 229.64,147.00 231.55,146.97 233.47,146.90 235.39,146.77 237.30,146.60 239.22,146.37 241.14,146.10 243.05,145.77 244.97,145.40 246.88,144.97 248.80,144.50 250.72,143.98 252.63,143.42 254.55,142.81 256.47,142.15 258.38,141.44 260.30,140.69 262.22,139.90 264.13,139.06 266.05,138.18 267.96,137.26 269.88,136.30 271.80,135.30 273.71,134.26 275.63,133.18 277.55,132.06 279.46,130.91 281.38,129.73 283.30,128.51 285.21,127.26 287.13,125.98 289.04,124.67 290.96,123.33 292.88,121.96 294.79,120.57 296.71,119.15 298.63,117.71 300.54,116.25 302.46,114.77 304.38,113.28 306.29,111.76 308.21,110.23 310.12,108.68 312.04,107.13 313.96,105.56 315.87,103.98 317.79,102.39 319.71,100.80 321.62,99.20 323.54,97.60 325.46,96.00 327.37,94.40 329.29,92.80 331.20,91.20 333.12,89.61 335.04,88.02 336.95,86.44 338.87,84.87 340.79,83.32 342.70,81.77 344.62,80.24 346.54,78.72 348.45,77.23 350.37,75.75 352.28,74.29 354.20,72.85 356.12,71.43 358.03,70.04 359.95,68.67 361.87,67.33 363.78,66.02 365.70,64.74 367.62,63.49 369.53,62.27 371.45,61.09 373.37,59.94 375.28,58.82 377.20,57.74 379.11,56.70 381.03,55.70 382.95,54.74 384.86,53.82 386.78,52.94 388.70,52.10 390.61,51.31 392.53,50.56 394.45,49.85 396.36,49.19 398.28,48.58 400.19,48.02 402.11,47.50 404.03,47.03 405.94,46.60 407.86,46.23 409.78,45.90 411.69,45.63 413.61,45.40 415.53,45.23 417.44,45.10 419.36,45.03 421.27,45.00"/><polyline stroke="#946500" points="38.00,28.00 39.92,28.03 41.83,28.13 43.75,28.30 45.67,28.54 47.58,28.84 49.50,29.20 51.41,29.64 53.33,30.14 55.25,30.70 57.16,31.33 59.08,32.02 61.00,32.78 62.91,33.59 64.83,34.47 66.75,35.41 68.66,36.41 70.58,37.47 72.49,38.59 74.41,39.76 76.33,40.99 78.24,42.27 80.16,43.61 82.08,44.99 83.99,46.43 85.91,47.92 87.83,49.45 89.74,51.03 91.66,52.66 93.57,54.32 95.49,56.03 97.41,57.78 99.32,59.56 101.24,61.39 103.16,63.24 105.07,65.13 106.99,67.05 108.91,68.99 110.82,70.97 112.74,72.97 114.65,74.99 116.57,77.03 118.49,79.09 120.40,81.17 122.32,83.26 124.24,85.36 126.15,87.48 128.07,89.60 129.99,91.73 131.90,93.86 133.82,96.00 135.73,98.14 137.65,100.27 139.57,102.40 141.48,104.52 143.40,106.64 145.32,108.74 147.23,110.83 149.15,112.91 151.07,114.97 152.98,117.01 154.90,119.03 156.82,121.03 158.73,123.01 160.65,124.95 162.56,126.87 164.48,128.76 166.40,130.61 168.31,132.44 170.23,134.22 172.15,135.97 174.06,137.68 175.98,139.34 177.90,140.97 179.81,142.55 181.73,144.08 183.64,145.57 185.56,147.01 187.48,148.39 189.39,149.73 191.31,151.01 193.23,152.24 195.14,153.41 197.06,154.53 198.98,155.59 200.89,156.59 202.81,157.53 204.72,158.41 206.64,159.22 208.56,159.98 210.47,160.67 212.39,161.30 214.31,161.86 216.22,162.36 218.14,162.80 220.06,163.16 221.97,163.46 223.89,163.70 225.80,163.87 227.72,163.97 229.64,164.00 231.55,163.97 233.47,163.87 235.39,163.70 237.30,163.46 239.22,163.16 241.14,162.80 243.05,162.36 244.97,161.86 246.88,161.30 248.80,160.67 250.72,159.98 252.63,159.22 254.55,158.41 256.47,157.53 258.38,156.59 260.30,155.59 262.22,154.53 264.13,153.41 266.05,152.24 267.96,151.01 269.88,149.73 271.80,148.39 273.71,147.01 275.63,145.57 277.55,144.08 279.46,142.55 281.38,140.97 283.30,139.34 285.21,137.68 287.13,135.97 289.04,134.22 290.96,132.44 292.88,130.61 294.79,128.76 296.71,126.87 298.63,124.95 300.54,123.01 302.46,121.03 304.38,119.03 306.29,117.01 308.21,114.97 310.12,112.91 312.04,110.83 313.96,108.74 315.87,106.64 317.79,104.52 319.71,102.40 321.62,100.27 323.54,98.14 325.46,96.00 327.37,93.86 329.29,91.73 331.20,89.60 333.12,87.48 335.04,85.36 336.95,83.26 338.87,81.17 340.79,79.09 342.70,77.03 344.62,74.99 346.54,72.97 348.45,70.97 350.37,68.99 352.28,67.05 354.20,65.13 356.12,63.24 358.03,61.39 359.95,59.56 361.87,57.78 363.78,56.03 365.70,54.32 367.62,52.66 369.53,51.03 371.45,49.45 373.37,47.92 375.28,46.43 377.20,44.99 379.11,43.61 381.03,42.27 382.95,40.99 384.86,39.76 386.78,38.59 388.70,37.47 390.61,36.41 392.53,35.41 394.45,34.47 396.36,33.59 398.28,32.78 400.19,32.02 402.11,31.33 404.03,30.70 405.94,30.14 407.86,29.64 409.78,29.20 411.69,28.84 413.61,28.54 415.53,28.30 417.44,28.13 419.36,28.03 421.27,28.00"/><polyline stroke="#823c9f" points="38.00,11.00 39.92,11.04 41.83,11.17 43.75,11.38 45.67,11.67 47.58,12.05 49.50,12.51 51.41,13.05 53.33,13.67 55.25,14.38 57.16,15.16 59.08,16.03 61.00,16.97 62.91,17.99 64.83,19.09 66.75,20.26 68.66,21.51 70.58,22.84 72.49,24.23 74.41,25.70 76.33,27.23 78.24,28.84 80.16,30.51 82.08,32.24 83.99,34.04 85.91,35.90 87.83,37.81 89.74,39.79 91.66,41.82 93.57,43.90 95.49,46.04 97.41,48.22 99.32,50.45 101.24,52.73 103.16,55.05 105.07,57.41 106.99,59.81 108.91,62.24 110.82,64.71 112.74,67.21 114.65,69.73 116.57,72.29 118.49,74.86 120.40,77.46 122.32,80.07 124.24,82.70 126.15,85.35 128.07,88.00 129.99,90.66 131.90,93.33 133.82,96.00 135.73,98.67 137.65,101.34 139.57,104.00 141.48,106.65 143.40,109.30 145.32,111.93 147.23,114.54 149.15,117.14 151.07,119.71 152.98,122.27 154.90,124.79 156.82,127.29 158.73,129.76 160.65,132.19 162.56,134.59 164.48,136.95 166.40,139.27 168.31,141.55 170.23,143.78 172.15,145.96 174.06,148.10 175.98,150.18 177.90,152.21 179.81,154.19 181.73,156.10 183.64,157.96 185.56,159.76 187.48,161.49 189.39,163.16 191.31,164.77 193.23,166.30 195.14,167.77 197.06,169.16 198.98,170.49 200.89,171.74 202.81,172.91 204.72,174.01 206.64,175.03 208.56,175.97 210.47,176.84 212.39,177.62 214.31,178.33 216.22,178.95 218.14,179.49 220.06,179.95 221.97,180.33 223.89,180.62 225.80,180.83 227.72,180.96 229.64,181.00 231.55,180.96 233.47,180.83 235.39,180.62 237.30,180.33 239.22,179.95 241.14,179.49 243.05,178.95 244.97,178.33 246.88,177.62 248.80,176.84 250.72,175.97 252.63,175.03 254.55,174.01 256.47,172.91 258.38,171.74 260.30,170.49 262.22,169.16 264.13,167.77 266.05,166.30 267.96,164.77 269.88,163.16 271.80,161.49 273.71,159.76 275.63,157.96 277.55,156.10 279.46,154.19 281.38,152.21 283.30,150.18 285.21,148.10 287.13,145.96 289.04,143.78 290.96,141.55 292.88,139.27 294.79,136.95 296.71,134.59 298.63,132.19 300.54,129.76 302.46,127.29 304.38,124.79 306.29,122.27 308.21,119.71 310.12,117.14 312.04,114.54 313.96,111.93 315.87,109.30 317.79,106.65 319.71,104.00 321.62,101.34 323.54,98.67 325.46,96.00 327.37,93.33 329.29,90.66 331.20,88.00 333.12,85.35 335.04,82.70 336.95,80.07 338.87,77.46 340.79,74.86 342.70,72.29 344.62,69.73 346.54,67.21 348.45,64.71 350.37,62.24 352.28,59.81 354.20,57.41 356.12,55.05 358.03,52.73 359.95,50.45 361.87,48.22 363.78,46.04 365.70,43.90 367.62,41.82 369.53,39.79 371.45,37.81 373.37,35.90 375.28,34.04 377.20,32.24 379.11,30.51 381.03,28.84 382.95,27.23 384.86,25.70 386.78,24.23 388.70,22.84 390.61,21.51 392.53,20.26 394.45,19.09 396.36,17.99 398.28,16.97 400.19,16.03 402.11,15.16 404.03,14.38 405.94,13.67 407.86,13.05 409.78,12.51 411.69,12.05 413.61,11.67 415.53,11.38 417.44,11.17 419.36,11.04 421.27,11.00"/><polyline stroke="#327728" points="38.00,130.00 39.92,129.98 41.83,129.93 43.75,129.85 45.67,129.73 47.58,129.58 49.50,129.40 51.41,129.18 53.33,128.93 55.25,128.65 57.16,128.34 59.08,127.99 61.00,127.61 62.91,127.20 64.83,126.76 66.75,126.29 68.66,125.79 70.58,125.27 72.49,124.71 74.41,124.12 76.33,123.51 78.24,122.87 80.16,122.20 82.08,121.50 83.99,120.78 85.91,120.04 87.83,119.27 89.74,118.48 91.66,117.67 93.57,116.84 95.49,115.98 97.41,115.11 99.32,114.22 101.24,113.31 103.16,112.38 105.07,111.44 106.99,110.48 108.91,109.50 110.82,108.52 112.74,107.52 114.65,106.51 116.57,105.49 118.49,104.46 120.40,103.42 122.32,102.37 124.24,101.32 126.15,100.26 128.07,99.20 129.99,98.13 131.90,97.07 133.82,96.00 135.73,94.93 137.65,93.87 139.57,92.80 141.48,91.74 143.40,90.68 145.32,89.63 147.23,88.58 149.15,87.54 151.07,86.51 152.98,85.49 154.90,84.48 156.82,83.48 158.73,82.50 160.65,81.52 162.56,80.56 164.48,79.62 166.40,78.69 168.31,77.78 170.23,76.89 172.15,76.02 174.06,75.16 175.98,74.33 177.90,73.52 179.81,72.73 181.73,71.96 183.64,71.22 185.56,70.50 187.48,69.80 189.39,69.13 191.31,68.49 193.23,67.88 195.14,67.29 197.06,66.73 198.98,66.21 200.89,65.71 202.81,65.24 204.72,64.80 206.64,64.39 208.56,64.01 210.47,63.66 212.39,63.35 214.31,63.07 216.22,62.82 218.14,62.60 220.06,62.42 221.97,62.27 223.89,62.15 225.80,62.07 227.72,62.02 229.64,62.00 231.55,62.02 233.47,62.07 235.39,62.15 237.30,62.27 239.22,62.42 241.14,62.60 243.05,62.82 244.97,63.07 246.88,63.35 248.80,63.66 250.72,64.01 252.63,64.39 254.55,64.80 256.47,65.24 258.38,65.71 260.30,66.21 262.22,66.73 264.13,67.29 266.05,67.88 267.96,68.49 269.88,69.13 271.80,69.80 273.71,70.50 275.63,71.22 277.55,71.96 279.46,72.73 281.38,73.52 283.30,74.33 285.21,75.16 287.13,76.02 289.04,76.89 290.96,77.78 292.88,78.69 294.79,79.62 296.71,80.56 298.63,81.52 300.54,82.50 302.46,83.48 304.38,84.48 306.29,85.49 308.21,86.51 310.12,87.54 312.04,88.58 313.96,89.63 315.87,90.68 317.79,91.74 319.71,92.80 321.62,93.87 323.54,94.93 325.46,96.00 327.37,97.07 329.29,98.13 331.20,99.20 333.12,100.26 335.04,101.32 336.95,102.37 338.87,103.42 340.79,104.46 342.70,105.49 344.62,106.51 346.54,107.52 348.45,108.52 350.37,109.50 352.28,110.48 354.20,111.44 356.12,112.38 358.03,113.31 359.95,114.22 361.87,115.11 363.78,115.98 365.70,116.84 367.62,117.67 369.53,118.48 371.45,119.27 373.37,120.04 375.28,120.78 377.20,121.50 379.11,122.20 381.03,122.87 382.95,123.51 384.86,124.12 386.78,124.71 388.70,125.27 390.61,125.79 392.53,126.29 394.45,126.76 396.36,127.20 398.28,127.61 400.19,127.99 402.11,128.34 404.03,128.65 405.94,128.93 407.86,129.18 409.78,129.40 411.69,129.58 413.61,129.73 415.53,129.85 417.44,129.93 419.36,129.98 421.27,130.00"/><polyline stroke="#007f92" points="38.00,147.00 39.92,146.97 41.83,146.90 43.75,146.77 45.67,146.60 47.58,146.37 49.50,146.10 51.41,145.77 53.33,145.40 55.25,144.97 57.16,144.50 59.08,143.98 61.00,143.42 62.91,142.81 64.83,142.15 66.75,141.44 68.66,140.69 70.58,139.90 72.49,139.06 74.41,138.18 76.33,137.26 78.24,136.30 80.16,135.30 82.08,134.26 83.99,133.18 85.91,132.06 87.83,130.91 89.74,129.73 91.66,128.51 93.57,127.26 95.49,125.98 97.41,124.67 99.32,123.33 101.24,121.96 103.16,120.57 105.07,119.15 106.99,117.71 108.91,116.25 110.82,114.77 112.74,113.28 114.65,111.76 116.57,110.23 118.49,108.68 120.40,107.13 122.32,105.56 124.24,103.98 126.15,102.39 128.07,100.80 129.99,99.20 131.90,97.60 133.82,96.00 135.73,94.40 137.65,92.80 139.57,91.20 141.48,89.61 143.40,88.02 145.32,86.44 147.23,84.87 149.15,83.32 151.07,81.77 152.98,80.24 154.90,78.72 156.82,77.23 158.73,75.75 160.65,74.29 162.56,72.85 164.48,71.43 166.40,70.04 168.31,68.67 170.23,67.33 172.15,66.02 174.06,64.74 175.98,63.49 177.90,62.27 179.81,61.09 181.73,59.94 183.64,58.82 185.56,57.74 187.48,56.70 189.39,55.70 191.31,54.74 193.23,53.82 195.14,52.94 197.06,52.10 198.98,51.31 200.89,50.56 202.81,49.85 204.72,49.19 206.64,48.58 208.56,48.02 210.47,47.50 212.39,47.03 214.31,46.60 216.22,46.23 218.14,45.90 220.06,45.63 221.97,45.40 223.89,45.23 225.80,45.10 227.72,45.03 229.64,45.00 231.55,45.03 233.47,45.10 235.39,45.23 237.30,45.40 239.22,45.63 241.14,45.90 243.05,46.23 244.97,46.60 246.88,47.03 248.80,47.50 250.72,48.02 252.63,48.58 254.55,49.19 256.47,49.85 258.38,50.56 260.30,51.31 262.22,52.10 264.13,52.94 266.05,53.82 267.96,54.74 269.88,55.70 271.80,56.70 273.71,57.74 275.63,58.82 277.55,59.94 279.46,61.09 281.38,62.27 283.30,63.49 285.21,64.74 287.13,66.02 289.04,67.33 290.96,68.67 292.88,70.04 294.79,71.43 296.71,72.85 298.63,74.29 300.54,75.75 302.46,77.23 304.38,78.72 306.29,80.24 308.21,81.77 310.12,83.32 312.04,84.87 313.96,86.44 315.87,88.02 317.79,89.61 319.71,91.20 321.62,92.80 323.54,94.40 325.46,96.00 327.37,97.60 329.29,99.20 331.20,100.80 333.12,102.39 335.04,103.98 336.95,105.56 338.87,107.13 340.79,108.68 342.70,110.23 344.62,111.76 346.54,113.28 348.45,114.77 350.37,116.25 352.28,117.71 354.20,119.15 356.12,120.57 358.03,121.96 359.95,123.33 361.87,124.67 363.78,125.98 365.70,127.26 367.62,128.51 369.53,129.73 371.45,130.91 373.37,132.06 375.28,133.18 377.20,134.26 379.11,135.30 381.03,136.30 382.95,137.26 384.86,138.18 386.78,139.06 388.70,139.90 390.61,140.69 392.53,141.44 394.45,142.15 396.36,142.81 398.28,143.42 400.19,143.98 402.11,144.50 404.03,144.97 405.94,145.40 407.86,145.77 409.78,146.10 411.69,146.37 413.61,146.60 415.53,146.77 417.44,146.90 419.36,146.97 421.27,147.00"/><polyline stroke="#ba2c55" points="38.00,164.00 39.92,163.97 41.83,163.87 43.75,163.70 45.67,163.46 47.58,163.16 49.50,162.80 51.41,162.36 53.33,161.86 55.25,161.30 57.16,160.67 59.08,159.98 61.00,159.22 62.91,158.41 64.83,157.53 66.75,156.59 68.66,155.59 70.58,154.53 72.49,153.41 74.41,152.24 76.33,151.01 78.24,149.73 80.16,148.39 82.08,147.01 83.99,145.57 85.91,144.08 87.83,142.55 89.74,140.97 91.66,139.34 93.57,137.68 95.49,135.97 97.41,134.22 99.32,132.44 101.24,130.61 103.16,128.76 105.07,126.87 106.99,124.95 108.91,123.01 110.82,121.03 112.74,119.03 114.65,117.01 116.57,114.97 118.49,112.91 120.40,110.83 122.32,108.74 124.24,106.64 126.15,104.52 128.07,102.40 129.99,100.27 131.90,98.14 133.82,96.00 135.73,93.86 137.65,91.73 139.57,89.60 141.48,87.48 143.40,85.36 145.32,83.26 147.23,81.17 149.15,79.09 151.07,77.03 152.98,74.99 154.90,72.97 156.82,70.97 158.73,68.99 160.65,67.05 162.56,65.13 164.48,63.24 166.40,61.39 168.31,59.56 170.23,57.78 172.15,56.03 174.06,54.32 175.98,52.66 177.90,51.03 179.81,49.45 181.73,47.92 183.64,46.43 185.56,44.99 187.48,43.61 189.39,42.27 191.31,40.99 193.23,39.76 195.14,38.59 197.06,37.47 198.98,36.41 200.89,35.41 202.81,34.47 204.72,33.59 206.64,32.78 208.56,32.02 210.47,31.33 212.39,30.70 214.31,30.14 216.22,29.64 218.14,29.20 220.06,28.84 221.97,28.54 223.89,28.30 225.80,28.13 227.72,28.03 229.64,28.00 231.55,28.03 233.47,28.13 235.39,28.30 237.30,28.54 239.22,28.84 241.14,29.20 243.05,29.64 244.97,30.14 246.88,30.70 248.80,31.33 250.72,32.02 252.63,32.78 254.55,33.59 256.47,34.47 258.38,35.41 260.30,36.41 262.22,37.47 264.13,38.59 266.05,39.76 267.96,40.99 269.88,42.27 271.80,43.61 273.71,44.99 275.63,46.43 277.55,47.92 279.46,49.45 281.38,51.03 283.30,52.66 285.21,54.32 287.13,56.03 289.04,57.78 290.96,59.56 292.88,61.39 294.79,63.24 296.71,65.13 298.63,67.05 300.54,68.99 302.46,70.97 304.38,72.97 306.29,74.99 308.21,77.03 310.12,79.09 312.04,81.17 313.96,83.26 315.87,85.36 317.79,87.48 319.71,89.60 321.62,91.73 323.54,93.86 325.46,96.00 327.37,98.14 329.29,100.27 331.20,102.40 333.12,104.52 335.04,106.64 336.95,108.74 338.87,110.83 340.79,112.91 342.70,114.97 344.62,117.01 346.54,119.03 348.45,121.03 350.37,123.01 352.28,124.95 354.20,126.87 356.12,128.76 358.03,130.61 359.95,132.44 361.87,134.22 363.78,135.97 365.70,137.68 367.62,139.34 369.53,140.97 371.45,142.55 373.37,144.08 375.28,145.57 377.20,147.01 379.11,148.39 381.03,149.73 382.95,151.01 384.86,152.24 386.78,153.41 388.70,154.53 390.61,155.59 392.53,156.59 394.45,157.53 396.36,158.41 398.28,159.22 400.19,159.98 402.11,160.67 404.03,161.30 405.94,161.86 407.86,162.36 409.78,162.80 411.69,163.16 413.61,163.46 415.53,163.70 417.44,163.87 419.36,163.97 421.27,164.00"/><polyline stroke="#344894" points="38.00,181.00 39.92,180.96 41.83,180.83 43.75,180.62 45.67,180.33 47.58,179.95 49.50,179.49 51.41,178.95 53.33,178.33 55.25,177.62 57.16,176.84 59.08,175.97 61.00,175.03 62.91,174.01 64.83,172.91 66.75,171.74 68.66,170.49 70.58,169.16 72.49,167.77 74.41,166.30 76.33,164.77 78.24,163.16 80.16,161.49 82.08,159.76 83.99,157.96 85.91,156.10 87.83,154.19 89.74,152.21 91.66,150.18 93.57,148.10 95.49,145.96 97.41,143.78 99.32,141.55 101.24,139.27 103.16,136.95 105.07,134.59 106.99,132.19 108.91,129.76 110.82,127.29 112.74,124.79 114.65,122.27 116.57,119.71 118.49,117.14 120.40,114.54 122.32,111.93 124.24,109.30 126.15,106.65 128.07,104.00 129.99,101.34 131.90,98.67 133.82,96.00 135.73,93.33 137.65,90.66 139.57,88.00 141.48,85.35 143.40,82.70 145.32,80.07 147.23,77.46 149.15,74.86 151.07,72.29 152.98,69.73 154.90,67.21 156.82,64.71 158.73,62.24 160.65,59.81 162.56,57.41 164.48,55.05 166.40,52.73 168.31,50.45 170.23,48.22 172.15,46.04 174.06,43.90 175.98,41.82 177.90,39.79 179.81,37.81 181.73,35.90 183.64,34.04 185.56,32.24 187.48,30.51 189.39,28.84 191.31,27.23 193.23,25.70 195.14,24.23 197.06,22.84 198.98,21.51 200.89,20.26 202.81,19.09 204.72,17.99 206.64,16.97 208.56,16.03 210.47,15.16 212.39,14.38 214.31,13.67 216.22,13.05 218.14,12.51 220.06,12.05 221.97,11.67 223.89,11.38 225.80,11.17 227.72,11.04 229.64,11.00 231.55,11.04 233.47,11.17 235.39,11.38 237.30,11.67 239.22,12.05 241.14,12.51 243.05,13.05 244.97,13.67 246.88,14.38 248.80,15.16 250.72,16.03 252.63,16.97 254.55,17.99 256.47,19.09 258.38,20.26 260.30,21.51 262.22,22.84 264.13,24.23 266.05,25.70 267.96,27.23 269.88,28.84 271.80,30.51 273.71,32.24 275.63,34.04 277.55,35.90 279.46,37.81 281.38,39.79 283.30,41.82 285.21,43.90 287.13,46.04 289.04,48.22 290.96,50.45 292.88,52.73 294.79,55.05 296.71,57.41 298.63,59.81 300.54,62.24 302.46,64.71 304.38,67.21 306.29,69.73 308.21,72.29 310.12,74.86 312.04,77.46 313.96,80.07 315.87,82.70 317.79,85.35 319.71,88.00 321.62,90.66 323.54,93.33 325.46,96.00 327.37,98.67 329.29,101.34 331.20,104.00 333.12,106.65 335.04,109.30 336.95,111.93 338.87,114.54 340.79,117.14 342.70,119.71 344.62,122.27 346.54,124.79 348.45,127.29 350.37,129.76 352.28,132.19 354.20,134.59 356.12,136.95 358.03,139.27 359.95,141.55 361.87,143.78 363.78,145.96 365.70,148.10 367.62,150.18 369.53,152.21 371.45,154.19 373.37,156.10 375.28,157.96 377.20,159.76 379.11,161.49 381.03,163.16 382.95,164.77 384.86,166.30 386.78,167.77 388.70,169.16 390.61,170.49 392.53,171.74 394.45,172.91 396.36,174.01 398.28,175.03 400.19,175.97 402.11,176.84 404.03,177.62 405.94,178.33 407.86,178.95 409.78,179.49 411.69,179.95 413.61,180.33 415.53,180.62 417.44,180.83 419.36,180.96 421.27,181.00"/></g>
+    </g>
+    <g text-anchor="middle" fill="#28394c"><text x="38" y="203">0</text><text x="99" y="203">1</text><text x="160" y="203">2</text><text x="221" y="203">3</text><text x="282" y="203">4</text><text x="343" y="203">5</text><text x="404" y="203">6</text><text x="465" y="203">7</text><text x="29" y="186.5" text-anchor="end">−5</text><text x="29" y="169.5" text-anchor="end">−4</text><text x="29" y="152.5" text-anchor="end">−3</text><text x="29" y="135.5" text-anchor="end">−2</text><text x="29" y="118.5" text-anchor="end">−1</text><text x="29" y="101.5" text-anchor="end">0</text><text x="29" y="84.5" text-anchor="end">1</text><text x="29" y="67.5" text-anchor="end">2</text><text x="29" y="50.5" text-anchor="end">3</text><text x="29" y="33.5" text-anchor="end">4</text><text x="29" y="16.5" text-anchor="end">5</text></g>
+  </svg><figcaption>All eight curves cross at π/2 and 3π/2.</figcaption></figure>
+    <div><div class="note"><b>Check the starting heights</b><p>A peak or trough at x = 0 suggests cosine. Since <code>cos(0) = 1</code>, each starting height gives the multiplier. At π the sign flips.</p></div></div></div>
+    <div class="source"><div class="toolbar"><b>Start with one curve</b><span>
+    <button type="button" data-save aria-label="Save one_curve.m">↓ one_curve.m</button>
+    <button type="button" data-copy aria-label="Copy one_curve.m">Copy</button></span></div>
+    <pre data-file="one_curve.m"><code>x = 0:pi/100:2*pi;
+y = <span class="keyword">cos</span>(x);
+<span class="keyword">plot</span>(x,y,<span class="str">'b-'</span>)</code></pre></div>
+    <div class="source"><div class="toolbar"><b>Add the heights and a loop</b><span>
+    <button type="button" data-save aria-label="Save curve_family.m">↓ curve_family.m</button>
+    <button type="button" data-copy aria-label="Copy curve_family.m">Copy</button></span></div>
+    <pre data-file="curve_family.m"><code>x = 0:pi/100:2*pi;
+heights = [2 3 4 5 -2 -3 -4 -5];
+<span class="keyword">figure</span>
+<span class="keyword">hold</span> <span class="keyword">on</span>
+<span class="keyword">for</span> a = heights
+    <span class="keyword">plot</span>(x,a*<span class="keyword">cos</span>(x),<span class="str">'LineWidth'</span>,1.5)
+<span class="keyword">end</span>
+<span class="keyword">hold</span> <span class="keyword">off</span>
+<span class="keyword">axis</span>([0 7 -5 5])
+<span class="keyword">grid</span> <span class="keyword">on</span></code></pre></div>
+    <h3>If the picture changes</h3><dl><div><dt>Starts at zero</dt><dd>Try <code>a*sin(x)</code>. A positive a starts upward.</dd></div><div><dt>Three cycles in 0 to 2π</dt><dd>Use <code>cos(3*x)</code>. Triple the height with <code>3*cos(x)</code>.</dd></div><div><dt>Shift up 2, right π/2</dt><dd>Use <code>a*cos(x-pi/2)+2</code>.</dd></div><div><dt>No loop allowed</dt><dd>Use <code>Y = heights(:)*cos(x);</code> then <code>plot(x,Y)</code>. Each of the 8 rows has 201 samples.</dd></div></dl>
+    <div class="check"><b>Quick check</b> Put <code>hold on</code> before the loop so the curves stay visible. Set limits last.</div>
+    </section>
+    <footer><span>Chapter 5 · slides 8-13 and 19-21  /  week9_10.m  /  Practice C · Q25</span><a href="#top">Back to index ↑</a><b>01</b></footer>
+  </article>
+<article id="coordinates" class="cpp" aria-labelledby="heading-coordinates">
+    <header><span>COMP 139E &nbsp; / &nbsp; C++</span><span>Start here &nbsp; · &nbsp; 02 / 08</span></header>
+    <section><h2 id="heading-coordinates">Complete the classes for main()</h2>
+      <p class="prompt">Derive Coordinate3D from Coordinate2D. Store the 3D points in a vector and print their distances from the origin. Keep the supplied calls unchanged.</p><details class="bonus"><summary>Simplest case · One class and a vector, without inheritance</summary>
+      <p>Use this only if they ask for one class. Read the stored coordinates, put objects into a vector and call the method once per element. Output is 0 then 5.</p>
+      <div class="source"><div class="toolbar"><b>Smallest working version</b><span>
+    <button type="button" data-save aria-label="Save basic.cpp">↓ basic.cpp</button>
+    <button type="button" data-classes>Copy classes</button> <button type="button" data-copy aria-label="Copy basic.cpp">Copy</button></span></div>
+    <pre data-file="basic.cpp"><code><span class="keyword">#include</span> &lt;cmath&gt;
+<span class="keyword">#include</span> &lt;iostream&gt;
+<span class="keyword">#include</span> &lt;<span class="keyword">vector</span>&gt;
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="keyword">class</span> Point {
+    <span class="keyword">double</span> x, y;
+<span class="keyword">public</span>:
+    Point(<span class="keyword">double</span> a = 0, <span class="keyword">double</span> b = 0) : x(a), y(b) {}
+    <span class="keyword">double</span> getRadius() <span class="keyword">const</span> { <span class="keyword">return</span> sqrt(x*x + y*y); }
+};
+
+<span class="keyword">int</span> main() {
+    <span class="keyword">vector</span>&lt;Point&gt; v = {Point(), Point(3,4)};
+    <span class="keyword">for</span> (<span class="keyword">const</span> Point&amp; p : v)
+        cout &lt;&lt; p.getRadius() &lt;&lt; <span class="str">'\n'</span>;
+}</code></pre></div>
+    </details>
+    <div class="source"><div class="toolbar"><b>Two classes and one loop</b><span>
+    <button type="button" data-save aria-label="Save coordinates.cpp">↓ coordinates.cpp</button>
+    <button type="button" data-classes>Copy classes</button> <button type="button" data-copy aria-label="Copy coordinates.cpp">Copy</button></span></div>
+    <pre data-file="coordinates.cpp"><code><span class="keyword">#include</span> &lt;cmath&gt;
+<span class="keyword">#include</span> &lt;iostream&gt;
+<span class="keyword">#include</span> &lt;<span class="keyword">vector</span>&gt;
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="keyword">class</span> Coordinate2D {
+<span class="keyword">protected</span>: <span class="keyword">double</span> x, y;
+<span class="keyword">public</span>:
+    Coordinate2D(<span class="keyword">double</span> a = 0, <span class="keyword">double</span> b = 0) : x(a), y(b) {}
+    <span class="keyword">virtual</span> <span class="keyword">double</span> getRadius() <span class="keyword">const</span> { <span class="keyword">return</span> sqrt(x*x + y*y); }
+    <span class="keyword">virtual</span> ~Coordinate2D() = <span class="keyword">default</span>;
+};
+
+<span class="keyword">class</span> Coordinate3D : <span class="keyword">public</span> Coordinate2D {
+<span class="keyword">private</span>: <span class="keyword">double</span> z;
+<span class="keyword">public</span>:
+    Coordinate3D(<span class="keyword">double</span> a, <span class="keyword">double</span> b, <span class="keyword">double</span> c = 0)
+        : Coordinate2D(a, b), z(c) {}
+    <span class="keyword">double</span> getRadius() <span class="keyword">const</span> <span class="keyword">override</span> {
+        <span class="keyword">return</span> sqrt(x*x + y*y + z*z);
+    }
+};
+
+<span class="keyword">int</span> main() {
+    Coordinate2D origin;
+    Coordinate3D a(3, 4);
+    Coordinate3D b(2, 2, 1);
+    <span class="keyword">vector</span>&lt;Coordinate3D&gt; v;
+    v.push_back(a);
+    v.push_back(b);
+    cout &lt;&lt; origin.getRadius() &lt;&lt; <span class="str">'\n'</span>;
+    <span class="keyword">for</span> (<span class="keyword">size_t</span> i = 0; i &lt; v.size(); ++i)
+        cout &lt;&lt; v[i].getRadius() &lt;&lt; <span class="str">'\n'</span>;
+}</code></pre></div>
+    <div class="check"><b>Output</b> 0, 5, 3 on separate lines. The last radius is √(4 + 4 + 1) = 3. Square with <code>x*x</code>. In C++, <code>^</code> means XOR.</div>
+    <h3>Look at the calls in the question</h3><dl><div><dt><code>Coordinate2D origin;</code></dt><dd>Default both inputs to zero. If given main(), fill only its missing parts.</dd></div><div><dt><code>Coordinate3D a(3,4);</code></dt><dd>Default z to zero. Pass a and b to the base. Add only z in the child.</dd></div><div><dt><code>v[i].getRadius()</code></dt><dd>Use the stored fields. Match the name, return type and <code>const</code>. For a force, rename both methods <code>magnitude()</code>.</dd></div></dl>
+    </section>
+    <footer><span>Midterm class pattern  /  Lecture 1-5 · slides 12-23 and 29-33  /  Practice C · Q24</span><a href="#top">Back to index ↑</a><b>02</b></footer>
+  </article>
+<article id="diagram" class="uml" aria-labelledby="heading-diagram">
+    <header><span>COMP 139E &nbsp; / &nbsp; UML</span><span>Start here &nbsp; · &nbsp; 03 / 08</span></header>
+    <section><h2 id="heading-diagram">Turn the wording into a class diagram</h2>
+      <p class="prompt">A customer may hold any number of accounts. Each account has one customer. Show the identifiers, getters and two-way link. The bank keeps both records independently.</p><h3>Start with two boxes and read the line in both directions</h3>
+    <div class="diagram">
+      <div class="classbox"><b>Customer</b><pre>- id: int {unique}
+- name: string</pre><pre>+ getId(): int const</pre></div>
+      <div class="linkline"><b>holds</b><div><span>1</span><span>0..*</span></div></div>
+      <div class="classbox"><b>Account</b><pre>- number: int {unique}
+- balance: double</pre><pre>+ getNumber(): int const</pre></div>
+    </div>
+    <div class="notes n2"><div class="note"><b>Accounts per customer</b><p>Write <code>0..*</code> beside Account. The customer stores a vector of pointers.</p></div><div class="note"><b>Customers per account</b><p>Write <code>1</code> beside Customer. The account stores one pointer to its customer.</p></div></div>
+    <div class="example"><h3>C++ links · Forward-declare both classes and include &lt;vector&gt;</h3><pre><code><span class="comment">// Inside Customer</span>
+std::<span class="keyword">vector</span>&lt;Account*&gt; accounts;
+<span class="comment">// Inside Account</span>
+Customer* owner;</code></pre></div>
+    <p>Reassignment changes both customer lists and the owner pointer. Keep the objects alive.</p>
+    <h3>If the relationship changes</h3><dl><div><dt>One or more</dt><dd>Write <code>1..*</code>. For an optional single link write <code>0..1</code>. Read the far end for one object here.</dd></div><div><dt>Many to many</dt><dd>A song may appear in many playlists. If both sides are optional, put <code>0..*</code> at both ends and a pointer vector in each class.</dd></div><div><dt>Exclusive part</dt><dd>An order line dies with its order. Draw a filled diamond at Order. A hollow diamond indicates shared aggregation.</dd></div></dl>
+    <h3>If the wording says “is a”</h3>
+    <div class="diagram inherits">
+      <div class="classbox"><b>Coordinate3D</b><pre>- z: double</pre><pre>+ getRadius(): double const</pre></div>
+      <svg viewBox="0 0 120 32" role="img" aria-label="Solid line with a hollow triangle pointing to Coordinate2D">
+        <path d="M0 16H98 M98 3L119 16L98 29Z" stroke="currentColor" fill="none" stroke-width="2"/></svg>
+      <div class="classbox"><b>Coordinate2D</b><pre># x: double
+# y: double</pre><pre>+ getRadius(): double const</pre></div>
+    </div>
+    <div class="check"><b>Notation</b> The hollow triangle points to the parent. List inherited fields only once. <code>+</code> public, <code>-</code> private, <code>#</code> protected. Constructors have no return type.</div>
+    </section>
+    <footer><span>Week 13 · UML slides 18-28 and 31-32  /  Practice A, B and C · Q26</span><a href="#top">Back to index ↑</a><b>03</b></footer>
+  </article>
+<article id="drawing" class="matlab" aria-labelledby="heading-drawing">
+    <header><span>COMP 139E &nbsp; / &nbsp; MATLAB</span><span>Variation &nbsp; · &nbsp; 04 / 08</span></header>
+    <section><h2 id="heading-drawing">Draw an outline and a circular window</h2>
+      <p class="prompt">Draw a house with walls 6 units wide and 4 high, a roof peak at (3, 7) and a window of radius 1 centred at (3, 2). Use three colours.</p><div class="pair">
+      <div class="source"><div class="toolbar"><b>Start with three corners</b><span>
+    <button type="button" data-save aria-label="Save triangle.m">↓ triangle.m</button>
+    <button type="button" data-copy aria-label="Copy triangle.m">Copy</button></span></div>
+    <pre data-file="triangle.m"><code>x = [0 4 2 0];
+y = [0 0 3 0];
+<span class="keyword">plot</span>(x,y,<span class="str">'b-o'</span>)
+<span class="keyword">axis</span> <span class="keyword">equal</span>
+<span class="keyword">grid</span> <span class="keyword">on</span></code></pre></div>
+      <div class="note"><b>Trace the vertices in order</b><p>Read x and y in pairs. Visit (0, 0), (4, 0), (2, 3), then return to (0, 0). The first and last points must match to close the outline.</p></div>
+    </div>
+    <div class="pair drawing">
+      <div class="source"><div class="toolbar"><b>Draw each piece separately</b><span>
+    <button type="button" data-save aria-label="Save house.m">↓ house.m</button>
+    <button type="button" data-copy aria-label="Copy house.m">Copy</button></span></div>
+    <pre data-file="house.m"><code>x = [0 6 6 0 0];
+y = [0 0 4 4 0];
+<span class="keyword">figure</span>
+<span class="keyword">plot</span>(x,y,<span class="str">'b-'</span>)
+<span class="keyword">hold</span> <span class="keyword">on</span>
+<span class="keyword">plot</span>([0 3 6 0],[4 7 4 4],<span class="str">'r-'</span>)
+t = <span class="keyword">linspace</span>(0,2*pi,101);
+<span class="keyword">plot</span>(3+<span class="keyword">cos</span>(t),2+<span class="keyword">sin</span>(t),<span class="str">'k-'</span>)
+<span class="keyword">hold</span> <span class="keyword">off</span>
+<span class="keyword">axis</span> <span class="keyword">equal</span>
+<span class="keyword">axis</span>([-1 7 -1 8])
+<span class="keyword">grid</span> <span class="keyword">on</span>
+<span class="keyword">xlabel</span>(<span class="str">'x'</span>)
+<span class="keyword">ylabel</span>(<span class="str">'y'</span>)
+<span class="keyword">title</span>(<span class="str">'House with a circular window'</span>)</code></pre></div>
+      <figure><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 300 310"
+      role="img" aria-label="House with a blue rectangular wall, red triangular roof and black window of radius 1 centred at (3,2)." font-family="Arial,sans-serif" font-size="12" fill="#233346" text-anchor="middle">
+      <title>House with a blue rectangular wall, red triangular roof and black window of radius 1 centred at (3,2).</title><rect width="300" height="310" fill="white"/><text x="150" y="15" font-weight="bold">House with a circular window</text><path d="M56 30v243M83 30v243M110 30v243M137 30v243M164 30v243M191 30v243M218 30v243M245 30v243M272 30v243M56 273h216M56 246h216M56 219h216M56 192h216M56 165h216M56 138h216M56 111h216M56 84h216M56 57h216M56 30h216" stroke="#d6dce4" stroke-width=".8"/>
+      <rect x="56" y="30" width="216" height="243" stroke="#233346" fill="none"/>
+      <path d="M56 273v3M83 273v3M110 273v3M137 273v3M164 273v3M191 273v3M218 273v3M245 273v3M272 273v3M56 273h-3M56 246h-3M56 219h-3M56 192h-3M56 165h-3M56 138h-3M56 111h-3M56 84h-3M56 57h-3M56 30h-3" stroke="#233346"/>
+      <text x="56" y="288" >−1</text><text x="83" y="288" >0</text><text x="110" y="288" >1</text><text x="137" y="288" >2</text><text x="164" y="288" >3</text><text x="191" y="288" >4</text><text x="218" y="288" >5</text><text x="245" y="288" >6</text><text x="272" y="288" >7</text>
+      <text x="50" y="277" text-anchor="end">−1</text><text x="50" y="250" text-anchor="end">0</text><text x="50" y="223" text-anchor="end">1</text><text x="50" y="196" text-anchor="end">2</text><text x="50" y="169" text-anchor="end">3</text><text x="50" y="142" text-anchor="end">4</text><text x="50" y="115" text-anchor="end">5</text><text x="50" y="88" text-anchor="end">6</text><text x="50" y="61" text-anchor="end">7</text><text x="50" y="34" text-anchor="end">8</text>
+      <text x="164" y="303" >x</text>
+      <text x="11" y="151.5" transform="rotate(-90 11 151.5)">y</text><polyline fill="none" stroke="#0000e6" stroke-width="2" stroke-linejoin="round"
+       points="83.00,246.00 245.00,246.00 245.00,138.00 83.00,138.00 83.00,246.00"/><polyline fill="none" stroke="#df1717" stroke-width="2" stroke-linejoin="round"
+       points="83.00,138.00 164.00,57.00 245.00,138.00 83.00,138.00"/><circle cx="164" cy="192" r="27" stroke="black" stroke-width="2" fill="none"/></svg><figcaption>The window reaches x = 2 and 4, y = 1 and 3.</figcaption></figure>
+    </div>
+    <h3>Change the shape</h3><dl><div><dt>Centre (h, k), radius r</dt><dd>Use <code>plot(h+r*cos(t), k+r*sin(t))</code>. Keep <code>axis equal</code> so both axes use the same scale.</dd></div><div><dt>Ellipse, radii 2 and 1</dt><dd>Use <code>plot(3+2*cos(t), 2+sin(t))</code>. Only the horizontal size changes.</dd></div><div><dt>Upper semicircle</dt><dd>Set <code>t = linspace(0,pi,101);</code> before plotting the circle. For the lower half use π to 2π.</dd></div><div><dt>Another wall 8 units right</dt><dd>Before <code>hold off</code> add <code>plot(x+8,y)</code>. Widen the x limits to include 14.</dd></div></dl>
+    <div class="check"><b>Quick check</b> A diagonal across the picture usually means two separate paths were joined. Start another plot while hold is on.</div>
+    </section>
+    <footer><span>Week 9-10 · plotting demo  /  Chapter 5 · slides 15-21  /  Practice A · Q25 variation</span><a href="#top">Back to index ↑</a><b>04</b></footer>
+  </article>
+<article id="transform" class="matlab" aria-labelledby="heading-transform">
+    <header><span>COMP 139E &nbsp; / &nbsp; MATLAB</span><span>Variation &nbsp; · &nbsp; 05 / 08</span></header>
+    <section><h2 id="heading-transform">Move or rotate the whole drawing</h2>
+      <p class="prompt">Store each vertex as a column [x; y; 1]. Draw the original house and a second copy 5 units right and 1 up. Mark the new roof peak.</p><div class="pair drawing">
+      <div class="source"><div class="toolbar"><b>Translate with one matrix</b><span>
+    <button type="button" data-save aria-label="Save move_house.m">↓ move_house.m</button>
+    <button type="button" data-copy aria-label="Copy move_house.m">Copy</button></span></div>
+    <pre data-file="move_house.m"><code>P = [0 4 4 2 0 0;
+     0 0 2 4 2 0;
+     1 1 1 1 1 1];
+T = [1 0 5;
+     0 1 1;
+     0 0 1];
+Q = T*P;
+<span class="keyword">figure</span>
+<span class="keyword">plot</span>(P(1,:),P(2,:),<span class="str">'b-o'</span>,<span class="str">'LineWidth'</span>,2)
+<span class="keyword">hold</span> <span class="keyword">on</span>
+<span class="keyword">plot</span>(Q(1,:),Q(2,:),<span class="str">'r--s'</span>,<span class="str">'LineWidth'</span>,2)
+<span class="keyword">hold</span> <span class="keyword">off</span>
+<span class="keyword">axis</span> <span class="keyword">equal</span>
+<span class="keyword">axis</span>([-1 10 -1 6])
+<span class="keyword">grid</span> <span class="keyword">on</span></code></pre></div>
+      <div><figure><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 480 324"
+      role="img" aria-label="Grid from −1 to 10 horizontally and −1 to 6 vertically, with equal unit lengths. A solid blue house with circles and its translated dashed red copy with squares." fill="#28394c" font-family="system-ui,sans-serif" font-size="18">
+      <title>Grid from −1 to 10 horizontally and −1 to 6 vertically, with equal unit lengths. A solid blue house with circles and its translated dashed red copy with squares.</title>
+      <rect width="480" height="324" fill="white"/><g stroke="#dce3eb"><path d="M38 20L38 286"/><path d="M76 20L76 286"/><path d="M114 20L114 286"/><path d="M152 20L152 286"/><path d="M190 20L190 286"/><path d="M228 20L228 286"/><path d="M266 20L266 286"/><path d="M304 20L304 286"/><path d="M342 20L342 286"/><path d="M380 20L380 286"/><path d="M418 20L418 286"/><path d="M456 20L456 286"/><path d="M38 286L456 286"/><path d="M38 248L456 248"/><path d="M38 210L456 210"/><path d="M38 172L456 172"/><path d="M38 134L456 134"/><path d="M38 96L456 96"/><path d="M38 58L456 58"/><path d="M38 20L456 20"/></g>
+      <g fill="none" stroke="#28394c" stroke-width="1.35">
+        <rect x="38" y="20" width="418" height="266"/>
+        <path d="M38 286L38 291"/><path d="M76 286L76 291"/><path d="M114 286L114 291"/><path d="M152 286L152 291"/><path d="M190 286L190 291"/><path d="M228 286L228 291"/><path d="M266 286L266 291"/><path d="M304 286L304 291"/><path d="M342 286L342 291"/><path d="M380 286L380 291"/><path d="M418 286L418 291"/><path d="M456 286L456 291"/>
+        <path d="M33 286L38 286"/><path d="M33 248L38 248"/><path d="M33 210L38 210"/><path d="M33 172L38 172"/><path d="M33 134L38 134"/><path d="M33 96L38 96"/><path d="M33 58L38 58"/><path d="M33 20L38 20"/>
+      </g>
+      <text x="38" y="311" text-anchor="middle">−1</text><text x="76" y="311" text-anchor="middle">0</text><text x="114" y="311" text-anchor="middle">1</text><text x="152" y="311" text-anchor="middle">2</text><text x="190" y="311" text-anchor="middle">3</text><text x="228" y="311" text-anchor="middle">4</text><text x="266" y="311" text-anchor="middle">5</text><text x="304" y="311" text-anchor="middle">6</text><text x="342" y="311" text-anchor="middle">7</text><text x="380" y="311" text-anchor="middle">8</text><text x="418" y="311" text-anchor="middle">9</text><text x="456" y="311" text-anchor="middle">10</text>
+      <text x="29" y="292" text-anchor="end">−1</text><text x="29" y="254" text-anchor="end">0</text><text x="29" y="216" text-anchor="end">1</text><text x="29" y="178" text-anchor="end">2</text><text x="29" y="140" text-anchor="end">3</text><text x="29" y="102" text-anchor="end">4</text><text x="29" y="64" text-anchor="end">5</text><text x="29" y="26" text-anchor="end">6</text><g stroke="#0000ed" stroke-width="2.7" fill="white">
+      <path d="M76,248L228,248L228,172L152,96L76,172Z" fill="none" />
+      <circle cx="76" cy="248" r="5.5"/><circle cx="228" cy="248" r="5.5"/><circle cx="228" cy="172" r="5.5"/><circle cx="152" cy="96" r="5.5"/><circle cx="76" cy="172" r="5.5"/></g><g stroke="#e81717" stroke-width="2.7" fill="white">
+      <path d="M266,210L418,210L418,134L342,58L266,134Z" fill="none" stroke-dasharray="10 6"/>
+      <rect x="261" y="205" width="10" height="10"/><rect x="413" y="205" width="10" height="10"/><rect x="413" y="129" width="10" height="10"/><rect x="337" y="53" width="10" height="10"/><rect x="261" y="129" width="10" height="10"/></g></svg><figcaption>Peak (2, 4) moves to (7, 5). Each new x is 5 larger.</figcaption></figure>
+      <div class="note"><b>If no matrix is required</b><p>The same shift is <code>plot(x+5,y+1)</code> for row vectors x and y. Use <code>hold on</code> first to keep the original.</p></div></div>
+    </div>
+    <div class="example"><h3>If the question adds a 90° rotation about the origin</h3><pre><code>a = pi/2;
+R = [<span class="keyword">cos</span>(a) -<span class="keyword">sin</span>(a) 0;
+     <span class="keyword">sin</span>(a)  <span class="keyword">cos</span>(a) 0;
+     0       0      1];
+Q = T*R*P;       <span class="comment">% Replace Q = T*P before plotting</span></code></pre></div>
+    <h3>Read matrix products from right to left</h3><dl><div><dt>Rotate, then shift</dt><dd><code>T*R*P</code> sends the peak (2, 4) to (-4, 2), then to (1, 3). For clockwise rotation set <code>a = -pi/2</code>.</dd></div><div><dt>Shift, then rotate</dt><dd><code>R*T*P</code> sends (2, 4) to (7, 5), then to (-5, 7). The order changes the answer.</dd></div><div><dt>Double the width first</dt><dd>Set <code>S = diag([2 1 1]);</code> then <code>Q = T*S*P;</code>. The last diagonal entry must stay 1.</dd></div></dl>
+    <div class="check"><b>Quick check</b> For a changed picture, replace the old limits with <code>axis tight</code> followed by <code>axis equal</code>. The original limits could hide the new vertices.</div>
+    </section>
+    <footer><span>Classroom example · buildRocketGiven.m  /  Practice A · Q25</span><a href="#top">Back to index ↑</a><b>05</b></footer>
+  </article>
+<article id="panels" class="matlab" aria-labelledby="heading-panels">
+    <header><span>COMP 139E &nbsp; / &nbsp; MATLAB</span><span>Variation &nbsp; · &nbsp; 06 / 08</span></header>
+    <section><h2 id="heading-panels">Sketch or rebuild the two panels</h2>
+      <p class="prompt">Plot two curves above a bar chart in one figure. Use five samples, join them with straight lines and square the first series for the bars.</p><div class="pair">
+      <div class="source"><div class="toolbar"><b>Two rows and one column</b><span>
+    <button type="button" data-save aria-label="Save panels.m">↓ panels.m</button>
+    <button type="button" data-copy aria-label="Copy panels.m">Copy</button></span></div>
+    <pre data-file="panels.m"><code>x = 0:pi/2:2*pi;
+y = 2*<span class="keyword">cos</span>(x);
+z = <span class="keyword">sin</span>(x);
+
+<span class="keyword">figure</span>
+<span class="keyword">subplot</span>(2,1,1)
+<span class="keyword">plot</span>(x,y,<span class="str">'b-o'</span>)
+<span class="keyword">hold</span> <span class="keyword">on</span>
+<span class="keyword">plot</span>(x,z,<span class="str">'r--s'</span>)
+<span class="keyword">hold</span> <span class="keyword">off</span>
+<span class="keyword">grid</span> <span class="keyword">on</span>
+
+<span class="keyword">subplot</span>(2,1,2)
+<span class="keyword">bar</span>(x,y.^2)
+<span class="keyword">grid</span> <span class="keyword">on</span></code></pre></div>
+      <figure><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 480 428"
+      role="img" aria-label="Five samples from 0 to 2π in steps of π/2. Above, straight segments connect blue circles at 2, 0, −2, 0, 2 and dashed red squares at 0, 1, 0, −1, 0. Below, bar heights are 4, 0, 4, 0, 4." fill="#28394c" font-family="system-ui,sans-serif" font-size="18">
+      <title>Five samples from 0 to 2π in steps of π/2. Above, straight segments connect blue circles at 2, 0, −2, 0, 2 and dashed red squares at 0, 1, 0, −1, 0. Below, bar heights are 4, 0, 4, 0, 4.</title>
+      <rect width="480" height="428" fill="white"/><g stroke="#dce3eb"><path d="M87 12L87 192"/><path d="M167 12L167 192"/><path d="M247 12L247 192"/><path d="M327 12L327 192"/><path d="M407 12L407 192"/><path d="M38 174L456 174"/><path d="M38 138L456 138"/><path d="M38 102L456 102"/><path d="M38 66L456 66"/><path d="M38 30L456 30"/></g>
+      <g fill="none" stroke="#28394c" stroke-width="1.35">
+        <rect x="38" y="12" width="418" height="180"/>
+        <path d="M87 192L87 197"/><path d="M167 192L167 197"/><path d="M247 192L247 197"/><path d="M327 192L327 197"/><path d="M407 192L407 197"/>
+        <path d="M33 174L38 174"/><path d="M33 138L38 138"/><path d="M33 102L38 102"/><path d="M33 66L38 66"/><path d="M33 30L38 30"/>
+      </g>
+      <text x="87" y="217" text-anchor="middle">0</text><text x="167" y="217" text-anchor="middle">π/2</text><text x="247" y="217" text-anchor="middle">π</text><text x="327" y="217" text-anchor="middle">3π/2</text><text x="407" y="217" text-anchor="middle">2π</text>
+      <text x="29" y="180" text-anchor="end">−2</text><text x="29" y="144" text-anchor="end">−1</text><text x="29" y="108" text-anchor="end">0</text><text x="29" y="72" text-anchor="end">1</text><text x="29" y="36" text-anchor="end">2</text><g stroke="#0000ed" stroke-width="2.2" fill="white">
+      <path d="M87,30L167,102L247,174L327,102L407,30" fill="none" />
+      <circle cx="87" cy="30" r="5.5"/><circle cx="167" cy="102" r="5.5"/><circle cx="247" cy="174" r="5.5"/><circle cx="327" cy="102" r="5.5"/><circle cx="407" cy="30" r="5.5"/></g><g stroke="#e81717" stroke-width="2.2" fill="white">
+      <path d="M87,102L167,66L247,102L327,138L407,102" fill="none" stroke-dasharray="10 6"/>
+      <rect x="82" y="97" width="10" height="10"/><rect x="162" y="61" width="10" height="10"/><rect x="242" y="97" width="10" height="10"/><rect x="322" y="133" width="10" height="10"/><rect x="402" y="97" width="10" height="10"/></g><g stroke="#dce3eb"></g>
+      <g fill="none" stroke="#28394c" stroke-width="1.35">
+        <rect x="38" y="232" width="418" height="158"/>
+        <path d="M87 390L87 395"/><path d="M167 390L167 395"/><path d="M247 390L247 395"/><path d="M327 390L327 395"/><path d="M407 390L407 395"/>
+        <path d="M33 390L38 390"/><path d="M33 354L38 354"/><path d="M33 318L38 318"/><path d="M33 282L38 282"/><path d="M33 246L38 246"/>
+      </g>
+      <text x="87" y="415" text-anchor="middle">0</text><text x="167" y="415" text-anchor="middle">π/2</text><text x="247" y="415" text-anchor="middle">π</text><text x="327" y="415" text-anchor="middle">3π/2</text><text x="407" y="415" text-anchor="middle">2π</text>
+      <text x="29" y="396" text-anchor="end">0</text><text x="29" y="360" text-anchor="end">1</text><text x="29" y="324" text-anchor="end">2</text><text x="29" y="288" text-anchor="end">3</text><text x="29" y="252" text-anchor="end">4</text><rect x="55" y="246" width="64" height="144" fill="#0072bd" stroke="#28394c"/><rect x="215" y="246" width="64" height="144" fill="#0072bd" stroke="#28394c"/><rect x="375" y="246" width="64" height="144" fill="#0072bd" stroke="#28394c"/></svg><figcaption>Sketch in radians. Two bars appear flat.</figcaption></figure>
+    </div>
+    <h3>Work out the samples before drawing</h3>
+    <table><thead><tr><th>x</th><th>0</th><th>π/2</th><th>π</th><th>3π/2</th><th>2π</th></tr></thead>
+    <tbody><tr><th>2 cos(x)</th><td>2</td><td>0</td><td>-2</td><td>0</td><td>2</td></tr>
+    <tr><th>sin(x)</th><td>0</td><td>1</td><td>0</td><td>-1</td><td>0</td></tr>
+    <tr><th>y.^2</th><td>4</td><td>0</td><td>4</td><td>0</td><td>4</td></tr></tbody></table>
+    <h3>Likely changes to the instructions</h3><dl><div><dt>Place panels side by side</dt><dd>Use <code>subplot(1,2,1)</code> and <code>subplot(1,2,2)</code>. Count across first.</dd></div><div><dt>Draw smooth curves</dt><dd>Above, use <code>u = 0:pi/100:2*pi;</code> and plot <code>2*cos(u)</code> and <code>sin(u)</code> against u. Keep the five x values below.</dd></div><div><dt>Label the top panel</dt><dd>Before the second subplot, add <code>xlabel('x')</code>, <code>ylabel('y')</code> and <code>legend('2cos(x)','sin(x)')</code>.</dd></div><div><dt>Change the appearance</dt><dd><code>'b-o'</code> is solid blue with circles. <code>'r--s'</code> is dashed red with squares. <code>'k*'</code> draws black stars alone.</dd></div></dl>
+    <div class="check"><b>Quick check</b> Without <code>hold on</code> the red line replaces the blue line. <code>.^2</code> squares each entry. <code>y^2</code> fails for this row vector.</div>
+    </section>
+    <footer><span>Chapter 5 · slides 8-21  /  MATLAB Summary · slides 22-28  /  Practice B · Q25</span><a href="#top">Back to index ↑</a><b>06</b></footer>
+  </article>
+<article id="member" class="cpp" aria-labelledby="heading-member">
+    <header><span>COMP 139E &nbsp; / &nbsp; C++</span><span>Variation &nbsp; · &nbsp; 07 / 08</span></header>
+    <section><h2 id="heading-member">Put a vector inside the class</h2>
+      <p class="prompt">A grade book stores marks, adds each new mark and returns the total and mean. A derived book adds one bonus to the total. An empty book has mean zero.</p><div class="source"><div class="toolbar"><b>Start with GradeBook. Add BonusBook only for the bonus.</b><span>
+    <button type="button" data-save aria-label="Save grades.cpp">↓ grades.cpp</button>
+    <button type="button" data-classes>Copy classes</button> <button type="button" data-copy aria-label="Copy grades.cpp">Copy</button></span></div>
+    <pre data-file="grades.cpp"><code><span class="keyword">#include</span> &lt;iostream&gt;
+<span class="keyword">#include</span> &lt;<span class="keyword">vector</span>&gt;
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="keyword">class</span> GradeBook {
+    <span class="keyword">vector</span>&lt;<span class="keyword">int</span>&gt; marks;
+<span class="keyword">public</span>:
+    <span class="keyword">void</span> add(<span class="keyword">int</span> m) { marks.push_back(m); }
+    <span class="keyword">int</span> total() <span class="keyword">const</span> {
+        <span class="keyword">int</span> sum = 0;
+        <span class="keyword">for</span> (<span class="keyword">int</span> m : marks) sum += m;
+        <span class="keyword">return</span> sum;
+    }
+    <span class="keyword">double</span> average() <span class="keyword">const</span> {
+        <span class="keyword">if</span> (marks.empty()) <span class="keyword">return</span> 0;
+        <span class="keyword">return</span> <span class="keyword">double</span>(total()) / marks.size();
+    }
+};
+
+<span class="keyword">class</span> BonusBook : <span class="keyword">public</span> GradeBook {
+    <span class="keyword">int</span> bonus;
+<span class="keyword">public</span>:
+    BonusBook(<span class="keyword">int</span> b = 0) : bonus(b) {}
+    <span class="keyword">int</span> adjusted() <span class="keyword">const</span> { <span class="keyword">return</span> total() + bonus; }
+};
+
+<span class="keyword">int</span> main() {
+    BonusBook b(2);
+    b.add(8);
+    b.add(5);
+    cout &lt;&lt; b.total() &lt;&lt; <span class="str">' '</span> &lt;&lt; b.average() &lt;&lt; <span class="str">' '</span>;
+    cout &lt;&lt; b.adjusted() &lt;&lt; <span class="str">'\n'</span>;
+}</code></pre></div>
+    <div class="check"><b>Output</b> <code>13 6.5 15</code>. Divide 13 by 2 for the mean. Add the bonus once for the adjusted total.</div>
+    <h3>Match the request</h3><dl><div><dt>“Each object stores…”</dt><dd>Put <code>vector&lt;int&gt; marks;</code> inside the class. For a list of books use <code>vector&lt;GradeBook&gt; books;</code> in main.</dd></div><div><dt>“How many passed?”</dt><dd>Inside GradeBook use <code>int n = 0;</code>, then <code>for (int m : marks) if (m &gt;= 50) ++n;</code> and <code>return n;</code>.</dd></div><div><dt>“Remove the last mark”</dt><dd>Use <code>if (!marks.empty()) marks.pop_back();</code> in a public method.</dd></div></dl>
+    </section>
+    <footer><span>Lecture 1-3 · fields and methods  /  Lecture 1-5 · inheritance and vectors</span><a href="#top">Back to index ↑</a><b>07</b></footer>
+  </article>
+<article id="mixed" class="cpp" aria-labelledby="heading-mixed">
+    <header><span>COMP 139E &nbsp; / &nbsp; C++</span><span>Variation &nbsp; · &nbsp; 08 / 08</span></header>
+    <section><h2 id="heading-mixed">Call the right method for each object</h2>
+      <p class="prompt">Put one regular and one student ticket in a single vector. The student pays half price. Print each cost and their sum using the same method call.</p><div class="source"><div class="toolbar"><b>Store addresses and call a virtual method</b><span>
+    <button type="button" data-save aria-label="Save tickets.cpp">↓ tickets.cpp</button>
+    <button type="button" data-classes>Copy classes</button> <button type="button" data-copy aria-label="Copy tickets.cpp">Copy</button></span></div>
+    <pre data-file="tickets.cpp"><code><span class="keyword">#include</span> &lt;iostream&gt;
+<span class="keyword">#include</span> &lt;<span class="keyword">vector</span>&gt;
+<span class="keyword">using</span> <span class="keyword">namespace</span> std;
+
+<span class="keyword">class</span> Ticket {
+    <span class="keyword">double</span> price;
+<span class="keyword">public</span>:
+    Ticket(<span class="keyword">double</span> p) : price(p) {}
+    <span class="keyword">virtual</span> <span class="keyword">double</span> cost() <span class="keyword">const</span> { <span class="keyword">return</span> price; }
+    <span class="keyword">virtual</span> ~Ticket() = <span class="keyword">default</span>;
+};
+
+<span class="keyword">class</span> StudentTicket : <span class="keyword">public</span> Ticket {
+<span class="keyword">public</span>:
+    StudentTicket(<span class="keyword">double</span> p) : Ticket(p) {}
+    <span class="keyword">double</span> cost() <span class="keyword">const</span> <span class="keyword">override</span> {
+        <span class="keyword">return</span> Ticket::cost() / 2;
+    }
+};
+
+<span class="keyword">int</span> main() {
+    Ticket regular(12);
+    StudentTicket student(20);
+    <span class="keyword">vector</span>&lt;Ticket*&gt; tickets = {&amp;regular, &amp;student};
+    <span class="keyword">double</span> total = 0;
+    <span class="keyword">for</span> (Ticket* t : tickets) {
+        <span class="keyword">double</span> charge = t-&gt;cost();
+        cout &lt;&lt; charge &lt;&lt; <span class="str">'\n'</span>;
+        total += charge;
+    }
+    cout &lt;&lt; total &lt;&lt; <span class="str">'\n'</span>;
+}</code></pre></div>
+    <div class="check"><b>Output</b> 12, 10, 22 on separate lines. Keep both objects alive. Never delete these local objects.</div>
+    <h3>If the question changes</h3><dl><div><dt>“Why did I get 20?”</dt><dd>A <code>vector&lt;Ticket&gt;</code> copies only the base part of the student. Store pointers and keep <code>cost()</code> virtual.</dd></div><div><dt>“Use an iterator”</dt><dd>For <code>auto it = tickets.begin()</code>, continue while <code>it != tickets.end()</code> and use <code>++it</code>. Call <code>(*it)-&gt;cost()</code> for pointers or <code>it-&gt;cost()</code> for values.</dd></div><div><dt>“Use shapes instead”</dt><dd>Make <code>area()</code> the virtual method. Override it in each child. Store addresses in <code>vector&lt;Shape*&gt;</code> and use <code>s-&gt;area()</code>. A pure virtual method ends with <code>= 0;</code>.</dd></div></dl>
+    </section>
+    <footer><span>Lecture 1-5 · slides 17-23 and 29-33  /  Lab 7 · Shape  /  Practice A and B · Q24</span><a href="#top">Back to index ↑</a><b>08</b></footer>
+  </article></div>
+</main>
+<script>(() => {
+  const entries=[...document.querySelectorAll('nav a')];
+  const chapters=[...document.querySelectorAll('article')];
+  const index=entries.map((a,i)=>[a.textContent,a.dataset.terms,chapters[i].textContent].join(' ').toLowerCase());
+  const search=document.querySelector('#find');
+  const markPage=()=>{
+    let current=0;
+    chapters.forEach((c,i)=>{ if(c.getBoundingClientRect().top<=innerHeight*.31) current=i; });
+    entries.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll',markPage,{passive:true});
+  markPage();
+  function filter() {
+    const tokens=search.value.toLowerCase().trim().split(/\s+/);
+    entries.forEach((a,i)=>{ a.hidden=!tokens.every(t=>index[i].includes(t)); });
+    document.querySelector('#empty').hidden=entries.some(a=>!a.hidden);
+    document.querySelectorAll('.group').forEach(g=>{
+      g.hidden=!entries.some(a=>a.dataset.group===g.id && !a.hidden);
+    });
+  }
+  search.addEventListener('input',filter);
+  search.addEventListener('keydown',e=>{
+    if(e.key==='Enter') entries.find(a=>!a.hidden)?.click();
+    if(e.key==='Escape') { search.value=''; filter(); }
+  });
+  document.querySelector('#print').onclick=()=>window.print();
+  const save=(filename,body)=>{
+    const a=document.createElement('a');
+    const url=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));
+    a.href=url; a.download=filename;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  document.querySelector('#save').onclick=()=>{
+    const doc=document.documentElement.cloneNode(true);
+    doc.querySelectorAll('nav [hidden]').forEach(a=>a.hidden=false);
+    doc.querySelector('#empty').hidden=true;
+    doc.querySelectorAll('[data-copy]').forEach(b=>b.textContent='Copy');
+    doc.querySelectorAll('[data-classes]').forEach(b=>b.textContent='Copy classes');
+    save('COMP139E-Coding-Reference.html','<!doctype html>\n'+doc.outerHTML);
+  };
+  document.addEventListener('click',async e=>{
+    const button=e.target.closest('.source button');
+    if(!button) return;
+    const pre=button.closest('.source').querySelector('pre');
+    if(button.hasAttribute('data-save')) return save(pre.dataset.file,pre.textContent+'\n');
+    const classes=button.hasAttribute('data-classes');
+    const text=classes ? pre.textContent.slice(pre.textContent.indexOf('class '),pre.textContent.indexOf('int main(')).trim() : pre.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent='Copied';
+    } catch {
+      if(classes) {
+        button.textContent='Select classes manually';
+        setTimeout(()=>{button.textContent='Copy classes';},2400);
+        return;
+      }
+      const range=document.createRange();
+      range.selectNodeContents(pre);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent='Selected · copy manually';
+    }
+    setTimeout(()=>{button.textContent=classes?'Copy classes':'Copy';},2400);
+  });
+})();</script>
+</body>
+</html>
