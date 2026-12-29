@@ -1,0 +1,73 @@
+/* Interactive explainer: figures continue the field-notebook plates. */
+.explain .lead {font-size:17px;line-height:1.6;max-width:68ch;color:var(--ink)}
+.explain p {font-size:15px;line-height:1.6;max-width:72ch}
+.explain h3 {font-size:19px;font-weight:400;margin:26px 0 10px}
+.ex-figure {margin:30px 0 0;border-top:1px solid var(--ink);padding-top:10px}
+.ex-figure figcaption {font-size:12px;margin-bottom:12px}
+.ex-pair {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.ex-pair.map {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.ex-pair>div {min-width:0}
+.explain canvas {display:block;width:100%;touch-action:pan-y}
+#ex-scene {height:330px;background:#f6ecd6}
+#ex-curve,#ex-slice {height:330px;background:#fffdf5}
+#ex-spec {height:330px;background:#1c2a24;cursor:crosshair}
+#ex-map {height:460px;background:#e4e6d2;cursor:grab;touch-action:none}
+#ex-map.dragging {cursor:grabbing}
+.ex-fits {display:grid;gap:14px;grid-template-rows:1fr 1fr}
+.ex-fits canvas {height:223px;background:#fffdf5}
+.ex-fits canvas.unused {opacity:.35}
+.ex-transport {display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.ex-transport label {flex:1 1 260px}
+.ex-sliders {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 26px;margin-top:16px}
+.ex-transport label,.ex-sliders label {display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}
+.ex-transport output,.ex-sliders output {font-family:var(--type);font-variant-numeric:tabular-nums;color:var(--accent)}
+.explain input[type=range] {grid-column:1/-1;height:32px;padding:0;margin:0;border:0;background:none;accent-color:#355542;cursor:pointer}
+.explain button {min-height:44px;font-size:14px}
+#ex-play {min-width:158px}#ex-sound {min-width:104px}
+.ex-math {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.ex-math.two {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ex-math li {border-top:1px dotted #93977d;padding:12px 0 4px;display:flex;flex-direction:column}
+.ex-math b {font-size:15px;font-weight:600}
+.ex-math p {font-size:14px;margin:3px 0 10px;flex:1}
+.ex-math code {font:14px/1.65 var(--type);white-space:pre-line;font-variant-numeric:tabular-nums;color:var(--ink);background:#eeecdf;padding:10px 12px;overflow-wrap:anywhere}
+.ex-math code strong {color:var(--accent);font-weight:700}
+.explain .ex-reading {font-size:16px;margin:14px 0 0;min-height:3.2em}
+.ex-reading strong {color:var(--accent)}
+.ex-toolbar {display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:14px 0}
+.ex-choice {display:flex}
+.ex-choice button {border-radius:0;margin-left:-1px}
+.ex-choice button[aria-pressed=true] {background:#355542;color:#fff;border-color:#355542}
+
+/* Readings on each detected curve. */
+.readings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0 0}
+.readings div {border-top:1px dotted #93977d;padding-top:7px}
+.readings dt {font-size:13px;color:var(--muted)}
+.readings dd {margin:0;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.readings dd small {display:block;font-size:13px;color:var(--muted)}
+
+/* Legibility across the workbench. */
+.panel p,.dropzone>span:not(.upload-icon),.example p,.example a {font-size:14px}
+.panel .muted,.muted,.notice,.chart-foot,.checkbox,.example small,.event-card small,.auto-info,.empty-list,.panel summary,label {font-size:13px}
+.eyebrow,.crumb,.pill,.detection-head .pill,figcaption,.plate-key {font-size:11px}
+.actions>a:not(.file-button) {font-size:14px;align-self:center}
+.panel table {font-size:13px}
+.detection-card canvas,#location-plot,.fit-chart canvas {touch-action:pan-y}
+
+/* The status line stays in view through every stage it reports on. */
+.dock {position:sticky;bottom:0;z-index:5;background:#253b31;color:#f6f2e6;padding:11px 18px;margin-top:-8px}
+.dock #status {padding:0;min-height:0;font-size:14px;line-height:1.5;color:#f6f2e6}
+.dock #status.error {color:#ffc2ae}.dock #status.success {color:#cbe6bd}
+.dock .progress-row {margin:8px 0 2px}
+.dock progress {accent-color:#e2a86c}
+.bench .panel {scroll-margin-bottom:60px}
+#playhead {position:absolute;width:2px;background:#ffcd90;pointer-events:none;z-index:1}
+@media(max-width:800px){
+  .ex-pair,.ex-pair.map,.ex-sliders,.ex-math,.ex-math.two {grid-template-columns:minmax(0,1fr)}
+  #ex-scene {height:270px}#ex-curve,#ex-slice,#ex-spec {height:240px}#ex-map {height:340px}.ex-fits canvas {height:180px}
+  .ex-choice {width:100%}.ex-choice button {flex:1;padding:8px 4px}
+}
+
+/* Upload box: keep the title, buttons, limits and chosen file on their own lines. */
+.dropzone {display:flex;flex-direction:column;justify-content:center}
+.dropzone .file-name {font-weight:600;color:var(--ink)}
+.sample-library .actions label {align-items:flex-start}
